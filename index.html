@@ -63,15 +63,34 @@
         </nav>
 
         <div class="header-actions">
-          <label class="btn-ghost btn-sm upload-trigger" title="Carica immagini locali dal tuo dispositivo per testare il sito prima del push su Git">
-            <span>Test foto locali</span>
-            <input type="file" id="local-photo-input" accept="image/*" multiple hidden />
-          </label>
-          <button type="button" id="print-btn" class="btn-ghost btn-sm">Stampa</button>
-          <button type="button" id="lock-btn" class="btn-ghost btn-sm" title="Blocca accesso">Esci</button>
+          <button type="button" id="print-btn" class="btn-ghost btn-sm desktop-only">Stampa</button>
+          <button
+            type="button"
+            id="burger-btn"
+            class="burger-btn"
+            aria-label="Apri menu di navigazione"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+          </button>
         </div>
       </div>
+
+      <!-- Mobile Burger Drawer -->
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <nav class="mobile-drawer-nav" aria-label="Menu mobile">
+          <a href="#planimetria" class="drawer-link">Planimetria Prima / Dopo</a>
+          <a href="#galleria" class="drawer-link">Galleria Foto</a>
+          <a href="#stanze" class="drawer-link">Guida Stanze</a>
+          <a href="#acquisti" class="drawer-link">Lista Acquisti</a>
+          <button type="button" id="mobile-print-btn" class="drawer-action">Stampa / Salva PDF</button>
+        </nav>
+      </div>
     </header>
+    <div id="mobile-backdrop" class="mobile-backdrop" hidden></div>
 
     <main id="top" class="container">
       <!-- Listing Title & Hero Mosaic -->
@@ -109,47 +128,84 @@
         </div>
       </section>
 
-      <!-- Interactive 1:100 Floor Plan -->
+      <!-- Interactive Before / After Floor Plan Dragger (Clean, No Side Prices) -->
       <section id="planimetria" class="section">
         <div class="section-header">
           <div>
-            <h2>Planimetria interattiva (Scala 1:100)</h2>
-            <p class="section-sub">Tocca una stanza sulla mappa per vedere misure, luce naturale e lista acquisti dedicata.</p>
+            <h2>Planimetria — Prima e Dopo</h2>
+            <p class="section-sub">Trascina il cursore al centro per confrontare la casa vuota con il progetto arredato.</p>
           </div>
-          <div class="segmented" role="tablist" aria-label="Vista planimetria">
-            <button type="button" class="seg-btn active" data-plan-mode="svg">Pianta 1:100</button>
-            <button type="button" class="seg-btn" data-plan-mode="designA">Arredata Design A</button>
+          <div class="segmented" role="group" aria-label="Scelta rapida vista planimetria">
+            <button type="button" class="seg-btn" data-split-jump="100">Vuota</button>
+            <button type="button" class="seg-btn active" data-split-jump="50">50 / 50</button>
+            <button type="button" class="seg-btn" data-split-jump="0">Arredata</button>
           </div>
         </div>
 
-        <div class="plan-layout">
-          <div class="plan-canvas-card">
-            <div class="plan-stage" id="plan-stage">
-              <img id="plan-img-svg" src="assets/floorplan-1-100.svg" alt="Planimetria 1:100 Via Santo Stefano 23, Napoli" class="plan-img" />
-              <img id="plan-img-designA" src="images/floorplan-design-a.webp" alt="Planimetria Arredata Design A" class="plan-img" hidden />
-              <div id="plan-designA-fallback" class="plan-fallback" hidden>
-                <strong>Immagine Design A non ancora caricata</strong>
-                <span>Salva il file come <code>images/floorplan-design-a.webp</code> nella cartella del progetto.</span>
+        <div class="compare-shell">
+          <div
+            id="plan-compare"
+            class="compare-frame"
+            style="--split: 50%;"
+            role="group"
+            aria-label="Confronto interattivo planimetria vuota e arredata"
+          >
+            <!-- Bottom layer: Arredata (Right side) -->
+            <img
+              src="images/floorplan-design-a.webp"
+              alt="Planimetria arredata Casa Vomero"
+              class="compare-img"
+              draggable="false"
+            />
+
+            <!-- Top clipped layer: Vuota (Left side) -->
+            <div class="compare-before-layer">
+              <img
+                src="images/floorplan-empty.webp"
+                alt="Planimetria originale vuota Casa Vomero"
+                class="compare-img"
+                draggable="false"
+              />
+            </div>
+
+            <!-- Corner Labels -->
+            <span class="compare-pill compare-pill-left">Prima • Vuota</span>
+            <span class="compare-pill compare-pill-right">Dopo • Arredata</span>
+
+            <!-- Draggable Divider & Handle -->
+            <div
+              id="compare-divider"
+              class="compare-divider"
+              role="slider"
+              tabindex="0"
+              aria-label="Cursore confronto planimetria vuota e arredata"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+            >
+              <div class="compare-line"></div>
+              <div class="compare-handle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 3 12 9 6"></polyline>
+                  <polyline points="15 6 21 12 15 18"></polyline>
+                </svg>
               </div>
-              <div id="plan-pins" class="plan-pins"></div>
             </div>
           </div>
-
-          <aside class="plan-inspector" id="plan-inspector" aria-live="polite"></aside>
         </div>
       </section>
 
-      <!-- Masonry Photo Gallery -->
+      <!-- Uniform Walk-Through Photo Gallery -->
       <section id="galleria" class="section">
         <div class="section-header">
           <div>
             <h2>Galleria degli ambienti</h2>
-            <p class="section-sub">Filtra per stanza e clicca una foto per aprire la vista a schermo intero.</p>
+            <p class="section-sub">Un percorso stanza dopo stanza, dall'ingresso fino allo studio sul fondo. Tocca una foto per ingrandirla.</p>
           </div>
         </div>
 
         <div class="filter-bar" id="gallery-filters" role="tablist" aria-label="Filtra foto per stanza"></div>
-        <div class="masonry-grid" id="masonry-grid"></div>
+        <div class="photo-grid" id="photo-grid"></div>
       </section>
 
       <!-- Room-by-Room Guide & Sticky Purchase Cards -->
@@ -185,7 +241,6 @@
           <strong>Casa Vomero — Via Santo Stefano 23, Napoli</strong>
           <p>Progetto arredi &amp; logistica chiavi in mano • Budget verificato €9.621 (€8.441 arredi + €1.180 consegna, montaggio e posa).</p>
         </div>
-        <button type="button" id="footer-lock-btn" class="btn-ghost btn-sm">Blocca pagina</button>
       </div>
     </footer>
   </div>
@@ -195,10 +250,6 @@
     <div class="lightbox-top">
       <div id="lightbox-counter" class="lightbox-counter"></div>
       <div class="lightbox-controls">
-        <div class="segmented segmented-dark" id="lightbox-mode-toggle">
-          <button type="button" class="seg-btn active" data-lb-mode="after">Progetto 3D</button>
-          <button type="button" class="seg-btn" data-lb-mode="before">Foto Prima</button>
-        </div>
         <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Chiudi">✕</button>
       </div>
     </div>
