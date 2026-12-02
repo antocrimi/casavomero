@@ -2074,11 +2074,6 @@ window.CASA_DATA = {
     }
   });
 
-  if (isSessionValid()) {
-    unlockApp();
-  } else {
-    pwdInput.focus();
-  }
 
   // ---------------------------------------------------------------------------
   // App State
@@ -2092,7 +2087,8 @@ window.CASA_DATA = {
 
   function loadChecked() {
     try {
-      return new Set(JSON.parse(localStorage.getItem(CFG.checklistStorageKey) || "[]"));
+      const parsed = JSON.parse(localStorage.getItem(CFG.checklistStorageKey) || "[]");
+      return new Set(Array.isArray(parsed) ? parsed : []);
     } catch (_) {
       return new Set();
     }
@@ -2596,6 +2592,15 @@ window.CASA_DATA = {
       if (e.key === "ArrowLeft") stepLightbox(-1);
       if (e.key === "ArrowRight") stepLightbox(1);
     });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Boot (runs only after all state, helpers, and DOM references are initialized)
+  // ---------------------------------------------------------------------------
+  if (isSessionValid()) {
+    unlockApp();
+  } else {
+    pwdInput.focus();
   }
 })();
 
