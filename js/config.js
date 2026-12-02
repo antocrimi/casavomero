@@ -1,7 +1,7 @@
 /**
  * Casa Vomero — Configurazione Sicurezza & Accesso
  * ------------------------------------------------
- * Password attuale già impostata (hash SHA-256 salato).
+ * Password di famiglia già impostata (hash SHA-256 salato).
  * Per cambiarla in futuro:
  *   Opzione A (terminale): node scripts/set-password.mjs "LaNuovaPassword"
  *   Opzione B (browser):   apri tools/password-helper.html, genera i valori e incollali qui.

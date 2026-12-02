@@ -5,7 +5,7 @@
   const DATA = window.CASA_DATA;
 
   // ---------------------------------------------------------------------------
-  // Pure-JS SHA-256 fallback (ensures password works even on file:// or HTTP)
+  // Pure-JS SHA-256 fallback (works on file://, HTTP, and HTTPS)
   // ---------------------------------------------------------------------------
   function sha256Fallback(ascii) {
     const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
@@ -87,7 +87,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Auth State & Lock Screen
+  // Auth Gate
   // ---------------------------------------------------------------------------
   const authGate = document.getElementById("auth-gate");
   const appEl = document.getElementById("app");
@@ -120,16 +120,6 @@
       initApp();
       appInitialized = true;
     }
-  }
-
-  function lockApp() {
-    localStorage.removeItem(CFG.storageKey);
-    sessionStorage.removeItem(CFG.storageKey);
-    pwdInput.value = "";
-    authError.hidden = true;
-    appEl.hidden = true;
-    authGate.hidden = false;
-    pwdInput.focus();
   }
 
   document.getElementById("auth-title").textContent = CFG.lockTitle;
@@ -170,15 +160,12 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Main App State
+  // App State
   // ---------------------------------------------------------------------------
-  const localPhotoMap = new Map(); // filename.toLowerCase() -> objectURL
-  let activeGalleryRoom = "ALL";
+  let activeGalleryGroup = "ALL";
   let activeBatch = "ALL";
-  let selectedPlanRoom = "R4A";
   let lbList = [];
   let lbIndex = 0;
-  let lbMode = "after";
 
   const formatEUR = (n) => "€" + Number(n).toLocaleString("it-IT");
 
@@ -203,53 +190,146 @@
     renderTracker();
   }
 
-  function resolveImgUrl(path) {
-    if (!path) return "";
-    const base = path.split("/").pop().toLowerCase();
-    if (localPhotoMap.has(base)) return localPhotoMap.get(base);
-    // Also match without extension (e.g. user drops r1-01.jpg instead of r1-01.webp)
-    const stem = base.replace(/\.[^.]+$/, "");
-    for (const [k, url] of localPhotoMap.entries()) {
-      if (k.replace(/\.[^.]+$/, "") === stem) return url;
+  // ---------------------------------------------------------------------------
+  // Mobile Burger Menu
+  // ---------------------------------------------------------------------------
+  function setupMobileMenu() {
+    const burgerBtn = document.getElementById("burger-btn");
+    const drawer = document.getElementById("mobile-drawer");
+    const backdrop = document.getElementById("mobile-backdrop");
+    const mobilePrintBtn = document.getElementById("mobile-print-btn");
+
+    function setOpen(open) {
+      burgerBtn.setAttribute("aria-expanded", String(open));
+      burgerBtn.setAttribute("aria-label", open ? "Chiudi menu di navigazione" : "Apri menu di navigazione");
+      drawer.hidden = !open;
+      backdrop.hidden = !open;
     }
-    return path;
-  }
 
-  function createMediaEl(item, mode = "after") {
-    const srcPath = mode === "before" ? item.beforeFile : item.file;
-    const resolved = resolveImgUrl(srcPath);
-    const wrap = document.createElement("div");
-    wrap.style.width = "100%";
-    wrap.style.height = "100%";
-
-    const img = document.createElement("img");
-    img.src = resolved;
-    img.alt = item.title;
-    img.loading = "lazy";
-
-    const placeholder = document.createElement("div");
-    placeholder.className = "photo-placeholder";
-    placeholder.style.setProperty("--tone", item.tone || "#d8d1c7");
-    placeholder.innerHTML = `
-      <div class="ph-top">
-        <span class="ph-badge">${item.room}${mode === "before" ? " • PRIMA" : ""}</span>
-        <span class="ph-file">${srcPath}</span>
-      </div>
-      <div>
-        <div class="ph-title">${item.title}</div>
-        <div class="ph-sub">${mode === "before" ? "Aggiungi la foto originale prima dei lavori in questa posizione." : item.caption}</div>
-      </div>
-    `;
-    placeholder.hidden = true;
-
-    img.addEventListener("error", () => {
-      img.hidden = true;
-      placeholder.hidden = false;
+    burgerBtn.addEventListener("click", () => {
+      const isOpen = burgerBtn.getAttribute("aria-expanded") === "true";
+      setOpen(!isOpen);
     });
 
-    wrap.appendChild(img);
-    wrap.appendChild(placeholder);
-    return wrap;
+    backdrop.addEventListener("click", () => setOpen(false));
+
+    drawer.querySelectorAll(".drawer-link").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    mobilePrintBtn.addEventListener("click", () => {
+      setOpen(false);
+      setTimeout(() => window.print(), 120);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && burgerBtn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Before / After Floor Plan Comparison Dragger
+  // ---------------------------------------------------------------------------
+  function setupFloorPlanDragger() {
+    const frame = document.getElementById("plan-compare");
+    const divider = document.getElementById("compare-divider");
+    const jumpBtns = document.querySelectorAll("[data-split-jump]");
+
+    let splitPct = 50;
+    let dragging = false;
+
+    function updateSplit(pct) {
+      splitPct = Math.max(0, Math.min(100, pct));
+      frame.style.setProperty("--split", splitPct.toFixed(2) + "%");
+      divider.setAttribute("aria-valuenow", String(Math.round(splitPct)));
+      jumpBtns.forEach((b) => {
+        const target = Number(b.dataset.splitJump);
+        b.classList.toggle("active", Math.abs(splitPct - target) < 3);
+      });
+    }
+
+    function pctFromClientX(clientX) {
+      const rect = frame.getBoundingClientRect();
+      return ((clientX - rect.left) / rect.width) * 100;
+    }
+
+    // Drag smoothly from the divider/handle (prevents blocking vertical mobile scroll)
+    divider.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      dragging = true;
+      frame.classList.add("is-dragging");
+      if (divider.setPointerCapture) divider.setPointerCapture(e.pointerId);
+      updateSplit(pctFromClientX(e.clientX));
+    });
+
+    divider.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      updateSplit(pctFromClientX(e.clientX));
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      frame.classList.remove("is-dragging");
+      if (e && divider.releasePointerCapture) {
+        try { divider.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+    }
+
+    divider.addEventListener("pointerup", endDrag);
+    divider.addEventListener("pointercancel", endDrag);
+
+    // Desktop click-and-drag anywhere on the floor plan; mobile tap-to-jump without blocking vertical scroll
+    frame.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("#compare-divider")) return;
+      if (e.pointerType === "mouse") {
+        e.preventDefault();
+        dragging = true;
+        frame.classList.add("is-dragging");
+        if (frame.setPointerCapture) frame.setPointerCapture(e.pointerId);
+        updateSplit(pctFromClientX(e.clientX));
+      }
+    });
+
+    frame.addEventListener("pointermove", (e) => {
+      if (!dragging || e.pointerType !== "mouse") return;
+      updateSplit(pctFromClientX(e.clientX));
+    });
+
+    frame.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "mouse") {
+        dragging = false;
+        frame.classList.remove("is-dragging");
+      }
+    });
+
+    frame.addEventListener("click", (e) => {
+      if (e.target.closest("#compare-divider")) return;
+      updateSplit(pctFromClientX(e.clientX));
+    });
+
+    // Keyboard accessibility
+    divider.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); updateSplit(splitPct - 5); }
+      if (e.key === "ArrowRight") { e.preventDefault(); updateSplit(splitPct + 5); }
+      if (e.key === "Home") { e.preventDefault(); updateSplit(0); }
+      if (e.key === "End") { e.preventDefault(); updateSplit(100); }
+    });
+
+    // Quick preset buttons (Vuota / 50-50 / Arredata)
+    jumpBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        updateSplit(Number(btn.dataset.splitJump));
+      });
+    });
+
+    updateSplit(50);
   }
 
   // ---------------------------------------------------------------------------
@@ -266,12 +346,18 @@
 
     const heroEl = document.getElementById("bento-hero");
     heroEl.innerHTML = "";
-    const heroPhotos = DATA.gallery.filter(g => typeof g.heroSlot === "number").sort((a, b) => a.heroSlot - b.heroSlot);
+    const heroPhotos = DATA.gallery
+      .filter(g => typeof g.heroSlot === "number")
+      .sort((a, b) => a.heroSlot - b.heroSlot);
+
     heroPhotos.forEach((photo) => {
       const tile = document.createElement("div");
       tile.className = "bento-tile";
-      tile.appendChild(createMediaEl(photo));
-      tile.addEventListener("click", () => openLightbox(DATA.gallery, DATA.gallery.findIndex(x => x.id === photo.id)));
+      tile.innerHTML = `<img src="${photo.file}" alt="${photo.title}" loading="eager" />`;
+      tile.addEventListener("click", () => {
+        const idx = DATA.gallery.findIndex(x => x.id === photo.id);
+        openLightbox(DATA.gallery, idx);
+      });
       heroEl.appendChild(tile);
     });
 
@@ -284,139 +370,60 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Render Interactive Floor Plan
-  // ---------------------------------------------------------------------------
-  function renderPlan() {
-    const pinsEl = document.getElementById("plan-pins");
-    pinsEl.innerHTML = "";
-    DATA.rooms.forEach((room) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "plan-pin" + (room.id === selectedPlanRoom ? " active" : "");
-      btn.style.left = room.pin.x + "%";
-      btn.style.top = room.pin.y + "%";
-      btn.textContent = room.code;
-      btn.title = `${room.code} — ${room.name}`;
-      btn.addEventListener("click", () => {
-        selectedPlanRoom = room.id;
-        renderPlan();
-      });
-      pinsEl.appendChild(btn);
-    });
-
-    const room = DATA.rooms.find(r => r.id === selectedPlanRoom) || DATA.rooms[0];
-    const items = DATA.shopping.filter(i => i.room === room.id);
-    const roomTotal = items.reduce((sum, i) => sum + i.price, 0);
-
-    document.getElementById("plan-inspector").innerHTML = `
-      <span class="inspector-code">${room.code}</span>
-      <h3>${room.name}</h3>
-      <div class="inspector-meta">${room.area} • ${room.dims} • ${room.exposure}</div>
-      <p class="inspector-desc">${room.description}</p>
-      <div class="inspector-sun"><strong>Luce &amp; comfort:</strong> ${room.sunNote}</div>
-      <div class="inspector-stats">
-        <span>Arredi da acquistare (${items.length} ${items.length === 1 ? "voce" : "voci"})</span>
-        <strong>${roomTotal > 0 ? formatEUR(roomTotal) : "Già completa"}</strong>
-      </div>
-      <a href="#room-${room.id}" class="btn-primary" style="width:100%">Vai alla scheda ${room.code} ↓</a>
-    `;
-  }
-
-  function setupPlanModeToggle() {
-    const svgImg = document.getElementById("plan-img-svg");
-    const designImg = document.getElementById("plan-img-designA");
-    const fallback = document.getElementById("plan-designA-fallback");
-    const pins = document.getElementById("plan-pins");
-
-    designImg.addEventListener("error", () => {
-      if (!designImg.hidden) {
-        designImg.hidden = true;
-        fallback.hidden = false;
-      }
-    });
-
-    document.querySelectorAll("[data-plan-mode]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-plan-mode]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const mode = btn.dataset.planMode;
-        if (mode === "svg") {
-          svgImg.hidden = false;
-          designImg.hidden = true;
-          fallback.hidden = true;
-          pins.hidden = false;
-        } else {
-          svgImg.hidden = true;
-          fallback.hidden = true;
-          designImg.src = resolveImgUrl("images/floorplan-design-a.webp");
-          designImg.hidden = false;
-          pins.hidden = true;
-        }
-      });
-    });
-  }
-
-  // ---------------------------------------------------------------------------
-  // Render Masonry Gallery
+  // Render Uniform Walk-Through Photo Grid (Entrance -> Top-Right)
   // ---------------------------------------------------------------------------
   function renderGallery() {
     const filterEl = document.getElementById("gallery-filters");
-    const roomTabs = [
-      { id: "ALL", label: `Tutti (${DATA.gallery.length})` },
-      { id: "R4A", label: "R4A Pranzo" },
-      { id: "R4B", label: "R4B Lounge" },
-      { id: "R1", label: "R1 Camera" },
-      { id: "R2", label: "R2 Sala TV" },
-      { id: "R3", label: "R3 Studio" },
-      { id: "R5", label: "R5 Cucina" },
-      { id: "R6", label: "R6 Bagno" },
-      { id: "R8", label: "R8/R9 Ingresso" }
+    const tabs = [
+      { id: "ALL", label: `Tutte (${DATA.gallery.length})` },
+      { id: "ingresso", label: "Ingresso & Corridoio" },
+      { id: "salone", label: "Salone" },
+      { id: "cucina", label: "Cucina" },
+      { id: "bagno-principale", label: "Bagno Principale" },
+      { id: "camera", label: "Camera Padronale" },
+      { id: "sala-tv", label: "Sala TV" },
+      { id: "studio", label: "Studio" }
     ];
 
     filterEl.innerHTML = "";
-    roomTabs.forEach(tab => {
+    tabs.forEach(tab => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "filter-pill" + (activeGalleryRoom === tab.id ? " active" : "");
+      btn.className = "filter-pill" + (activeGalleryGroup === tab.id ? " active" : "");
       btn.textContent = tab.label;
       btn.addEventListener("click", () => {
-        activeGalleryRoom = tab.id;
+        activeGalleryGroup = tab.id;
         renderGallery();
       });
       filterEl.appendChild(btn);
     });
 
-    const filtered = activeGalleryRoom === "ALL"
+    const filtered = activeGalleryGroup === "ALL"
       ? DATA.gallery
-      : DATA.gallery.filter(g => g.room === activeGalleryRoom);
+      : DATA.gallery.filter(g => g.group === activeGalleryGroup);
 
-    const grid = document.getElementById("masonry-grid");
+    const grid = document.getElementById("photo-grid");
     grid.innerHTML = "";
     filtered.forEach((item, idx) => {
       const card = document.createElement("article");
-      card.className = "masonry-card";
-      const media = document.createElement("div");
-      media.className = "masonry-media";
-      media.style.aspectRatio = item.aspect || "4 / 3";
-      media.appendChild(createMediaEl(item));
-
-      const body = document.createElement("div");
-      body.className = "masonry-body";
-      body.innerHTML = `
-        <div class="masonry-tag">${item.room}</div>
-        <h3>${item.title}</h3>
-        <p>${item.caption}</p>
+      card.className = "photo-card";
+      card.innerHTML = `
+        <div class="photo-media">
+          <img src="${item.file}" alt="${item.title}" loading="lazy" />
+          <span class="photo-step-badge">${item.roomLabel}</span>
+        </div>
+        <div class="photo-body">
+          <h3>${item.title}</h3>
+          <p>${item.caption}</p>
+        </div>
       `;
-
-      card.appendChild(media);
-      card.appendChild(body);
       card.addEventListener("click", () => openLightbox(filtered, idx));
       grid.appendChild(card);
     });
   }
 
   // ---------------------------------------------------------------------------
-  // Render Room-by-Room Sections
+  // Render Room-by-Room Sections (Entrance -> Top-Right)
   // ---------------------------------------------------------------------------
   function renderRooms() {
     const container = document.getElementById("rooms-container");
@@ -427,19 +434,18 @@
       section.className = "room-section";
       section.id = `room-${room.id}`;
 
-      const roomPhotos = DATA.gallery.filter(g => g.room === room.id);
-      const roomItems = DATA.shopping.filter(i => i.room === room.id);
+      const roomPhotos = DATA.gallery.filter(g => g.roomId === room.id);
+      const roomItems = DATA.shopping.filter(i => i.roomId === room.id);
       const subtotal = roomItems.reduce((s, i) => s + i.price, 0);
 
       const left = document.createElement("div");
       left.innerHTML = `
         <div class="room-head">
-          <span class="room-code-pill">${room.code}</span>
           <h3>${room.name}</h3>
         </div>
         <div class="room-specs-line">${room.area} • ${room.dims} • ${room.exposure}</div>
         <p class="room-desc">${room.description}</p>
-        <div class="room-sun-box"><strong>Nota tecnica &amp; luce:</strong> ${room.sunNote}</div>
+        <div class="room-sun-box"><strong>Luce &amp; comfort:</strong> ${room.sunNote}</div>
       `;
 
       if (roomPhotos.length > 0) {
@@ -448,7 +454,7 @@
         roomPhotos.forEach((photo, idx) => {
           const thumb = document.createElement("div");
           thumb.className = "room-thumb";
-          thumb.appendChild(createMediaEl(photo));
+          thumb.innerHTML = `<img src="${photo.file}" alt="${photo.title}" loading="lazy" />`;
           thumb.addEventListener("click", () => openLightbox(roomPhotos, idx));
           strip.appendChild(thumb);
         });
@@ -456,7 +462,7 @@
       } else {
         const note = document.createElement("div");
         note.className = "room-no-photo-note";
-        note.innerHTML = `<strong>Finiture coordinate con R6:</strong> stesso mobile sospeso in noce, specchio arrotondato, ottone spazzolato e luce calda 2700K in formato compatto da 60 cm.`;
+        note.innerHTML = `<strong>Finiture coordinate con il Bagno Principale:</strong> stesso mobile sospeso in noce, specchio arrotondato, ottone spazzolato e luce calda 2700K in formato compatto da 60 cm.`;
         left.appendChild(note);
       }
 
@@ -517,7 +523,7 @@
   function renderTracker() {
     const allRows = [
       ...DATA.shopping.map(i => ({ ...i, isService: false })),
-      ...DATA.services.map(s => ({ ...s, room: "Servizi", isService: true }))
+      ...DATA.services.map(s => ({ ...s, isService: true }))
     ];
     const doneCount = allRows.filter(r => checkedSet.has(r.id)).length;
     const doneEuro = allRows.filter(r => checkedSet.has(r.id)).reduce((s, r) => s + r.price, 0);
@@ -579,7 +585,7 @@
       el.className = "tracker-row" + (done ? " is-done" : "");
       el.innerHTML = `
         <input type="checkbox" ${done ? "checked" : ""} aria-label="Segna ${row.name}" />
-        <span class="vendor-pill batch-${row.batch}">${row.room}</span>
+        <span class="vendor-pill batch-${row.batch}">${row.roomLabel}</span>
         <div>
           <div class="tr-title">${row.name}</div>
           <div class="tr-spec">${row.vendor} • ${row.spec}</div>
@@ -601,8 +607,6 @@
   function openLightbox(list, index) {
     lbList = list;
     lbIndex = Math.max(0, index);
-    lbMode = "after";
-    updateLightboxToggleUI();
     renderLightbox();
     lbEl.hidden = false;
     document.body.style.overflow = "hidden";
@@ -613,23 +617,13 @@
     document.body.style.overflow = "";
   }
 
-  function updateLightboxToggleUI() {
-    document.querySelectorAll("[data-lb-mode]").forEach(b => {
-      b.classList.toggle("active", b.dataset.lbMode === lbMode);
-    });
-  }
-
   function renderLightbox() {
     const item = lbList[lbIndex];
     if (!item) return;
-    const toggleWrap = document.getElementById("lightbox-mode-toggle");
-    if (toggleWrap) toggleWrap.hidden = !item.beforeFile;
-    if (!item.beforeFile) lbMode = "after";
-    document.getElementById("lightbox-counter").textContent = `${lbIndex + 1} / ${lbList.length} • ${item.room}`;
-    document.getElementById("lightbox-title").textContent = item.title + (lbMode === "before" ? " (Foto Prima)" : "");
+    document.getElementById("lightbox-counter").textContent = `${lbIndex + 1} / ${lbList.length} • ${item.roomLabel}`;
+    document.getElementById("lightbox-title").textContent = item.title;
     document.getElementById("lightbox-desc").textContent = item.caption;
-    lbStage.innerHTML = "";
-    lbStage.appendChild(createMediaEl(item, lbMode));
+    lbStage.innerHTML = `<img src="${item.file}" alt="${item.title}" />`;
   }
 
   function stepLightbox(dir) {
@@ -638,18 +632,16 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Init Main App Events
+  // Init Main App
   // ---------------------------------------------------------------------------
   function initApp() {
+    setupMobileMenu();
+    setupFloorPlanDragger();
     renderHero();
-    renderPlan();
-    setupPlanModeToggle();
     renderGallery();
     renderRooms();
     renderTracker();
 
-    document.getElementById("lock-btn").addEventListener("click", lockApp);
-    document.getElementById("footer-lock-btn").addEventListener("click", lockApp);
     document.getElementById("print-btn").addEventListener("click", () => window.print());
     document.getElementById("reset-checks-btn").addEventListener("click", () => {
       if (confirm("Vuoi azzerare tutte le spunte della lista acquisti?")) {
@@ -660,27 +652,9 @@
       }
     });
 
-    // Local photo tester
-    document.getElementById("local-photo-input").addEventListener("change", (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      files.forEach(f => localPhotoMap.set(f.name.toLowerCase(), URL.createObjectURL(f)));
-      renderHero();
-      renderGallery();
-      renderRooms();
-    });
-
-    // Lightbox events
     document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
     document.getElementById("lightbox-prev").addEventListener("click", () => stepLightbox(-1));
     document.getElementById("lightbox-next").addEventListener("click", () => stepLightbox(1));
-    document.querySelectorAll("[data-lb-mode]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        lbMode = btn.dataset.lbMode;
-        updateLightboxToggleUI();
-        renderLightbox();
-      });
-    });
     document.addEventListener("keydown", (e) => {
       if (lbEl.hidden) return;
       if (e.key === "Escape") closeLightbox();
