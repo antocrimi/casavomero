@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>Casa Vomero — Progetto Arredi Famiglia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ================= PASSWORD GATE ================= -->
+  <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="auth-card">
+      <div class="auth-badge">Accesso Riservato</div>
+      <h1 id="auth-title" class="auth-title">Casa Vomero</h1>
+      <p id="auth-subtitle" class="auth-subtitle">Progetto arredi e lista acquisti — riservato alla famiglia.</p>
+
+      <form id="auth-form" class="auth-form" autocomplete="on">
+        <label for="auth-password" class="auth-label">Password di famiglia</label>
+        <div class="auth-input-wrap">
+          <input
+            id="auth-password"
+            name="password"
+            type="password"
+            class="auth-input"
+            placeholder="Inserisci la password"
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" id="toggle-pwd-btn" class="auth-toggle" aria-label="Mostra o nascondi password">Mostra</button>
+        </div>
+
+        <label class="auth-remember">
+          <input type="checkbox" id="auth-remember" checked />
+          <span>Resta connesso su questo dispositivo (30 giorni)</span>
+        </label>
+
+        <p id="auth-error" class="auth-error" role="alert" hidden>Password non corretta. Riprova.</p>
+
+        <button type="submit" class="btn-primary auth-submit">Entra nel progetto</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MAIN PROTECTED APPLICATION ================= -->
+  <div id="app" hidden>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-text">Casa Vomero</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigazione sezioni">
+          <a href="#planimetria">Planimetria</a>
+          <a href="#galleria">Foto</a>
+          <a href="#stanze">Stanze</a>
+          <a href="#acquisti">Lista Acquisti</a>
+        </nav>
+
+        <div class="header-actions">
+          <label class="btn-ghost btn-sm upload-trigger" title="Carica immagini locali dal tuo dispositivo per testare il sito prima del push su Git">
+            <span>Test foto locali</span>
+            <input type="file" id="local-photo-input" accept="image/*" multiple hidden />
+          </label>
+          <button type="button" id="print-btn" class="btn-ghost btn-sm">Stampa</button>
+          <button type="button" id="lock-btn" class="btn-ghost btn-sm" title="Blocca accesso">Esci</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <!-- Listing Title & Hero Mosaic -->
+      <section class="hero-section">
+        <div class="hero-heading">
+          <div>
+            <h1 id="site-title">Casa Vomero — Via Santo Stefano 23</h1>
+            <div class="hero-meta" id="hero-meta"></div>
+          </div>
+          <div class="hero-budget-pill">
+            <span class="pill-label">Budget chiavi in mano</span>
+            <strong id="hero-total">€9.621</strong>
+          </div>
+        </div>
+
+        <div class="bento-hero" id="bento-hero"></div>
+      </section>
+
+      <!-- Highlights Strip -->
+      <section class="highlights-strip" aria-label="Punti chiave del progetto">
+        <div class="highlight-card">
+          <div class="highlight-kicker">Stile Continuo</div>
+          <div class="highlight-title">Mid-Scandi caldo</div>
+          <p>Rovere chiaro, noce caldo, tessuti bouclé avena e dettagli in ottone spazzolato su tutti gli ambienti.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-kicker">Zero Fatica</div>
+          <div class="highlight-title">3 Lotti chiavi in mano</div>
+          <p>Solo 3 negozi con consegna al 4° piano e montaggio incluso (IKEA, Westwing, Leroy Merlin) + 1 giorno di elettricista.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-kicker">Ergonomia</div>
+          <div class="highlight-title">Pensata per il comfort</div>
+          <p>Sedie con braccioli per alzarsi facilmente, armadio scorrevole con ≥87 cm di passaggio e feltrini PTFE in cucina.</p>
+        </div>
+      </section>
+
+      <!-- Interactive 1:100 Floor Plan -->
+      <section id="planimetria" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Planimetria interattiva (Scala 1:100)</h2>
+            <p class="section-sub">Tocca una stanza sulla mappa per vedere misure, luce naturale e lista acquisti dedicata.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Vista planimetria">
+            <button type="button" class="seg-btn active" data-plan-mode="svg">Pianta 1:100</button>
+            <button type="button" class="seg-btn" data-plan-mode="designA">Arredata Design A</button>
+          </div>
+        </div>
+
+        <div class="plan-layout">
+          <div class="plan-canvas-card">
+            <div class="plan-stage" id="plan-stage">
+              <img id="plan-img-svg" src="assets/floorplan-1-100.svg" alt="Planimetria 1:100 Via Santo Stefano 23, Napoli" class="plan-img" />
+              <img id="plan-img-designA" src="images/floorplan-design-a.png" alt="Planimetria Arredata Design A" class="plan-img" hidden />
+              <div id="plan-designA-fallback" class="plan-fallback" hidden>
+                <strong>Immagine Design A non ancora caricata</strong>
+                <span>Salva il file come <code>images/floorplan-design-a.png</code> nella cartella del progetto.</span>
+              </div>
+              <div id="plan-pins" class="plan-pins"></div>
+            </div>
+          </div>
+
+          <aside class="plan-inspector" id="plan-inspector" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <!-- Masonry Photo Gallery -->
+      <section id="galleria" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Galleria degli ambienti</h2>
+            <p class="section-sub">Filtra per stanza e clicca una foto per aprire la vista a schermo intero con confronto Prima / Dopo.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="gallery-filters" role="tablist" aria-label="Filtra foto per stanza"></div>
+        <div class="masonry-grid" id="masonry-grid"></div>
+      </section>
+
+      <!-- Room-by-Room Guide & Sticky Purchase Cards -->
+      <section id="stanze" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Guida stanza per stanza</h2>
+            <p class="section-sub">Ogni ambiente ha la sua scheda acquisti dedicata con link diretti ai negozi italiani e l'elenco di ciò che avete già in casa.</p>
+          </div>
+        </div>
+        <div id="rooms-container" class="rooms-stack"></div>
+      </section>
+
+      <!-- Master 3-Batch White-Glove Checkout Tracker -->
+      <section id="acquisti" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Lista acquisti master — 3 Lotti Napoli</h2>
+            <p class="section-sub">Spunta le voci man mano che ordini: il progresso viene salvato automaticamente sul dispositivo.</p>
+          </div>
+          <button type="button" id="reset-checks-btn" class="btn-ghost btn-sm">Azzera spunte</button>
+        </div>
+
+        <div class="tracker-summary" id="tracker-summary"></div>
+        <div class="filter-bar" id="batch-filters" role="tablist" aria-label="Filtra per negozio"></div>
+        <div class="tracker-list" id="tracker-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Casa Vomero — Via Santo Stefano 23, Napoli</strong>
+          <p>Progetto arredi &amp; logistica chiavi in mano • Budget verificato €9.621 (€8.441 arredi + €1.180 consegna, montaggio e posa).</p>
+        </div>
+        <button type="button" id="footer-lock-btn" class="btn-ghost btn-sm">Blocca pagina</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= FULLSCREEN LIGHTBOX ================= -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Anteprima foto" hidden>
+    <div class="lightbox-top">
+      <div id="lightbox-counter" class="lightbox-counter"></div>
+      <div class="lightbox-controls">
+        <div class="segmented segmented-dark" id="lightbox-mode-toggle">
+          <button type="button" class="seg-btn active" data-lb-mode="after">Progetto 3D</button>
+          <button type="button" class="seg-btn" data-lb-mode="before">Foto Prima</button>
+        </div>
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Chiudi">✕</button>
+      </div>
+    </div>
+
+    <div class="lightbox-body">
+      <button type="button" id="lightbox-prev" class="lb-nav lb-prev" aria-label="Foto precedente">‹</button>
+      <div class="lightbox-stage" id="lightbox-stage"></div>
+      <button type="button" id="lightbox-next" class="lb-nav lb-next" aria-label="Foto successiva">›</button>
+    </div>
+
+    <div class="lightbox-caption">
+      <strong id="lightbox-title"></strong>
+      <span id="lightbox-desc"></span>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
