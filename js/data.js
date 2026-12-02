@@ -74,8 +74,7 @@ window.CASA_DATA = {
         "2 tavolini rotondi ai lati del divano letto e lampade d'accento"
       ],
       "photos": [
-        "r3-01",
-        "r3-02"
+        "r3-01"
       ]
     },
     {
@@ -140,6 +139,7 @@ window.CASA_DATA = {
         "Barra porta-utensili nera opaca (45 cm) e piccoli elettrodomestici"
       ],
       "photos": [
+        "r5-02",
         "r5-01"
       ]
     },
@@ -180,9 +180,7 @@ window.CASA_DATA = {
       "alreadyOwned": [
         "Lavatrice (in basso a destra), doccia angolare (in basso a sinistra) e WC esistenti"
       ],
-      "photos": [
-        "r7-01"
-      ]
+      "photos": []
     },
     {
       "id": "R8",
@@ -203,165 +201,161 @@ window.CASA_DATA = {
       ],
       "photos": [
         "r8-01",
-        "r9-01"
+        "r8-02",
+        "r9-01",
+        "r9-02"
       ]
     }
   ],
   "gallery": [
     {
-      "id": "hero-capri",
+      "id": "r4a-01",
       "room": "R4A",
-      "title": "Salone R4A — Vista Pranzo & Luce WSW",
-      "caption": "Tavolo in noce 6 posti, poltroncine bouclé avena e lampadario Grover a sfere opaline.",
+      "title": "Salone R4A → R4B — Vista Panoramica",
+      "caption": "Tavolo in noce 6 posti, sedie bouclé con braccioli, lampadario Grover a sfere opaline e vista sull'alcova lounge.",
       "file": "images/r4a-01.webp",
-      "beforeFile": "images/r4a-01-before.webp",
-      "aspect": "4 / 3",
+      "aspect": "3 / 4",
       "heroSlot": 0,
       "tone": "#D8CFC4"
     },
     {
-      "id": "r4b-01",
-      "room": "R4B",
-      "title": "Salone R4B — Alcova Lounge",
-      "caption": "Divano 2 posti nella nicchia scanalata 2,20 m e poltrona singola lato finestra.",
-      "file": "images/r4b-01.webp",
-      "beforeFile": "images/r4b-01-before.webp",
-      "aspect": "3 / 4",
-      "heroSlot": 1,
-      "tone": "#CFC6BA"
-    },
-    {
       "id": "r1-01",
       "room": "R1",
-      "title": "Camera Padronale R1 — Vista Letto",
-      "caption": "Letto Dorelan esistente con armadio scorrevole in rovere chiaro e passaggio ≥87 cm.",
+      "title": "Camera Padronale R1 — Vista Mare & Letto",
+      "caption": "Letto matrimoniale Dorelan esistente, armadio scorrevole in rovere chiaro e vista panoramica sul Golfo.",
       "file": "images/r1-01.webp",
-      "beforeFile": "images/r1-01-before.webp",
-      "aspect": "4 / 3",
-      "heroSlot": 2,
+      "aspect": "3 / 4",
+      "heroSlot": 1,
       "tone": "#D5D0C8"
     },
     {
       "id": "r2-01",
       "room": "R2",
-      "title": "Sala TV R2 — Divano Angolare",
-      "caption": "EKHOLMA beige chiaro con chaise verso la finestra SSE e pareti libere per la TV.",
+      "title": "Sala TV R2 — Divano Angolare & Vista Mare",
+      "caption": "Divano angolare EKHOLMA beige chiaro con chaise verso la finestra SSE e lampadario a sfere in ottone.",
       "file": "images/r2-01.webp",
-      "beforeFile": "images/r2-01-before.webp",
-      "aspect": "4 / 3",
-      "heroSlot": 3,
+      "aspect": "3 / 4",
+      "heroSlot": 2,
       "tone": "#CBC5BC"
     },
     {
-      "id": "r5-01",
+      "id": "r5-02",
       "room": "R5",
-      "title": "Cucina R5 — Dispensa Antracite & Tavolo",
-      "caption": "METOD/UPPLÖV antracite opaco, carrello sotto davanzale ENE e 2 poltroncine Maia.",
-      "file": "images/r5-01.webp",
-      "beforeFile": "images/r5-01-before.webp",
-      "aspect": "4 / 5",
-      "heroSlot": 4,
+      "title": "Cucina R5 — Zona Pranzo & Piano Cottura",
+      "caption": "Tavolo compatto 110×65 cm con 2 poltroncine ergonomiche Maia, barra utensili nera e luce LED 2700K.",
+      "file": "images/r5-02.webp",
+      "aspect": "3 / 4",
+      "heroSlot": 3,
       "tone": "#C2C8C5"
+    },
+    {
+      "id": "r4b-01",
+      "room": "R4B",
+      "title": "Salone R4B — Alcova Lounge",
+      "caption": "Divano 2 posti nella nicchia scanalata 2,20 m, poltrona singola lato finestra WSW e finestra interna verso l'ingresso.",
+      "file": "images/r4b-01.webp",
+      "aspect": "3 / 4",
+      "heroSlot": 4,
+      "tone": "#CFC6BA"
     },
     {
       "id": "r4a-02",
       "room": "R4A",
-      "title": "Salone R4A → R4B — Scorcio Diagonale",
-      "caption": "Mobiletto d'angolo sotto lo split A/C e passaggio continuo sotto la trave.",
+      "title": "Salone R4A — Vista Frontale Pranzo",
+      "caption": "Inquadratura frontale sul tavolo 6 posti, nicchia scanalata da 3,09 m e accesso al balcone curvo.",
       "file": "images/r4a-02.webp",
-      "beforeFile": "images/r4a-02-before.webp",
-      "aspect": "4 / 3",
+      "aspect": "3 / 4",
       "tone": "#D9D2C7"
     },
     {
       "id": "r1-02",
       "room": "R1",
-      "title": "Camera Padronale R1 — Armadio & Comò",
-      "caption": "PAX/HASVIK 200 cm ante scorrevoli e comò basso RÅDMANSÖ effetto noce.",
+      "title": "Camera Padronale R1 — Armadio Scorrevole & Comò",
+      "caption": "PAX/HASVIK 200 cm in rovere chiaro a tutta altezza (passaggio ≥87 cm) e comò basso RÅDMANSÖ in noce.",
       "file": "images/r1-02.webp",
-      "beforeFile": "images/r1-02-before.webp",
       "aspect": "3 / 4",
       "tone": "#DDD7CE"
     },
     {
       "id": "r2-02",
       "room": "R2",
-      "title": "Sala TV R2 — Parete TV & Madia",
-      "caption": "Madia bassa in noce a destra della porta e tendaggio anti-riflesso WSW.",
+      "title": "Sala TV R2 — Parete TV & Madia Noce",
+      "caption": "TV a parete sul lato destro, madia bassa in noce vicino all'ingresso e tappeto a tessitura piatta.",
       "file": "images/r2-02.webp",
-      "beforeFile": "images/r2-02-before.webp",
-      "aspect": "4 / 3",
+      "aspect": "3 / 4",
       "tone": "#D3CCC2"
     },
     {
       "id": "r3-01",
       "room": "R3",
-      "title": "Studio R3 — Scrivania & Libreria",
-      "caption": "Scrivania noce con seduta spalle alla finestra SSE e libreria rovere ancorata.",
+      "title": "Studio & Ospiti R3 — Libreria, Scrivania & Divano Letto",
+      "caption": "Libreria alta in rovere chiaro ancorata a parete, scrivania noce con sedia cognac e divano letto compatto.",
       "file": "images/r3-01.webp",
-      "beforeFile": "images/r3-01-before.webp",
-      "aspect": "4 / 5",
+      "aspect": "3 / 4",
       "tone": "#CFC9BF"
     },
     {
-      "id": "r3-02",
-      "room": "R3",
-      "title": "Studio R3 — Zona Ospiti",
-      "caption": "Divano letto compatto 2 posti (≤200 cm) con doppio tavolino laterale.",
-      "file": "images/r3-02.webp",
-      "beforeFile": "images/r3-02-before.webp",
-      "aspect": "4 / 3",
-      "tone": "#D6CFC5"
+      "id": "r5-01",
+      "room": "R5",
+      "title": "Cucina R5 — Dispensa Antracite & Carrello",
+      "caption": "Colonna dispensa e basi/pensili METOD/UPPLÖV antracite opaco accanto al frigo, carrello sotto il davanzale ENE.",
+      "file": "images/r5-01.webp",
+      "aspect": "3 / 4",
+      "tone": "#C2C8C5"
     },
     {
       "id": "r6-01",
       "room": "R6",
-      "title": "Bagno Principale R6 — Mobile Sospeso",
-      "caption": "Sensea Neo 80 cm noce, specchio arrotondato e miscelatore ottone spazzolato.",
+      "title": "Bagno Principale R6 — Mobile Sospeso Noce",
+      "caption": "Mobile sospeso Sensea Neo 80 cm con 2 cassetti, specchio arrotondato in noce, ottone spazzolato e applique IP44.",
       "file": "images/r6-01.webp",
-      "beforeFile": "images/r6-01-before.webp",
       "aspect": "3 / 4",
       "tone": "#C8CCC9"
     },
     {
       "id": "r6-02",
       "room": "R6",
-      "title": "Bagno Principale R6 — Doccia & Dettagli",
-      "caption": "Luce calda 2700K IP44 e porta con apertura esterna libera nel disimpegno.",
+      "title": "Bagno Principale R6 — Vista Laterale & Finestra",
+      "caption": "Continuità con le piastrelle originali panna/blu e lo scaldasalviette bianco esistente.",
       "file": "images/r6-02.webp",
-      "beforeFile": "images/r6-02-before.webp",
-      "aspect": "4 / 3",
+      "aspect": "3 / 4",
       "tone": "#CFD3D0"
-    },
-    {
-      "id": "r7-01",
-      "room": "R7",
-      "title": "Bagno Ospiti R7 — Composizione 60 cm",
-      "caption": "Mobile sospeso noce da 60 cm coordinato con ottone spazzolato e zona lavatrice.",
-      "file": "images/r7-01.webp",
-      "beforeFile": "images/r7-01-before.webp",
-      "aspect": "4 / 3",
-      "tone": "#CED1CE"
     },
     {
       "id": "r8-01",
       "room": "R8",
-      "title": "Disimpegno R8 — Consolle & Armadio",
-      "caption": "Armadio a muro 4 ante conservato e consolle sottile ≤28 cm.",
+      "title": "Disimpegno R8 — Consolle Sottile & Arco",
+      "caption": "Consolle ultra-sottile in noce (≤28 cm), applique a sfera in ottone e prospettiva verso le camere.",
       "file": "images/r8-01.webp",
-      "beforeFile": "images/r8-01-before.webp",
       "aspect": "3 / 4",
       "tone": "#D9D4CD"
+    },
+    {
+      "id": "r8-02",
+      "room": "R8",
+      "title": "Disimpegno R8 — Doppia Vista su R1 & R2",
+      "caption": "Sguardo simultaneo sulla Camera Padronale (sinistra) e sulla Sala TV (destra) con luce naturale SSE.",
+      "file": "images/r8-02.webp",
+      "aspect": "3 / 4",
+      "tone": "#D6D1C9"
     },
     {
       "id": "r9-01",
       "room": "R8",
       "title": "Ingresso R9 — Panca & Finestra Interna",
-      "caption": "Luce naturale indiretta da R4B attraverso la parete vetrata da 2,64 m.",
+      "caption": "Panca snella in noce sotto la finestra interna da 2,64 m verso il Salone e porta blindata.",
       "file": "images/r9-01.webp",
-      "beforeFile": "images/r9-01-before.webp",
-      "aspect": "4 / 3",
+      "aspect": "3 / 4",
       "tone": "#DCD6CE"
+    },
+    {
+      "id": "r9-02",
+      "room": "R8",
+      "title": "Ingresso R9 — Prospettiva verso il Corridoio",
+      "caption": "Stampe incorniciate in noce, luce calda a parete e vista passante verso l'arco e il Salone.",
+      "file": "images/r9-02.webp",
+      "aspect": "3 / 4",
+      "tone": "#DBD5CD"
     }
   ],
   "shopping": [

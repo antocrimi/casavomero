@@ -348,7 +348,7 @@
         } else {
           svgImg.hidden = true;
           fallback.hidden = true;
-          designImg.src = resolveImgUrl("images/floorplan-design-a.png");
+          designImg.src = resolveImgUrl("images/floorplan-design-a.webp");
           designImg.hidden = false;
           pins.hidden = true;
         }
@@ -370,7 +370,6 @@
       { id: "R3", label: "R3 Studio" },
       { id: "R5", label: "R5 Cucina" },
       { id: "R6", label: "R6 Bagno" },
-      { id: "R7", label: "R7 Ospiti" },
       { id: "R8", label: "R8/R9 Ingresso" }
     ];
 
@@ -443,16 +442,23 @@
         <div class="room-sun-box"><strong>Nota tecnica &amp; luce:</strong> ${room.sunNote}</div>
       `;
 
-      const strip = document.createElement("div");
-      strip.className = "room-photo-strip";
-      roomPhotos.forEach((photo, idx) => {
-        const thumb = document.createElement("div");
-        thumb.className = "room-thumb";
-        thumb.appendChild(createMediaEl(photo));
-        thumb.addEventListener("click", () => openLightbox(roomPhotos, idx));
-        strip.appendChild(thumb);
-      });
-      left.appendChild(strip);
+      if (roomPhotos.length > 0) {
+        const strip = document.createElement("div");
+        strip.className = "room-photo-strip";
+        roomPhotos.forEach((photo, idx) => {
+          const thumb = document.createElement("div");
+          thumb.className = "room-thumb";
+          thumb.appendChild(createMediaEl(photo));
+          thumb.addEventListener("click", () => openLightbox(roomPhotos, idx));
+          strip.appendChild(thumb);
+        });
+        left.appendChild(strip);
+      } else {
+        const note = document.createElement("div");
+        note.className = "room-no-photo-note";
+        note.innerHTML = `<strong>Finiture coordinate con R6:</strong> stesso mobile sospeso in noce, specchio arrotondato, ottone spazzolato e luce calda 2700K in formato compatto da 60 cm.`;
+        left.appendChild(note);
+      }
 
       const right = document.createElement("aside");
       right.className = "purchase-card";
@@ -616,6 +622,9 @@
   function renderLightbox() {
     const item = lbList[lbIndex];
     if (!item) return;
+    const toggleWrap = document.getElementById("lightbox-mode-toggle");
+    if (toggleWrap) toggleWrap.hidden = !item.beforeFile;
+    if (!item.beforeFile) lbMode = "after";
     document.getElementById("lightbox-counter").textContent = `${lbIndex + 1} / ${lbList.length} • ${item.room}`;
     document.getElementById("lightbox-title").textContent = item.title + (lbMode === "before" ? " (Foto Prima)" : "");
     document.getElementById("lightbox-desc").textContent = item.caption;

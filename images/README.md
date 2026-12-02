@@ -1,25 +1,23 @@
-# Mappa Nomi File Immagini (`images/`)
+# Immagini Incluse (`images/`)
 
-Inserisci qui i tuoi render 3D (formato consigliato `.webp`, max 1600px di larghezza) usando questi nomi esatti:
+Tutte le 16 immagini degli ambienti e la planimetria arredata Design A sono già convertite in `.webp` leggero e collegate a `js/data.js`:
 
-| File | Stanza / Ruolo |
+| File | Ambiente |
 | :--- | :--- |
-| `r4a-01.webp` | **Hero principale** — Salone R4A (zona pranzo) |
-| `r4a-02.webp` | Salone R4A → R4B (scorcio diagonale + nicchia A/C) |
-| `r4b-01.webp` | **Hero 2** — Salone R4B (alcova lounge) |
-| `r1-01.webp` | **Hero 3** — Camera Padronale R1 (vista letto) |
-| `r1-02.webp` | Camera Padronale R1 (armadio scorrevole + comò) |
-| `r2-01.webp` | **Hero 4** — Sala TV R2 (divano angolare) |
-| `r2-02.webp` | Sala TV R2 (parete TV + madia) |
-| `r3-01.webp` | Studio R3 (scrivania + libreria) |
-| `r3-02.webp` | Studio R3 (divano letto ospiti) |
-| `r5-01.webp` | **Hero 5** — Cucina R5 (dispensa antracite + tavolo 2 sedie) |
-| `r6-01.webp` | Bagno Principale R6 (mobile sospeso noce 80 cm) |
-| `r6-02.webp` | Bagno Principale R6 (doccia & dettagli) |
-| `r7-01.webp` | Bagno Ospiti R7 (mobile sospeso 60 cm) |
-| `r8-01.webp` | Disimpegno R8 (armadio a muro + consolle) |
-| `r9-01.webp` | Ingresso R9 (panca + finestra interna 2,64 m) |
-| `floorplan-design-a.png` | Planimetria arredata Design A (toggle nella sezione Planimetria) |
-
-### Opzionale: Confronto "Foto Prima" nel Lightbox
-Se vuoi attivare il confronto Prima / Dopo per una stanza, aggiungi il file con suffisso `-before.webp` (es. `r4a-01-before.webp`, `r1-01-before.webp`).
+| `r4a-01.webp` | **Hero 1** — Salone R4A → R4B (vista diagonale + lampadario Grover) |
+| `r4a-02.webp` | Salone R4A (vista frontale tavolo & nicchia 3,09 m) |
+| `r4b-01.webp` | **Hero 5** — Salone R4B (alcova lounge) |
+| `r1-01.webp` | **Hero 2** — Camera Padronale R1 (letto Dorelan + vista mare) |
+| `r1-02.webp` | Camera Padronale R1 (armadio scorrevole rovere + comò noce) |
+| `r2-01.webp` | **Hero 3** — Sala TV R2 (divano angolare + vista mare) |
+| `r2-02.webp` | Sala TV R2 (parete TV + madia noce) |
+| `r3-01.webp` | Studio R3 (libreria rovere, scrivania noce, divano letto) |
+| `r5-01.webp` | Cucina R5 (dispensa antracite, frigo, carrello sotto finestra) |
+| `r5-02.webp` | **Hero 4** — Cucina R5 (tavolo compatto, 2 sedie Maia, zona forno) |
+| `r6-01.webp` | Bagno Principale R6 (mobile sospeso noce 80 cm + ottone) |
+| `r6-02.webp` | Bagno Principale R6 (vista finestra & scaldasalviette) |
+| `r8-01.webp` | Disimpegno R8 (consolle sottile noce + arco) |
+| `r8-02.webp` | Disimpegno R8 (doppia porta su R1 & R2) |
+| `r9-01.webp` | Ingresso R9 (panca noce sotto finestra interna 2,64 m) |
+| `r9-02.webp` | Ingresso R9 (prospettiva verso corridoio e salone) |
+| `floorplan-design-a.webp` | Planimetria arredata Design A (toggle interattivo) |
