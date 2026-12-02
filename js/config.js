@@ -10,8 +10,8 @@ window.CASA_CONFIG = {
   siteTitle: "Casa Vomero",
   lockTitle: "Casa Vomero",
   lockSubtitle: "Progetto arredi e lista acquisti — accesso riservato alla famiglia.",
-  passwordSalt: "cv-napoli-2026-9e4b1c",
-  passwordHash: "9c75cf06c4145027972bb94eef34f18fd766e7a264084059b5222f93e94b078a",
+  passwordSalt: "cv-5d9b6a9686e2e915",
+  passwordHash: "12ddf3c3e844982591c88779d25956e3d9bc129b7cf525fff051b2fc3e48515b",
   rememberDays: 30,
   storageKey: "casa_vomero_auth_v1",
   checklistStorageKey: "casa_vomero_checklist_v1"
