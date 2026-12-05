@@ -428,40 +428,21 @@ button, input { font-family: inherit; }
 .pv-seg-thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.06); transition: transform 0.32s cubic-bezier(.2,.7,.2,1), width 0.32s cubic-bezier(.2,.7,.2,1); }
 .pv-seg button { position: relative; z-index: 1; height: 34px; padding: 0 14px; border: 0; background: none; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; cursor: pointer; transition: color 0.2s ease; -webkit-tap-highlight-color: transparent; }
 .pv-seg button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
-.pv-seg.is-off { opacity: 0.45; pointer-events: none; }
-.pv-cmp { flex: 0 0 auto; height: 42px; padding: 0 14px 0 12px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); border-radius: 999px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; -webkit-tap-highlight-color: transparent; }
-.pv-cmp svg { width: 18px; height: 18px; }
-.pv-cmp[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #ffffff; }
-.pv-pairs { display: flex; gap: 8px; margin: -8px 0 14px; overflow-x: auto; scrollbar-width: none; }
-.pv-pairs::-webkit-scrollbar { display: none; }
-.pv-chip { flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: #ffffff; font: inherit; font-size: 13px; font-weight: 500; color: var(--ink); white-space: nowrap; cursor: pointer; transition: all 0.2s ease; }
-.pv-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #ffffff; }
 
 .pv-shell { max-width: 820px; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #ffffff; overflow: hidden; box-shadow: var(--shadow-card); }
 .pv-plan { position: relative; aspect-ratio: 1600 / 1886; max-height: 80vh; margin: 0 auto; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
 .pv-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; transition: opacity 0.38s cubic-bezier(.2,.7,.2,1); }
 .pv-layer.is-on { opacity: 1; }
-.pv-layer.is-clip { clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); -webkit-clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
 .pv-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; }
 .pv-hit { fill: transparent; stroke: transparent; stroke-width: 6; cursor: pointer; outline: none; transition: fill 0.2s ease, stroke 0.2s ease; }
 @media (hover: hover) { .pv-hit:hover { fill: rgba(180, 83, 60, 0.08); } }
 .pv-hit:focus-visible { stroke: var(--accent); }
 .pv-hit.is-active { fill: rgba(180, 83, 60, 0.14); stroke: var(--accent); }
-.pv-diff { fill: none; stroke: var(--accent); stroke-width: 5; stroke-dasharray: 18 12; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-.pv-plan.show-diff .pv-diff { opacity: 0.9; }
 .pv-tag { pointer-events: none; }
 .pv-tag rect { fill: #ffffff; stroke: var(--border-strong); stroke-width: 2; }
 .pv-tag text { font-family: var(--font); font-size: 44px; font-weight: 600; fill: var(--ink); }
 .pv-fix rect { fill: #ffffff; }
 .pv-fix text { font-family: var(--font); font-size: 37px; font-weight: 500; fill: #1e1e1e; }
-.pv-pill { position: absolute; z-index: 4; top: 12px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border); font-size: 12px; font-weight: 600; pointer-events: none; }
-.pv-pill-l { left: 12px; }
-.pv-pill-r { right: 12px; }
-.pv-divider { position: absolute; z-index: 4; top: 0; bottom: 0; left: var(--split, 50%); width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; outline: none; }
-.pv-divider::before { content: ""; position: absolute; left: 21px; top: 0; bottom: 0; width: 2px; background: var(--ink); opacity: 0.85; }
-.pv-handle { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #ffffff; border: 1px solid var(--border-strong); box-shadow: var(--shadow-float); display: grid; place-items: center; color: var(--ink); }
-.pv-handle svg { width: 18px; height: 18px; }
-.pv-divider:focus-visible .pv-handle { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pv-foot { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
 .pv-foot b { color: var(--ink); font-weight: 600; }
 .pv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
@@ -518,8 +499,6 @@ button, input { font-family: inherit; }
 @media (max-width: 519px) {
   .pv-controls { width: 100%; }
   .pv-seg { flex: 1 1 auto; }
-  .pv-cmp { width: 42px; padding: 0; justify-content: center; }
-  .pv-cmp .pv-cmp-label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pv-layer, .pv-seg-thumb, .pv-sheet, .pv-scrim, .pv-hit { transition: none; }
@@ -1074,30 +1053,15 @@ button, input { font-family: inherit; }
               <button type="button" data-v="a" aria-pressed="true">Progetto A</button>
               <button type="button" data-v="b" aria-pressed="false">Progetto B</button>
             </div>
-            <button type="button" class="pv-cmp" id="pv-cmp" aria-pressed="false" aria-label="Confronta due versioni">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h12M16 3l4 4-4 4M16 17H4M8 21l-4-4 4-4"/></svg>
-              <span class="pv-cmp-label">Confronta</span>
-            </button>
           </div>
         </div>
 
-        <div class="pv-pairs" id="pv-pairs" role="group" aria-label="Versioni da confrontare" hidden>
-          <button type="button" class="pv-chip" data-p="a,b" aria-pressed="true">A ↔ B</button>
-          <button type="button" class="pv-chip" data-p="0,a" aria-pressed="false">Vuota ↔ A</button>
-          <button type="button" class="pv-chip" data-p="0,b" aria-pressed="false">Vuota ↔ B</button>
-        </div>
-
         <div class="pv-shell">
-          <div class="pv-plan" id="pv-plan" style="--split: 50%;">
+          <div class="pv-plan" id="pv-plan">
             <img class="pv-layer" data-l="0" src="images/floorplan-empty.webp" alt="Planimetria della casa vuota" draggable="false" />
             <img class="pv-layer is-on" data-l="a" src="images/floorplan-design-a.webp" alt="Planimetria Progetto A" draggable="false" />
             <img class="pv-layer" data-l="b" src="images/floorplan-design-b.webp" alt="Planimetria Progetto B" draggable="false" loading="lazy" />
             <svg class="pv-svg" id="pv-svg" viewBox="0 0 1600 1886" aria-label="Stanze della casa"></svg>
-            <span class="pv-pill pv-pill-l" id="pv-pill-l" hidden></span>
-            <span class="pv-pill pv-pill-r" id="pv-pill-r" hidden></span>
-            <div class="pv-divider" id="pv-divider" role="slider" tabindex="0" aria-label="Cursore di confronto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden>
-              <div class="pv-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 3 12 9 6"></polyline><polyline points="15 6 21 12 15 18"></polyline></svg></div>
-            </div>
           </div>
           <div class="pv-foot" id="pv-foot" aria-live="polite"></div>
         </div>
@@ -1213,7 +1177,7 @@ window.CASA_DATA = {
     { id: "salone-pranzo-02", roomId: "salone-pranzo", group: "salone", roomLabel: "Salone Pranzo", title: "Salone — Prospettiva Pranzo & Balcone", caption: "Vista frontale sulla zona pranzo, nicchia da 3,09 m e accesso al balcone curvo.", file: "images/r4a-02.webp", stem: "r4a-02" },
     { id: "cucina-01", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Cucina — Zona Pranzo Compatta", caption: "Tavolo compatto con sedie con braccioli e luce calda 2700K.", file: "images/r5-02.webp", heroSlot: 3, stem: "r5-02" },
     { id: "cucina-02", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Cucina — Colonna Antracite & Pareti", caption: "Colonna dispensa antracite opaco accanto al frigorifero e binario porta scorrevole libero.", file: "images/r5-01.webp", stem: "r5-01" },
-    { id: "corridoio-01", roomId: "ingresso", group: "ingresso", roomLabel: "Corridoio", title: "Corridoio — Consolle Sottile & Luce", caption: "Consolle profonda 28 cm lungo il corridoio con passaggio comodo.", file: "images/r8-01.webp", stem: "r8-01" },
+    { id: "corridoio-01", roomId: "ingresso", group: "ingresso", roomLabel: "Corridoio", title: "Corridoio — Consolle Sottile & Luce", caption: "Consolle profonda 28 cm lungo il corridoio con passaggio comodo e applique esistenti.", file: "images/r8-01.webp", stem: "r8-01" },
     { id: "bagno-01", roomId: "bagno-principale", group: "bagno-principale", roomLabel: "Bagno Principale", title: "Bagno Principale — Mobile Sospeso", caption: "Mobile sospeso a 2 cassetti in finitura noce con lavabo integrato.", file: "images/r6-01.webp", stem: "r6-01" },
     { id: "bagno-02", roomId: "bagno-principale", group: "bagno-principale", roomLabel: "Bagno Principale", title: "Bagno Principale — Dettagli & Infisso", caption: "Armonia con le piastrelle esistenti e scaldasalviette.", file: "images/r6-02.webp", stem: "r6-02" },
     { id: "corridoio-02", roomId: "ingresso", group: "ingresso", roomLabel: "Disimpegno Notte", title: "Disimpegno — Accesso alle Camere", caption: "Distribuzione verso le camere in alto e la zona notte/studio.", file: "images/r8-02.webp", stem: "r8-02" },
@@ -1221,6 +1185,9 @@ window.CASA_DATA = {
     { id: "camera-02", roomId: "camera", group: "camera", roomLabel: "Camera Padronale", title: "Camera Padronale — Guardaroba Scorrevole", caption: "Armadio ad ante scorrevoli con passaggio comodo e aperture libere.", file: "images/r1-02.webp", stem: "r1-02" },
     { id: "sala-tv-01", roomId: "sala-tv", group: "sala-tv", roomLabel: "Sala TV", title: "Sala TV — Divano a L & Vista", caption: "Divano lounge angolare con chaise e lampada in vetro opalino.", file: "images/r2-01.webp", heroSlot: 2, stem: "r2-01" },
     { id: "sala-tv-02", roomId: "sala-tv", group: "sala-tv", roomLabel: "Sala TV", title: "Sala TV — Parete TV & Vetrina", caption: "TV a parete e vetrina alta collocata sulla parete a sinistra della porta.", file: "images/r2-02.webp", stem: "r2-02" },
+    { id: "bagno-ospiti-01", roomId: "bagno-ospiti", group: "bagno-ospiti", roomLabel: "Bagno Ospiti", title: "Bagno Ospiti — Colonna Lavatrice & Asciugatrice", caption: "Colonna in rovere accanto alla doccia con lavatrice e asciugatrice sovrapposte e vano a giorno.", file: "images/bo-02.webp", stem: "bo-02" },
+    { id: "bagno-ospiti-02", roomId: "bagno-ospiti", group: "bagno-ospiti", roomLabel: "Bagno Ospiti", title: "Bagno Ospiti — Vano a Giorno", caption: "Ripiani aperti per asciugamani e detersivi, ante in alto e in basso.", file: "images/bo-03.webp", stem: "bo-03" },
+    { id: "bagno-ospiti-03", roomId: "bagno-ospiti", group: "bagno-ospiti", roomLabel: "Bagno Ospiti", title: "Bagno Ospiti — Lavabo & Specchio Esistenti", caption: "Mobile sottolavabo, lavabo e specchio sono già in casa e restano.", file: "images/bo-01.webp", stem: "bo-01" },
     { id: "studio-01", roomId: "studio", group: "studio", roomLabel: "Studio & Ospiti", title: "Studio — Scaffale Rovere & Scrivania", caption: "Scaffale in rovere a parete, scrivania in noce e zona ospiti.", file: "images/r3-01.webp", stem: "r3-01" }
   ],
   rooms: [
@@ -1232,7 +1199,7 @@ window.CASA_DATA = {
       dims: "Ingresso 5,9 m² • Disimpegni 4,6 + 9,8 m²",
       exposure: "Luce indiretta dal Salone",
       sunNote: "La finestra interna da 2,64 m porta luce naturale dal Salone all'ingresso; l'armadio a muro a 4 ante (2,97 × 0,75 m) resta intatto con 1,21 m di passaggio.",
-      description: "Percorsi liberi e comodi: consolle profonda 28 cm lungo il corridoio per non intralciare il passaggio e lampade a luce calda 2700K.",
+      description: "Percorsi liberi e comodi: consolle profonda 28 cm lungo il corridoio per non intralciare il passaggio. Nessuna plafoniera da aggiungere: i punti luce a soffitto non ci sono.",
       alreadyOwned: ["Armadio a muro incassato a 4 ante (2,97 × 0,75 m) nel disimpegno superiore"],
       items: [
         {
@@ -1245,17 +1212,6 @@ window.CASA_DATA = {
             { store: "La Redoute", label: "Consolle parete noce massello Iloss (120×28×80 cm)", price: "€472", url: "https://www.laredoute.it/ppdp/prod-350279914.aspx" },
             { store: "La Redoute", label: "Consolle in noce 2 cassetti Oreko", price: "€320", url: "https://www.laredoute.it/ppdp/prod-350254437.aspx" }
           ]
-        },
-        {
-          id: "ing-luce",
-          name: "Illuminazione calda in vetro opalino (2700K)",
-          spec: "Luce diffusa calda 2700K per ingresso e corridoio",
-          priceRange: "€169 – €179",
-          matchNote: "Alternativa stile — vetro opalino diffuso a luce calda",
-          options: [
-            { store: "Westwing", label: "Lampada vetro opale Atlanta Westwing Collection", price: "€169", url: "https://www.westwing.it/lampada-da-soffitto-in-vetro-opale-atlanta-143444.html" },
-            { store: "Westwing", label: "Sospensione cluster vetro opale Candela", price: "€179", url: "https://www.westwing.it/opal-glass-cluster-pendant-lamp-candela-en-24wes95127.html" }
-          ]
         }
       ]
     },
@@ -1266,20 +1222,30 @@ window.CASA_DATA = {
       area: "4,2 m²",
       dims: "2,19 × 1,93 m",
       exposure: "Interno • Ventilato",
-      sunNote: "Mobile compatto da 60–66 cm accanto al WC per rispettare l'apertura interna della porta sull'ingresso.",
-      description: "Soluzione compatta e funzionale per il bagno ospiti, coordinata con legno caldo e lavabo pratico.",
-      alreadyOwned: ["Lavatrice (W), doccia angolare e WC esistenti"],
+      sunNote: "La colonna lavatrice va sulla parete della doccia: circa 70 cm per la colonna più 30 cm per il vano a giorno, verificare il metro libero prima dell'ordine.",
+      description: "Lavabo, mobile sottolavabo e specchio ci sono già. Manca solo la colonna in rovere accanto alla doccia che sovrappone lavatrice e asciugatrice, con un vano a giorno per biancheria e detersivi.",
+      alreadyOwned: ["Mobile sottolavabo, lavabo e specchio esistenti", "Lavatrice (W), doccia angolare e WC esistenti"],
       items: [
         {
-          id: "bo-mobile",
-          name: "Mobile sottolavabo / bagno compatto (60–66 cm)",
-          spec: "Larghezza 60–66 cm • rispetta apertura interna della porta",
-          priceRange: "€129 – €284",
-          matchNote: "Confermata — larghezza compatta 60–66 cm",
+          id: "bo-colonna-lavatrice",
+          name: "Colonna per lavatrice e asciugatrice sovrapposte, rovere",
+          spec: "Circa 64–70 × 65 × 180–192 cm • lavatrice sotto, asciugatrice sopra • elettrodomestici esclusi",
+          priceRange: "€162 – €180",
+          matchNote: "Come nel render — colonna in rovere accanto alla doccia",
           options: [
-            { store: "IKEA", label: "BYASJÖN mobile sottolavabo rovere (66×37×59 cm)", price: "€129", url: "https://www.ikea.com/it/it/p/byasjoen-mobile-sottolavabo-con-ante-effetto-rovere-80595412/" },
-            { store: "Deghi", label: "Mobile bagno sospeso 60 cm noce nativo con lavabo e specchio Jasmine", price: "€284", url: "https://www.deghi.it/mobile-bagno-sospeso-60-cm-noce-nativo-con-lavabo-e-specchio-jasmine" },
-            { store: "IKEA", label: "BYASJÖN mobile sottolavabo bianco lucido (66×37×59 cm)", price: "€139", url: "https://www.ikea.com/it/it/p/byasjoen-mobile-sottolavabo-con-ante-lucido-bianco-40591519/" }
+            { store: "Leroy Merlin", label: "HOMCOM colonna lavatrice e asciugatrice rovere (70×65×192 cm), stendino estraibile", price: "€162", url: "https://www.leroymerlin.it/prodotti/homcom-mobile-lavatrice-asciugatrice-colonna-lavatrice-asciugatrice-per-bagno-lavanderia-70x65x192-cm-rovere-74253021.html" },
+            { store: "Leroy Merlin", label: "POLA TWIN colonna lavatrice e asciugatrice rovere (64×64×180 cm)", price: "€180", url: "https://www.leroymerlin.it/prodotti/pola-twin-mobile-da-bagno-per-lavatrice-e-asciugatrice-con-colonna-a-scaffali-rovere-98415750.html" }
+          ]
+        },
+        {
+          id: "bo-colonna-laterale",
+          name: "Colonna laterale stretta in rovere (30 cm)",
+          spec: "30 × 30–35 × 173–180 cm • ripiani interni, accanto alla colonna lavatrice",
+          priceRange: "€195 – €209",
+          matchNote: "Vano biancheria e detersivi come nel render",
+          options: [
+            { store: "Leroy Merlin", label: "Colonna Linea 1 anta rovere natura (30×30×180 cm)", price: "€195", url: "https://www.leroymerlin.it/prodotti/colonna-per-mobile-bagno-linea-1-anta-p-30-x-l-30-x-h-180-cm-rovere-natura-truciolare-83152461.html" },
+            { store: "Leroy Merlin", label: "Colonna Studio Sensea 2 ante rovere liscio (30×35×173 cm)", price: "€209", url: "https://www.leroymerlin.it/prodotti/colonna-per-mobile-bagno-studio-sensea-2-ante-p-35-x-l-30-x-h-173-cm-rovere-liscio-placcato-truciolare-84256355.html" }
           ]
         }
       ]
@@ -1922,7 +1888,7 @@ window.CASA_DATA = {
       { id: "r2", pts: "528,80 956,80 956,612 528,612", base: "Stanza 2", name: { a: "Sala TV", b: "Camera padronale" }, area: "16,1 m²", diff: true,
         today: [[S + "6637", "Doppia finestra d'angolo"], [S + "6646", "Sagome dei mobili a terra"], [S + "6652", "Verso la porta"]],
         a: [["r2-01", "Divano angolare e vista mare"], ["r2-02", "Parete TV e madia"]],
-        b: [["r2-b01", "Letto sotto le finestre"], ["r2-b02", "Armadio a quattro ante"]] },
+        b: [["r2-b01", "Letto, doppia finestra e TV su madia"], ["r2-b02", "Armadio a due ante in noce"]] },
       { id: "studio", pts: "968,364 1432,364 1432,856 968,856", name: { all: "Studio e ospiti" }, area: "15,9 m²",
         today: [[S + "6638", "Finestre su due lati"], [S + "6647", "Sagome di scrivania e libreria"], [S + "6653", "Verso la porta"]],
         a: [["r3-01", "Libreria, scrivania e divano letto"]] },
@@ -1938,8 +1904,9 @@ window.CASA_DATA = {
       { id: "ingresso", pts: "412,632 960,632 960,856 592,856 592,1770 452,1770 452,1520 412,1520", name: { all: "Ingresso e corridoio" }, area: "20,3 m²",
         today: [[S + "6654", "Corridoio verso l'ingresso"], [S + "6655", "Corridoio verso l'arco"]],
         a: [["r9-01", "Panca sotto la finestra interna"], ["r9-02", "Verso il corridoio"], ["r8-01", "Consolle e arco"], ["r8-02", "Porte delle camere"]] },
-      { id: "ospiti", pts: "124,1524 444,1524 444,1770 124,1770", name: { all: "Bagno ospiti" }, area: "4,2 m²",
-        today: [], a: [] }
+      { id: "ospiti", pts: "124,1524 444,1524 444,1770 124,1770", name: { all: "Bagno ospiti e lavanderia" }, area: "4,2 m²",
+        today: [],
+        a: [["bo-02", "Colonna lavatrice e asciugatrice accanto alla doccia"], ["bo-03", "Vano a giorno per biancheria e detersivi"], ["bo-01", "Lavabo, mobile e specchio già presenti"]] }
     ];
     ROOMS.forEach((r) => {
       const xy = r.pts.split(" ").map((p) => p.split(",").map(Number));
@@ -1952,7 +1919,7 @@ window.CASA_DATA = {
     const rendersOf = (r, v) => (v === "b" && r.b ? r.b : r.a);
     const itemsOf = (r, t) => (t === "today" ? r.today : t === "b" ? r.b || [] : r.a);
 
-    const state = { v: "a", compare: false, pair: ["a", "b"], split: 50, room: null, tab: "a" };
+    const state = { v: "a", room: null, tab: "a" };
 
     function el(tag, attrs, parent) {
       const e = document.createElementNS(NS, tag);
@@ -1966,9 +1933,8 @@ window.CASA_DATA = {
     el("rect", { x: 772, y: 1332, width: 88, height: 42 }, fix);
     el("text", { x: 778, y: 1366 }, fix).textContent = "20,6 m²";
 
-    const diffG = el("g", {}, svg), hitG = el("g", {}, svg), tagG = el("g", { "aria-hidden": "true" }, svg);
+    const hitG = el("g", {}, svg), tagG = el("g", { "aria-hidden": "true" }, svg);
     ROOMS.forEach((r) => {
-      if (r.diff) el("polygon", { points: r.pts, class: "pv-diff" }, diffG);
       const p = el("polygon", { points: r.pts, class: "pv-hit", tabindex: 0, role: "button", "aria-label": `${nameOf(r, "a")}, ${r.area}` }, hitG);
       p.addEventListener("click", () => openRoom(r));
       p.addEventListener("keydown", (e) => {
@@ -1984,7 +1950,7 @@ window.CASA_DATA = {
 
     function paintTags() {
       ROOMS.filter((r) => r.diff).forEach((r) => {
-        const show = !state.compare && state.v !== "0";
+        const show = state.v !== "0";
         r.tagRect.parentNode.style.display = show ? "" : "none";
         if (!show) return;
         r.tagText.textContent = nameOf(r, state.v);
@@ -1999,12 +1965,6 @@ window.CASA_DATA = {
     const seg = document.getElementById("pv-seg");
     const segBtns = Array.from(seg.querySelectorAll("button"));
     const thumb = document.getElementById("pv-seg-thumb");
-    const cmpBtn = document.getElementById("pv-cmp");
-    const pairs = document.getElementById("pv-pairs");
-    const divider = document.getElementById("pv-divider");
-    const pillL = document.getElementById("pv-pill-l");
-    const pillR = document.getElementById("pv-pill-r");
-
     function paintSeg() {
       segBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === state.v)));
       const on = segBtns.find((b) => b.dataset.v === state.v);
@@ -2014,69 +1974,25 @@ window.CASA_DATA = {
     }
 
     function paintFoot() {
-      const key = state.compare ? "c:" + state.pair.join(",") : state.v;
       const t = {
-        "c:a,b": "<b>Cambiano solo due stanze.</b> B scambia Camera e Sala TV, il resto è identico.",
         "0": "Casa vuota, <b>111,6 m²</b> netti. Tocca una stanza per le foto del sopralluogo.",
         a: "<b>Progetto A.</b> Camera a sinistra, Sala TV al centro, vista mare per entrambe.",
-        b: "<b>Progetto B.</b> Sala TV a sinistra con la vetrina di casa, Camera al centro."
-      }[key] || `Trascina il cursore per confrontare <b>${V[state.pair[0]]}</b> e <b>${V[state.pair[1]]}</b>.`;
+        b: "<b>Progetto B.</b> Sala TV a sinistra con la vetrina di casa, Camera al centro. Il resto è uguale ad A."
+      }[state.v];
       document.getElementById("pv-foot").innerHTML = `<span class="pv-dot"></span><span>${t}</span>`;
     }
 
     function paintLayers() {
-      plan.querySelectorAll(".pv-layer").forEach((l) => { l.classList.remove("is-on", "is-clip"); l.style.zIndex = ""; });
-      if (state.compare) {
-        const [L, R] = state.pair;
-        const right = plan.querySelector(`[data-l="${R}"]`), left = plan.querySelector(`[data-l="${L}"]`);
-        right.classList.add("is-on"); right.style.zIndex = 1;
-        left.classList.add("is-on", "is-clip"); left.style.zIndex = 2;
-        pillL.textContent = V[L];
-        pillR.textContent = V[R];
-      } else {
-        plan.querySelector(`[data-l="${state.v}"]`).classList.add("is-on");
-      }
-      [pillL, pillR, divider, pairs].forEach((n) => { n.hidden = !state.compare; });
-      seg.classList.toggle("is-off", state.compare);
-      plan.classList.toggle("show-diff", state.compare && state.pair.join(",") === "a,b");
+      plan.querySelectorAll(".pv-layer").forEach((l) => l.classList.toggle("is-on", l.dataset.l === state.v));
       paintTags();
       paintFoot();
       paintStrip();
     }
 
     segBtns.forEach((b) => b.addEventListener("click", () => { state.v = b.dataset.v; paintSeg(); paintLayers(); }));
-    cmpBtn.addEventListener("click", () => {
-      state.compare = !state.compare;
-      cmpBtn.setAttribute("aria-pressed", String(state.compare));
-      setSplit(50);
-      paintLayers();
-    });
-    pairs.querySelectorAll(".pv-chip").forEach((c) => c.addEventListener("click", () => {
-      pairs.querySelectorAll(".pv-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
-      state.pair = c.dataset.p.split(",");
-      paintLayers();
-    }));
-
-    function setSplit(p) {
-      state.split = Math.max(0, Math.min(100, p));
-      plan.style.setProperty("--split", state.split.toFixed(2) + "%");
-      divider.setAttribute("aria-valuenow", String(Math.round(state.split)));
-    }
-    let dragging = false;
-    const fromX = (x) => { const r = plan.getBoundingClientRect(); setSplit(((x - r.left) / r.width) * 100); };
-    divider.addEventListener("pointerdown", (e) => { e.preventDefault(); dragging = true; divider.setPointerCapture(e.pointerId); fromX(e.clientX); });
-    divider.addEventListener("pointermove", (e) => { if (dragging) fromX(e.clientX); });
-    divider.addEventListener("pointerup", () => { dragging = false; });
-    divider.addEventListener("pointercancel", () => { dragging = false; });
-    divider.addEventListener("keydown", (e) => {
-      const step = e.shiftKey ? 10 : 2;
-      const k = { ArrowLeft: state.split - step, ArrowRight: state.split + step, Home: 0, End: 100 }[e.key];
-      if (k !== undefined) { e.preventDefault(); setSplit(k); }
-    });
-
     /* --- schede stanza --- */
     function paintStrip() {
-      const v = state.compare ? "a" : state.v;
+      const v = state.v;
       const total = ROOMS.reduce((n, r) => n + r.today.length, 0);
       document.getElementById("pv-strip-meta").textContent = v === "0" ? `${total} foto del 3 dicembre` : `Render ${v === "b" ? "Progetto B" : "Progetto A"} · ${total} foto del 3 dicembre`;
       const strip = document.getElementById("pv-strip");
@@ -2105,7 +2021,7 @@ window.CASA_DATA = {
       state.room = r;
       lastFocus = document.activeElement;
       ROOMS.forEach((x) => x.hit.classList.toggle("is-active", x === r));
-      const v = state.compare ? "a" : state.v;
+      const v = state.v;
       state.tab = v === "0" ? "today" : r.diff && v === "b" ? "b" : "a";
       if (!itemsOf(r, state.tab).length) state.tab = r.today.length ? "today" : "a";
       const shown = v === "0" ? "a" : v;
@@ -2129,8 +2045,9 @@ window.CASA_DATA = {
       const r = state.room;
       const tabs = [["today", "Oggi", r.today], ["a", r.diff ? "Progetto A" : "Progetto", r.a]];
       if (r.diff) tabs.push(["b", "Progetto B", r.b]);
+      const shownTabs = tabs.filter(([, , items]) => items.length);
       const tabsEl = document.getElementById("pv-tabs");
-      tabsEl.innerHTML = tabs.map(([k, label, items]) =>
+      tabsEl.innerHTML = (shownTabs.length ? shownTabs : tabs).map(([k, label, items]) =>
         `<button type="button" class="pv-tab" role="tab" data-t="${k}" aria-selected="${state.tab === k}"${items.length ? "" : " disabled"}>${label}<span>${items.length}</span></button>`).join("");
       tabsEl.querySelectorAll(".pv-tab").forEach((t) => t.addEventListener("click", () => { state.tab = t.dataset.t; paintSheet(); }));
 
@@ -2240,6 +2157,7 @@ window.CASA_DATA = {
       { id: "salone", label: "Salone" },
       { id: "cucina", label: "Cucina" },
       { id: "bagno-principale", label: "Bagno Principale" },
+      { id: "bagno-ospiti", label: "Bagno Ospiti" },
       { id: "camera", label: "Camera Padronale" },
       { id: "sala-tv", label: "Sala TV" },
       { id: "studio", label: "Studio" }
