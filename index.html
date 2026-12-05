@@ -961,6 +961,21 @@ button, input { font-family: inherit; }
   color: var(--accent);
 }
 
+
+/* Galleria e filtri: scorrimento orizzontale su mobile */
+@media (max-width: 768px) {
+  .filter-bar { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 18px; padding: 0 16px; scroll-padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-pill { flex: 0 0 auto; white-space: nowrap; }
+  .photo-grid { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 72%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 4px; scroll-padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .photo-grid::-webkit-scrollbar { display: none; }
+  .photo-card { scroll-snap-align: start; }
+  .photo-card:hover { transform: none; box-shadow: none; }
+  .photo-body { padding: 10px 12px 12px; }
+  .photo-body h3 { margin: 0 0 2px; font-size: 15px; }
+  .photo-body p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
 /* ---------------- STORIES (galleria a schermo intero, mobile) ---------------- */
 .st { position: fixed; inset: 0; z-index: 120; background: #000; color: #fff; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; opacity: 0; transition: opacity 0.22s ease, background-color 0.2s ease; }
 .st.is-open { opacity: 1; }
@@ -1115,7 +1130,7 @@ button, input { font-family: inherit; }
         <div class="section-header">
           <div>
             <h2>Galleria degli ambienti</h2>
-            <p class="section-sub">Un percorso stanza dopo stanza, dall'ingresso fino allo studio sul fondo. Tocca una foto per ingrandirla o scorri a destra e sinistra.</p>
+            <p class="section-sub">Tocca una foto per vederla a schermo intero.</p>
           </div>
         </div>
 
@@ -1234,26 +1249,26 @@ window.CASA_DATA = {
     budgetCap: 10000
   },
   gallery: [
-    { id: "ingresso-01", roomId: "ingresso", group: "ingresso", roomLabel: "Ingresso", title: "Ingresso — Finestra Interna & Percorso", caption: "Apertura finestrata verso il Salone che porta luce naturale all'ingresso e percorso libero.", file: "images/r9-01.webp", stem: "r9-01" },
-    { id: "ingresso-02", roomId: "ingresso", group: "ingresso", roomLabel: "Ingresso", title: "Ingresso — Vista verso il Corridoio", caption: "Collegamento diretto verso il disimpegno centrale e le zone della casa.", file: "images/r9-02.webp", stem: "r9-02" },
-    { id: "salone-lounge-01", roomId: "salone-lounge", group: "salone", roomLabel: "Salone Lounge", title: "Salone — Alcova Lounge", caption: "Divano 2 posti nella nicchia, poltrona sul lato destro e passaggio verso l'ingresso.", file: "images/r4b-01.webp", heroSlot: 4, stem: "r4b-01" },
-    { id: "salone-pranzo-01", roomId: "salone-pranzo", group: "salone", roomLabel: "Salone Pranzo", title: "Salone — Zona Pranzo & Sfere Opaline", caption: "Tavolo da pranzo, sedie con braccioli in bouclé e lampadario a sfere in vetro opalino.", file: "images/r4a-01.webp", heroSlot: 0, stem: "r4a-01" },
-    { id: "salone-pranzo-02", roomId: "salone-pranzo", group: "salone", roomLabel: "Salone Pranzo", title: "Salone — Prospettiva Pranzo & Balcone", caption: "Vista frontale sulla zona pranzo, nicchia da 3,09 m e accesso al balcone curvo.", file: "images/r4a-02.webp", stem: "r4a-02" },
-    { id: "cucina-01", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Cucina — Zona Pranzo Compatta", caption: "Tavolo compatto con sedie con braccioli e luce calda 2700K.", file: "images/r5-02.webp", heroSlot: 3, stem: "r5-02" },
-    { id: "cucina-02", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Cucina — Colonna Antracite & Pareti", caption: "Colonna dispensa antracite opaco accanto al frigorifero e binario porta scorrevole libero.", file: "images/r5-01.webp", stem: "r5-01" },
-    { id: "corridoio-01", roomId: "ingresso", group: "ingresso", roomLabel: "Corridoio", title: "Corridoio — Consolle Sottile & Luce", caption: "Consolle profonda 28 cm lungo il corridoio con passaggio comodo e applique esistenti.", file: "images/r8-01.webp", stem: "r8-01" },
-    { id: "bagno-01", roomId: "bagno-principale", group: "bagno-principale", roomLabel: "Bagno Principale", title: "Bagno Principale — Mobile Sospeso", caption: "Mobile sospeso a 2 cassetti in finitura noce con lavabo integrato.", file: "images/r6-01.webp", stem: "r6-01" },
-    { id: "bagno-02", roomId: "bagno-principale", group: "bagno-principale", roomLabel: "Bagno Principale", title: "Bagno Principale — Dettagli & Infisso", caption: "Armonia con le piastrelle esistenti e scaldasalviette.", file: "images/r6-02.webp", stem: "r6-02" },
-    { id: "corridoio-02", roomId: "ingresso", group: "ingresso", roomLabel: "Disimpegno Notte", title: "Disimpegno — Accesso alle Camere", caption: "Distribuzione verso le camere in alto e la zona notte/studio.", file: "images/r8-02.webp", stem: "r8-02" },
-    { id: "camera-01", roomId: "camera", group: "camera", roomLabel: "Camera Padronale", title: "Camera Padronale — Vista Mare & Letto", caption: "Letto Dorelan Origami blu, vista panoramica e arredi coordinati.", file: "images/r1-01.webp", heroSlot: 1, stem: "r1-01" },
-    { id: "camera-02", roomId: "camera", group: "camera", roomLabel: "Camera Padronale", title: "Camera Padronale — Guardaroba Scorrevole", caption: "Armadio ad ante scorrevoli con passaggio comodo e aperture libere.", file: "images/r1-02.webp", stem: "r1-02" },
-    { id: "sala-tv-01", roomId: "sala-tv", group: "sala-tv", roomLabel: "Sala TV", title: "Sala TV — Divano a L & Vista", caption: "Divano lounge angolare con chaise e lampada in vetro opalino.", file: "images/r2-01.webp", heroSlot: 2, stem: "r2-01" },
-    { id: "sala-tv-02", roomId: "sala-tv", group: "sala-tv", roomLabel: "Sala TV", title: "Sala TV — Parete TV & Vetrina", caption: "TV a parete e vetrina alta collocata sulla parete a sinistra della porta.", file: "images/r2-02.webp", stem: "r2-02" },
-    { id: "bagno-ospiti-01", roomId: "bagno-ospiti", group: "bagno-ospiti", roomLabel: "Bagno Ospiti", title: "Bagno Ospiti — Colonna Lavatrice & Asciugatrice", caption: "Colonna in rovere accanto alla doccia con lavatrice e asciugatrice sovrapposte e vano a giorno.", file: "images/bo-02.webp", stem: "bo-02" },
-    { id: "bagno-ospiti-02", roomId: "bagno-ospiti", group: "bagno-ospiti", roomLabel: "Bagno Ospiti", title: "Bagno Ospiti — Vano a Giorno", caption: "Ripiani aperti per asciugamani e detersivi, ante in alto e in basso.", file: "images/bo-03.webp", stem: "bo-03" },
-    { id: "bagno-ospiti-03", roomId: "bagno-ospiti", group: "bagno-ospiti", roomLabel: "Bagno Ospiti", title: "Bagno Ospiti — Lavabo & Specchio Esistenti", caption: "Mobile sottolavabo, lavabo e specchio sono già in casa e restano.", file: "images/bo-01.webp", stem: "bo-01" },
-    { id: "studio-01", roomId: "studio", group: "studio", roomLabel: "Studio & Ospiti", title: "Studio — Scrivania sotto la Finestra", caption: "Scrivania in noce davanti alla finestra, libreria in rovere a sinistra e poltroncina lettura con tavolino.", file: "images/r3-01.webp", stem: "r3-01" },
-    { id: "studio-02", roomId: "studio", group: "studio", roomLabel: "Studio & Ospiti", title: "Studio — Finestre su Due Lati & Divano Letto", caption: "Luce da due finestre, tappeto in juta, divano letto per gli ospiti e stampe incorniciate.", file: "images/r3-02.webp", stem: "r3-02" }
+    { id: "ingresso-01", roomId: "ingresso", group: "ingresso", roomLabel: "Ingresso", title: "Panca e finestra interna", caption: "Luce dal salone fino all'ingresso.", file: "images/r9-01.webp", stem: "r9-01" },
+    { id: "ingresso-02", roomId: "ingresso", group: "ingresso", roomLabel: "Ingresso", title: "Verso il corridoio", caption: "Passaggio libero verso la zona notte.", file: "images/r9-02.webp", stem: "r9-02" },
+    { id: "salone-lounge-01", roomId: "salone-lounge", group: "salone", roomLabel: "Salone Lounge", title: "Zona lounge", caption: "Divano nella nicchia e poltrona.", file: "images/r4b-01.webp", heroSlot: 4, stem: "r4b-01" },
+    { id: "salone-pranzo-01", roomId: "salone-pranzo", group: "salone", roomLabel: "Salone Pranzo", title: "Zona pranzo", caption: "Tavolo da sei e lampadario opalino.", file: "images/r4a-01.webp", heroSlot: 0, stem: "r4a-01" },
+    { id: "salone-pranzo-02", roomId: "salone-pranzo", group: "salone", roomLabel: "Salone Pranzo", title: "Pranzo e balcone", caption: "Tavolo davanti alla portafinestra.", file: "images/r4a-02.webp", stem: "r4a-02" },
+    { id: "cucina-01", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Tavolo compatto", caption: "Due sedie con braccioli, luce calda.", file: "images/r5-02.webp", heroSlot: 3, stem: "r5-02" },
+    { id: "cucina-02", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Colonna e frigorifero", caption: "Dispensa antracite accanto al frigo.", file: "images/r5-01.webp", stem: "r5-01" },
+    { id: "corridoio-01", roomId: "ingresso", group: "ingresso", roomLabel: "Corridoio", title: "Consolle sottile", caption: "Profonda 28 cm, passaggio comodo.", file: "images/r8-01.webp", stem: "r8-01" },
+    { id: "bagno-01", roomId: "bagno-principale", group: "bagno-principale", roomLabel: "Bagno Principale", title: "Mobile sospeso", caption: "Lavabo integrato, finitura noce.", file: "images/r6-01.webp", stem: "r6-01" },
+    { id: "bagno-02", roomId: "bagno-principale", group: "bagno-principale", roomLabel: "Bagno Principale", title: "Finestra e dettagli", caption: "Piastrelle originali e scaldasalviette.", file: "images/r6-02.webp", stem: "r6-02" },
+    { id: "corridoio-02", roomId: "ingresso", group: "ingresso", roomLabel: "Disimpegno Notte", title: "Porte delle camere", caption: "Disimpegno verso la zona notte.", file: "images/r8-02.webp", stem: "r8-02" },
+    { id: "camera-01", roomId: "camera", group: "camera", roomLabel: "Camera Padronale", title: "Letto e vista mare", caption: "Letto blu, comodini in noce.", file: "images/r1-01.webp", heroSlot: 1, stem: "r1-01" },
+    { id: "camera-02", roomId: "camera", group: "camera", roomLabel: "Camera Padronale", title: "Armadio scorrevole", caption: "Ante scorrevoli, passaggio comodo.", file: "images/r1-02.webp", stem: "r1-02" },
+    { id: "sala-tv-01", roomId: "sala-tv", group: "sala-tv", roomLabel: "Sala TV", title: "Divano a L", caption: "Divano angolare con vista.", file: "images/r2-01.webp", heroSlot: 2, stem: "r2-01" },
+    { id: "sala-tv-02", roomId: "sala-tv", group: "sala-tv", roomLabel: "Sala TV", title: "Parete TV", caption: "TV a parete e vetrina.", file: "images/r2-02.webp", stem: "r2-02" },
+    { id: "bagno-ospiti-01", roomId: "bagno-ospiti", group: "bagno-ospiti", roomLabel: "Bagno Ospiti", title: "Colonna lavatrice", caption: "Lavatrice e asciugatrice accanto alla doccia.", file: "images/bo-02.webp", stem: "bo-02" },
+    { id: "bagno-ospiti-02", roomId: "bagno-ospiti", group: "bagno-ospiti", roomLabel: "Bagno Ospiti", title: "Vano a giorno", caption: "Ripiani per asciugamani e detersivi.", file: "images/bo-03.webp", stem: "bo-03" },
+    { id: "bagno-ospiti-03", roomId: "bagno-ospiti", group: "bagno-ospiti", roomLabel: "Bagno Ospiti", title: "Lavabo e specchio", caption: "Già presenti, restano.", file: "images/bo-01.webp", stem: "bo-01" },
+    { id: "studio-01", roomId: "studio", group: "studio", roomLabel: "Studio & Ospiti", title: "Scrivania", caption: "Sotto la finestra, libreria accanto.", file: "images/r3-01.webp", stem: "r3-01" },
+    { id: "studio-02", roomId: "studio", group: "studio", roomLabel: "Studio & Ospiti", title: "Divano letto", caption: "Per gli ospiti, luce da due lati.", file: "images/r3-02.webp", stem: "r3-02" }
   ],
   rooms: [
     {
@@ -2253,14 +2268,10 @@ window.CASA_DATA = {
       const media = document.createElement("div");
       media.className = "photo-media";
       media.appendChild(createSmartImage(item.stem, item.title, "lazy"));
-      const badge = document.createElement("span");
-      badge.className = "photo-step-badge";
-      badge.textContent = item.roomLabel;
-      media.appendChild(badge);
 
       const body = document.createElement("div");
       body.className = "photo-body";
-      body.innerHTML = `<h3>${item.title}</h3><p>${item.caption}</p>`;
+      body.innerHTML = `<h3>${item.roomLabel}</h3><p>${item.title}</p>`;
 
       card.appendChild(media);
       card.appendChild(body);
