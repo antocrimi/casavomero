@@ -605,61 +605,6 @@ button, input { font-family: inherit; }
 .photo-body p { margin: 0; font-size: 13px; color: var(--muted); }
 
 .rooms-stack { display: flex; flex-direction: column; gap: 36px; }
-.room-section {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding-bottom: 36px;
-  border-bottom: 1px solid var(--border);
-  scroll-margin-top: 90px;
-}
-.room-section:last-child { border-bottom: none; padding-bottom: 0; }
-.room-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 6px;
-}
-.room-head h3 { margin: 0; font-size: 23px; font-weight: 700; }
-.room-specs-line {
-  font-size: 14px;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-.room-desc { font-size: 15px; margin: 0 0 12px; }
-.room-sun-box {
-  background: var(--surface-warm);
-  border-radius: 12px;
-  padding: 12px 15px;
-  font-size: 14px;
-  color: #464038;
-  margin-bottom: 16px;
-}
-.room-photo-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 240px));
-  gap: 12px;
-}
-.room-thumb {
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  cursor: pointer;
-  aspect-ratio: 3 / 4;
-}
-.room-thumb img { width: 100%; height: 100%; object-fit: cover; }
-
-.owned-inline-box {
-  margin-top: 14px;
-  padding: 12px 14px;
-  background: var(--surface);
-  border-radius: 12px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.owned-inline-box strong { color: var(--sage-ink); }
-
 .option-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -924,7 +869,6 @@ button, input { font-family: inherit; }
   .bento-tile:nth-child(n+4) { display: none; }
   .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .tracker-summary { grid-template-columns: 1fr; }
-  .room-photo-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .hero-meta span:first-child { flex-basis: 100%; }
   .hero-meta span:first-child::after { content: none; }
   .seg-btn { min-height: 40px; }
@@ -974,6 +918,52 @@ button, input { font-family: inherit; }
   .photo-body { padding: 10px 12px 12px; }
   .photo-body h3 { margin: 0 0 2px; font-size: 15px; }
   .photo-body p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+
+/* ---------------- GUIDA STANZE (compatta, una stanza alla volta) ---------------- */
+.g-room { display: none; flex-direction: column; gap: 14px; scroll-margin-top: 90px; }
+.g-room.is-active { display: flex; }
+.g-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.g-head h3 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.2; }
+.g-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.g-total { text-align: right; white-space: nowrap; }
+.g-total span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.g-total strong { font-size: 17px; color: var(--accent); }
+.g-thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.g-thumbs::-webkit-scrollbar { display: none; }
+.g-thumb { flex: 0 0 auto; width: 96px; height: 96px; padding: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--surface); }
+.g-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.g-thumb .img-missing-card { min-height: 0; padding: 4px; font-size: 10px; }
+.g-owned { margin: 0; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-owned strong { color: var(--sage-ink); font-weight: 600; }
+.g-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.g-card { background: #fff; border: 1px solid var(--border-strong); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.g-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.g-card-top h4 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.25; }
+.g-card-top span { font-size: 13px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.g-spec { margin: 0; font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.g-links { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+.g-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; text-decoration: none; color: var(--ink); padding: 6px 8px; border-radius: 8px; background: var(--surface); }
+.g-link:hover { background: var(--surface-warm); }
+.g-link-txt { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-link-txt strong { font-weight: 700; }
+.g-link-price { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.g-link.is-base { box-shadow: inset 3px 0 0 var(--sage-ink); }
+.g-link.is-base .g-link-txt strong::before { content: "● "; color: var(--sage-ink); }
+.g-legend { font-size: 11px; color: var(--sage-ink); }
+@media (max-width: 768px) {
+  #guide-tabs { margin-bottom: 14px; }
+  .g-head h3 { font-size: 18px; }
+  .g-thumbs { margin: 0 -16px; padding: 0 16px; }
+  .g-thumb { width: 84px; height: 84px; }
+  .g-cards { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 86%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 4px; scroll-padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .g-cards::-webkit-scrollbar { display: none; }
+  .g-card { scroll-snap-align: start; align-self: start; }
+}
+@media print {
+  .g-room { display: flex !important; break-inside: avoid; margin-bottom: 18px; }
+  .g-cards { display: grid !important; grid-auto-flow: row !important; grid-template-columns: repeat(2, 1fr) !important; overflow: visible !important; }
 }
 
 /* ---------------- STORIES (galleria a schermo intero, mobile) ---------------- */
@@ -1142,9 +1132,10 @@ button, input { font-family: inherit; }
         <div class="section-header">
           <div>
             <h2>Guida stanza per stanza</h2>
-            <p class="section-sub">Intestazione e foto in alto, seguite dalle schede prodotto con fascia di prezzo e link diretti ai negozi italiani.</p>
+            <p class="section-sub">Cosa comprare in ogni stanza, con prezzi e link.</p>
           </div>
         </div>
+        <div class="filter-bar" id="guide-tabs" role="tablist" aria-label="Scegli la stanza"></div>
         <div id="rooms-container" class="rooms-stack"></div>
       </section>
 
@@ -2280,72 +2271,98 @@ window.CASA_DATA = {
     });
   }
 
+  const ROOM_SHORT = {
+    "ingresso": "Ingresso", "bagno-ospiti": "Bagno ospiti", "salone-lounge": "Lounge",
+    "salone-pranzo": "Pranzo", "cucina": "Cucina", "bagno-principale": "Bagno",
+    "camera": "Camera", "sala-tv": "Sala TV", "studio": "Studio"
+  };
+  let activeGuideRoom = null;
+
   function renderRooms() {
     const container = document.getElementById("rooms-container");
+    const tabsEl = document.getElementById("guide-tabs");
     container.innerHTML = "";
+    if (!activeGuideRoom) activeGuideRoom = DATA.rooms[0].id;
+
+    if (tabsEl) {
+      tabsEl.innerHTML = "";
+      DATA.rooms.forEach((room) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-pill" + (room.id === activeGuideRoom ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(room.id === activeGuideRoom));
+        btn.textContent = ROOM_SHORT[room.id] || room.name;
+        btn.addEventListener("click", () => {
+          activeGuideRoom = room.id;
+          renderRooms();
+          btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
 
     DATA.rooms.forEach((room) => {
       const section = document.createElement("article");
-      section.className = "room-section";
+      section.className = "g-room" + (room.id === activeGuideRoom ? " is-active" : "");
       section.id = `room-${room.id}`;
 
-      const roomPhotos = DATA.gallery.filter(g => g.roomId === room.id);
-      const topBlock = document.createElement("div");
-      topBlock.innerHTML = `
-        <div class="room-head">
-          <h3>${room.name}</h3>
-        </div>
-        <div class="room-specs-line">${room.area} • ${room.dims} • ${room.exposure}</div>
-        <p class="room-desc">${room.description}</p>
-        <div class="room-sun-box"><strong>Luce &amp; comfort:</strong> ${room.sunNote}</div>
-      `;
+      const items = room.items || [];
+      const baseSum = items.reduce((sum, item) => {
+        const o = (item.options || [])[baseOptionIndex(item)];
+        const nums = o ? parsePrices(o.price) : [];
+        return sum + (nums.length ? Math.min(...nums) : 0);
+      }, 0);
+      const title = room.name.replace(/\s*\(.*?\)\s*/g, "").trim();
+      const head = document.createElement("div");
+      head.className = "g-head";
+      head.innerHTML = `
+        <div><h3>${title}</h3><div class="g-meta">${room.area} · ${items.length} ${items.length === 1 ? "articolo" : "articoli"}</div></div>
+        <div class="g-total"><span>Piano base</span><strong>${formatEUR(baseSum)}</strong></div>`;
+      section.appendChild(head);
 
-      if (roomPhotos.length > 0) {
+      const roomPhotos = DATA.gallery.filter(g => g.roomId === room.id);
+      if (roomPhotos.length) {
         const strip = document.createElement("div");
-        strip.className = "room-photo-strip";
+        strip.className = "g-thumbs";
         roomPhotos.forEach((photo, idx) => {
-          const thumb = document.createElement("div");
-          thumb.className = "room-thumb";
+          const thumb = document.createElement("button");
+          thumb.type = "button";
+          thumb.className = "g-thumb";
+          thumb.setAttribute("aria-label", photo.title || title);
           thumb.appendChild(createSmartImage(photo.stem, photo.title, "lazy"));
           thumb.addEventListener("click", () => openLightbox(roomPhotos, idx));
           strip.appendChild(thumb);
         });
-        topBlock.appendChild(strip);
+        section.appendChild(strip);
       }
 
       if (room.alreadyOwned && room.alreadyOwned.length) {
-        const ownedEl = document.createElement("div");
-        ownedEl.className = "owned-inline-box";
-        ownedEl.innerHTML = `<strong>Già in casa / Confermato:</strong> ${room.alreadyOwned.join(" • ")}`;
-        topBlock.appendChild(ownedEl);
+        const ownedEl = document.createElement("p");
+        ownedEl.className = "g-owned";
+        ownedEl.innerHTML = `<strong>Già in casa:</strong> ${room.alreadyOwned.join(" · ")}`;
+        section.appendChild(ownedEl);
       }
 
-      const cardsGrid = document.createElement("div");
-      cardsGrid.className = "option-cards-grid";
-      (room.items || []).forEach((item) => {
+      const cards = document.createElement("div");
+      cards.className = "g-cards";
+      items.forEach((item) => {
         const card = document.createElement("div");
-        card.className = "option-card";
+        card.className = "g-card";
         const baseIdx = (item.options || []).length > 1 ? baseOptionIndex(item) : -1;
         const linksHtml = (item.options || []).map((opt, i) => `
-          <a href="${opt.url}" target="_blank" rel="noopener noreferrer" class="option-link-row">
-            <span><span class="option-link-store">${opt.store}</span> — ${opt.label}${i === baseIdx ? ' <span class="base-tag">Piano base</span>' : ""}</span>
-            <span class="option-link-price">${opt.price} ↗</span>
-          </a>
-        `).join("");
+          <a href="${opt.url}" target="_blank" rel="noopener noreferrer" class="g-link${i === baseIdx ? " is-base" : ""}" title="${opt.store} — ${opt.label.replace(/"/g, "&quot;")}">
+            <span class="g-link-txt"><strong>${opt.store}</strong> ${opt.label}</span>
+            <span class="g-link-price">${opt.price} ↗</span>
+          </a>`).join("");
         card.innerHTML = `
-          <div class="option-card-top">
-            <h4 class="option-card-title">${item.name}</h4>
-            <span class="option-price-range">${item.priceRange}</span>
-          </div>
-          <p class="option-card-spec">${item.spec}</p>
-          <span class="option-card-match">${item.matchNote}</span>
-          <div class="option-links">${linksHtml}</div>
-        `;
-        cardsGrid.appendChild(card);
+          <div class="g-card-top"><h4>${item.name}</h4><span>${item.priceRange}</span></div>
+          <p class="g-spec">${item.spec}</p>
+          <div class="g-links">${linksHtml}</div>
+          ${baseIdx >= 0 ? '<div class="g-legend">● Piano base</div>' : ""}`;
+        cards.appendChild(card);
       });
-
-      section.appendChild(topBlock);
-      section.appendChild(cardsGrid);
+      section.appendChild(cards);
       container.appendChild(section);
     });
   }
