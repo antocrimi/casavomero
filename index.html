@@ -882,6 +882,30 @@ button, input { font-family: inherit; }
   line-height: 1.35;
 }
 
+.base-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.stat-card-key { background: #ffffff; border-color: var(--accent); }
+.budget-meter {
+  height: 6px;
+  margin: 10px 0 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.budget-meter span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.budget-meter.is-over span { background: #b42318; }
+
 @media (max-width: 980px) {
   .bento-hero { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 170px 170px; }
   .bento-tile:first-child { grid-column: 1 / span 2; grid-row: 1; }
@@ -908,6 +932,10 @@ button, input { font-family: inherit; }
   .compare-pill-left { left: 10px; }
   .compare-pill-right { right: 10px; }
   .tracker-summary { grid-template-columns: 1fr; }
+  .room-photo-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .hero-meta span:first-child { flex-basis: 100%; }
+  .hero-meta span:first-child::after { content: none; }
+  .seg-btn { min-height: 40px; }
 }
 
 @media print {
@@ -1137,8 +1165,8 @@ button, input { font-family: inherit; }
       <section id="acquisti" class="section">
         <div class="section-header">
           <div>
-            <h2>Stima fasce di budget &amp; Guida Consegna 4° Piano Napoli</h2>
-            <p class="section-sub">Stima complessiva orientativa per fascia e indicazioni pratiche per consegna al 4° piano con ascensore e montaggio a Napoli.</p>
+            <h2>Budget (tetto €10.000) &amp; Guida Consegna 4° Piano Napoli</h2>
+            <p class="section-sub">Il piano base resta sotto il tetto di €10.000; le opzioni più complete si possono scegliere voce per voce. Sotto, indicazioni pratiche per consegna al 4° piano con ascensore e montaggio a Napoli.</p>
           </div>
         </div>
 
@@ -1177,25 +1205,16 @@ button, input { font-family: inherit; }
     </div>
   </div>
 
+  <script src="js/config.js"></script>
   <script>
-window.CASA_CONFIG = {
-  siteTitle: "Nonni Club",
-  lockTitle: "Nonni Club",
-  lockSubtitle: "Casa Vomero — Via Santo Stefano 23, Napoli • Accesso riservato alla famiglia.",
-  passwordSalt: "cv-napoli-2026-9e4b1c",
-  passwordHash: "9c75cf06c4145027972bb94eef34f18fd766e7a264084059b5222f93e94b078a",
-  rememberDays: 30,
-  storageKey: "casa_vomero_auth_v1",
-  checklistStorageKey: "casa_vomero_checklist_v1"
-};
-
 window.CASA_DATA = {
   meta: {
     title: "Via Santo Stefano 23",
     location: "Vomero, Napoli • 4° piano con ascensore",
     area: "111,63 m² netti",
     view: "Vista Capri & Golfo",
-    servicesTotal: 1180
+    servicesTotal: 1180,
+    budgetCap: 10000
   },
   gallery: [
     { id: "ingresso-01", roomId: "ingresso", group: "ingresso", roomLabel: "Ingresso", title: "Ingresso — Finestra Interna & Percorso", caption: "Apertura finestrata verso il Salone che porta luce naturale all'ingresso e percorso libero.", file: "images/r9-01.webp", stem: "r9-01" },
@@ -1302,21 +1321,21 @@ window.CASA_DATA = {
           id: "lounge-tavolino",
           name: "Tavolino basso in noce",
           spec: "Piano basso con ripiano inferiore per appoggio quotidiano",
-          priceRange: "€125 – €299",
-          matchNote: "Confermata — finitura noce",
+          priceRange: "€299 – €319",
+          matchNote: "Confermata — legno scuro, forma ovale come da pianta",
           options: [
             { store: "IKEA", label: "STOCKHOLM tavolino impiallacciatura di noce (180×59 cm)", price: "€299", url: "https://www.ikea.com/it/it/p/stockholm-tavolino-impiallacciatura-di-noce-70239710/" },
-            { store: "La Redoute", label: "Tavolino impiallacciato noce Dilba", price: "€125", url: "https://www.laredoute.it/ppdp/prod-350345304.aspx" }
+            { store: "Westwing", label: "Tavolino ovale in legno Toni, quercia marrone scuro (100×55×36 cm)", price: "€319", url: "https://www.westwing.it/tavolino-ovale-da-salotto-in-legno-toni-156847.html" }
           ]
         },
         {
           id: "lounge-sospensione",
           name: "Lampada a sospensione in vetro opalino (2700K)",
           spec: "Luce calda diffusa 2700K sopra la zona relax",
-          priceRange: "€129 – €179",
+          priceRange: "€45 – €179",
           matchNote: "Confermata — vetro opalino diffuso",
           options: [
-            { store: "Westwing", label: "Lampada grande a sospensione in vetro opale Venja", price: "€129", url: "https://www.westwing.it/lampada-a-sospensione-con-sfere-di-vetro-grover-113349.html" },
+            { store: "IKEA", label: "MUDDERVERK sospensione ottone / vetro bianco opalino (Ø 29 cm)", price: "€45", url: "https://www.ikea.com/it/it/p/mudderverk-lampada-a-sospensione-ottone-bianco-opalino-vetro-10549409/" },
             { store: "Westwing", label: "Lampada a sospensione cluster in vetro opale Candela", price: "€179", url: "https://www.westwing.it/opal-glass-cluster-pendant-lamp-candela-en-24wes95127.html" }
           ]
         }
@@ -1336,23 +1355,23 @@ window.CASA_DATA = {
         {
           id: "pranzo-madia",
           name: "Madia bassa in noce per parete 3,09 m",
-          spec: "Nuova madia confermata per la parete da 3,09 m • profondità ~44–45 cm",
-          priceRange: "€699 – €1.599",
+          spec: "Nuova madia confermata per la parete da 3,09 m • profondità ~42–45 cm",
+          priceRange: "€197,50 – €1.007",
           matchNote: "Confermata — nuova madia in noce",
           options: [
             { store: "La Redoute", label: "Credenza 4 ante impiallacciata in noce Pontez (200×45×74,6 cm)", price: "€699", url: "https://www.laredoute.it/ppdp/prod-350345304.aspx" },
             { store: "La Redoute", label: "Mobile credenza impiallacciato noce Larsen (180×44×79 cm)", price: "€1.007", url: "https://www.laredoute.it/ppdp/prod-350233621.aspx" },
-            { store: "Kave Home", label: "Credenza 2 ante 2 cassetti in noce Elan (180×73 cm)", price: "€1.599", url: "https://kavehome.com/it/it/p/tavolo-allungabile-elan-impiallacciatura-e-legno-massiccio-in-noce-200260x100cm" }
+            { store: "IKEA", label: "BESTÅ credenza con cassetti, Lappviken effetto noce / gambe Stubbarp (180×42×74 cm)", price: "€197,50", url: "https://www.ikea.com/it/it/p/besta-mobili-con-cassetti-marrone-nero-lappviken-stubbarp-effetto-noce-s49612211/" }
           ]
         },
         {
           id: "pranzo-tavolo",
           name: "Tavolo da pranzo in noce per 6 persone",
           spec: "Lascia ~1 m di passaggio perimetrale per sedie con braccioli",
-          priceRange: "€305 – €1.349",
+          priceRange: "€377,99 – €1.349",
           matchNote: "Confermata — finitura noce caldo",
           options: [
-            { store: "La Redoute", label: "Tavolo da pranzo vintage intarsiato noce 6 posti Watford", price: "€305", url: "https://www.laredoute.it/ppdp/prod-350345304.aspx" },
+            { store: "Maisons du Monde", label: "Tavolo ovale allungabile Lisa finitura noce, 6–8 posti (160–210×90 cm)", price: "€377,99", url: "https://www.maisonsdumonde.com/IT/it/p/tavolo-da-pranzo-ovale-allungabile-da-6-a-8-posti-noce-lisa-M23100258.htm" },
             { store: "Kave Home", label: "Tavolo allungabile Narevi finitura noce (130–190×80 cm)", price: "€699", url: "https://kavehome.com/it/it/p/tavolo-allungabile-narevi-in-impiallacciatura-di-rovere-con-finitura-noce-130-190-x-80-cm" },
             { store: "Kave Home", label: "Tavolo allungabile Elan in noce (200×100 cm)", price: "€1.349", url: "https://kavehome.com/it/it/p/tavolo-allungabile-elan-impiallacciatura-e-legno-massiccio-in-noce-200260x100cm" }
           ]
@@ -1443,12 +1462,12 @@ window.CASA_DATA = {
     {
       id: "camera",
       galleryGroup: "camera",
-      name: "Camera Padronale (In Alto al Centro)",
-      area: "16,1 m²",
-      dims: "3,59 × 4,49 m",
-      exposure: "Sud-Sud-Est + Ovest-Sud-Ovest • Vista Capri & Golfo",
-      sunNote: "Doppia esposizione panoramica: valutare tende oscuranti/filtranti per il riposo.",
-      description: "Camera matrimoniale in alto al centro (3,59 × 4,49 m) con letto Dorelan Origami blu già acquistato, nuovo guardaroba ad ante scorrevoli sulla parete a destra della porta (mantenendo ≥87 cm di passaggio) e comodini in noce.",
+      name: "Camera Padronale (In Alto a Sinistra)",
+      area: "16,0 m²",
+      dims: "3,57 × 4,49 m",
+      exposure: "Sud-Sud-Est • Vista Capri & Golfo",
+      sunNote: "Finestra panoramica a Sud-Sud-Est con sole pieno da tarda mattina al primo pomeriggio: valutare tende oscuranti/filtranti per il riposo.",
+      description: "Camera matrimoniale in alto a sinistra (3,57 × 4,49 m) con letto Dorelan Origami blu già acquistato, nuovo guardaroba ad ante scorrevoli sulla parete a destra della porta (mantenendo ≥87 cm di passaggio) e comodini in noce.",
       alreadyOwned: ["Letto matrimoniale Dorelan Origami (blu) + materasso già acquistati"],
       items: [
         {
@@ -1488,12 +1507,12 @@ window.CASA_DATA = {
     {
       id: "sala-tv",
       galleryGroup: "sala-tv",
-      name: "Sala TV & Secondo Soggiorno (In Alto a Sinistra)",
-      area: "16,0 m²",
-      dims: "3,57 × 4,49 m",
-      exposure: "Sud-Sud-Est • Vista Capri & Golfo",
+      name: "Sala TV & Secondo Soggiorno (In Alto al Centro)",
+      area: "16,1 m²",
+      dims: "3,59 × 4,49 m",
+      exposure: "Sud-Sud-Est + Ovest-Sud-Ovest • Vista Capri & Golfo",
       sunNote: "Vetrina alta di famiglia collocata sulla parete a sinistra della porta; divano lounge a L con TV di fronte.",
-      description: "Secondo soggiorno in alto a sinistra (3,57 × 4,49 m) con vetrina alta già di proprietà sulla parete a sinistra della porta e TV a parete già presente, completato da divano angolare a L, poltrona lounge e luce opalina calda.",
+      description: "Secondo soggiorno in alto al centro (3,59 × 4,49 m) con vetrina alta già di proprietà sulla parete a sinistra della porta e TV a parete già presente, completato da divano angolare a L, poltrona lounge e luce opalina calda.",
       alreadyOwned: [
         "Vetrina alta esistente (parete a sinistra della porta)",
         "Televisore esistente (montaggio a parete)"
@@ -1503,7 +1522,7 @@ window.CASA_DATA = {
           id: "tv-divano",
           name: "Divano lounge angolare a L in tessuto chiaro/beige",
           spec: "Circa 236 × 195 cm • disposizione con TV di fronte",
-          priceRange: "€539 – €799",
+          priceRange: "€749 – €799",
           matchNote: "Confermata — divano angolare EKHOLMA sfoderabile",
           options: [
             { store: "IKEA", label: "EKHOLMA divano angolare 4 posti Kilanda beige chiaro (236×195 cm)", price: "€799", url: "https://www.ikea.com/it/it/p/ekholma-divano-angolare-4-posti-termin-aper-kilanda-beige-chiaro-s29562976/" },
@@ -1608,7 +1627,7 @@ window.CASA_DATA = {
       spec: "Opzionale — valutare se portare da casa • da inserire con misura",
       priceRange: "€229",
       options: [
-        { store: "Kave Home", label: "Quadro Klis di lino con forme geometriche bianco (120×200 cm)", price: "€229", url: "https://kavehome.com/it/it/p/tavolo-allungabile-elan-impiallacciatura-e-legno-massiccio-in-noce-200260x100cm" }
+        { store: "Kave Home", label: "Quadro Klis di lino con forme geometriche bianco (120×200 cm)", price: "€229", url: "https://kavehome.com/en/en/p/klis-white-linen-picture-with-geometric-shapes-120-x-200-cm" }
       ]
     }
   ],
@@ -1623,19 +1642,19 @@ window.CASA_DATA = {
       vendor: "Westwing Italia",
       badge: "Corriere & resi",
       summary: "Consegna a domicilio dal lunedì al venerdì e condizioni di reso indicate nella scheda prodotto.",
-      url: "https://www.westwing.it/lampada-a-sospensione-con-sfere-di-vetro-grover-113349.html"
+      url: "https://www.westwing.it/i/terms_and_conditions/"
     },
     {
       vendor: "La Redoute Intérieurs",
       badge: "Consegna a domicilio",
       summary: "Verificare dimensioni colli, porte e ascensore prima del passaggio; tempi indicati per il Sud Italia.",
-      url: "https://www.laredoute.it/ppdp/prod-350345304.aspx"
+      url: "https://www.laredoute.it/services/spedizioni.aspx"
     },
     {
       vendor: "Leroy Merlin & Deghi",
       badge: "Bagni & installazione",
       summary: "Controllare ingombri, sifoni e attacchi idraulici prima dell'installazione dei mobili bagno.",
-      url: "https://www.leroymerlin.it/prodotti/bagno-e-arredo-bagno/mobili-e-specchi-bagno/mobili-bagno/mobili-bagno-sospesi/mobile-bagno-sospeso-60-cm-p.html"
+      url: "https://www.leroymerlin.it/servizi/mobili-da-bagno/installiamo-tuo-mobile-bagno.html"
     }
   ]
 };
@@ -1795,13 +1814,16 @@ window.CASA_DATA = {
 
   function isSessionValid() {
     try {
-      const saved = JSON.parse(localStorage.getItem(CFG.storageKey) || sessionStorage.getItem(CFG.storageKey) || "null");
-      if (!saved || saved.hash !== CFG.passwordHash) return false;
-      if (saved.expiresAt && Date.now() > saved.expiresAt) {
-        localStorage.removeItem(CFG.storageKey);
-        return false;
-      }
-      return true;
+      // Check both stores: a stale localStorage entry (old password) must not hide a valid session login.
+      return [localStorage, sessionStorage].some((store) => {
+        const saved = JSON.parse(store.getItem(CFG.storageKey) || "null");
+        if (!saved || saved.hash !== CFG.passwordHash) return false;
+        if (saved.expiresAt && Date.now() > saved.expiresAt) {
+          store.removeItem(CFG.storageKey);
+          return false;
+        }
+        return true;
+      });
     } catch (_) {
       return false;
     }
@@ -1851,7 +1873,25 @@ window.CASA_DATA = {
   let lbList = [];
   let lbIndex = 0;
 
-  const formatEUR = (n) => "€" + Number(n).toLocaleString("it-IT");
+  // it-IT omits the group separator on 4-digit numbers (€8742 vs €12.713): group manually for consistency.
+  const formatEUR = (n) => "€" + String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  // Parse Italian price strings: "€1.194" → 1194, "€197,50" → 197.5, "€339 – €405" → [339, 405].
+  function parsePrices(str) {
+    return (String(str).match(/\d{1,3}(?:\.\d{3})*(?:,\d+)?|\d+(?:,\d+)?/g) || [])
+      .map(t => Number(t.replace(/\./g, "").replace(",", ".")))
+      .filter(n => !Number.isNaN(n) && n > 0);
+  }
+
+  // The "piano base" option of an item is the one with the lowest price.
+  function baseOptionIndex(item) {
+    let best = -1, bestVal = Infinity;
+    (item.options || []).forEach((o, i) => {
+      const nums = parsePrices(o.price);
+      if (nums.length && Math.min(...nums) < bestVal) { bestVal = Math.min(...nums); best = i; }
+    });
+    return best;
+  }
 
   function setupMobileMenu() {
     const burgerBtn = document.getElementById("burger-btn");
@@ -2120,9 +2160,10 @@ window.CASA_DATA = {
       (room.items || []).forEach((item) => {
         const card = document.createElement("div");
         card.className = "option-card";
-        const linksHtml = (item.options || []).map(opt => `
+        const baseIdx = (item.options || []).length > 1 ? baseOptionIndex(item) : -1;
+        const linksHtml = (item.options || []).map((opt, i) => `
           <a href="${opt.url}" target="_blank" rel="noopener noreferrer" class="option-link-row">
-            <span><span class="option-link-store">${opt.store}</span> — ${opt.label}</span>
+            <span><span class="option-link-store">${opt.store}</span> — ${opt.label}${i === baseIdx ? ' <span class="base-tag">Piano base</span>' : ""}</span>
             <span class="option-link-price">${opt.price} ↗</span>
           </a>
         `).join("");
@@ -2173,11 +2214,7 @@ window.CASA_DATA = {
     let minGoods = 0, maxGoods = 0;
     DATA.rooms.forEach(r => {
       (r.items || []).forEach(it => {
-        const nums = (it.options || [])
-          .map(o => o.price.match(/\d[\d.]*/g) || [])
-          .flat()
-          .map(s => Number(s.replace(/\./g, "")))
-          .filter(n => !Number.isNaN(n) && n > 0);
+        const nums = (it.options || []).flatMap(o => parsePrices(o.price));
         if (nums.length) {
           minGoods += Math.min(...nums);
           maxGoods += Math.max(...nums);
@@ -2186,28 +2223,34 @@ window.CASA_DATA = {
     });
 
     const servicesEst = DATA.meta.servicesTotal || 1180;
+    const cap = DATA.meta.budgetCap || 10000;
+    const baseTotal = Math.round(minGoods + servicesEst);
+    const fullTotal = Math.round(maxGoods + servicesEst);
+    const baseMargin = cap - baseTotal;
+    const meterPct = Math.min(100, (baseTotal / cap) * 100).toFixed(1);
     const rollupEl = document.getElementById("budget-rollup");
     if (rollupEl) {
       rollupEl.innerHTML = `
         <div class="stat-card">
-          <div class="stat-label">Arredi Essenziali (Stima Min)</div>
+          <div class="stat-label">Arredi — Piano base</div>
           <div class="stat-val">${formatEUR(minGoods)}</div>
-          <div class="stat-sub">Opzioni più contenute per voce</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Arredi Essenziali (Stima Max)</div>
-          <div class="stat-val">${formatEUR(maxGoods)}</div>
-          <div class="stat-sub">Opzioni più complete per voce</div>
+          <div class="stat-sub">Opzione segnata «Piano base» per ogni voce</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Consegna 4° Piano &amp; Montaggio</div>
           <div class="stat-val">${formatEUR(servicesEst)}</div>
           <div class="stat-sub">Ascensore + montaggio / artigiani</div>
         </div>
+        <div class="stat-card stat-card-key">
+          <div class="stat-label">Totale piano base • Tetto ${formatEUR(cap)}</div>
+          <div class="stat-val">${formatEUR(baseTotal)}</div>
+          <div class="budget-meter${baseMargin < 0 ? " is-over" : ""}" role="img" aria-label="Totale ${formatEUR(baseTotal)} su tetto ${formatEUR(cap)}"><span style="width:${meterPct}%"></span></div>
+          <div class="stat-sub">${baseMargin >= 0 ? `Margine ${formatEUR(baseMargin)} sotto il tetto` : `Supera il tetto di ${formatEUR(-baseMargin)}`}</div>
+        </div>
         <div class="stat-card">
-          <div class="stat-label">Totale Stimato (Con Servizi)</div>
-          <div class="stat-val">${formatEUR(minGoods + servicesEst)} – ${formatEUR(maxGoods + servicesEst)}</div>
-          <div class="stat-sub">Tappeti e accessori opzionali esclusi</div>
+          <div class="stat-label">Con le opzioni più complete</div>
+          <div class="stat-val">${formatEUR(fullTotal)}</div>
+          <div class="stat-sub">${fullTotal > cap ? `Oltre il tetto di ${formatEUR(fullTotal - cap)}: sceglierle voce per voce` : "Entro il tetto"}</div>
         </div>
       `;
     }
