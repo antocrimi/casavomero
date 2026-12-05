@@ -908,6 +908,10 @@ button, input { font-family: inherit; }
   .compare-pill-left { left: 10px; }
   .compare-pill-right { right: 10px; }
   .tracker-summary { grid-template-columns: 1fr; }
+  .room-photo-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .hero-meta span:first-child { flex-basis: 100%; }
+  .hero-meta span:first-child::after { content: none; }
+  .seg-btn { min-height: 40px; }
 }
 
 @media print {
@@ -1177,18 +1181,8 @@ button, input { font-family: inherit; }
     </div>
   </div>
 
+  <script src="js/config.js"></script>
   <script>
-window.CASA_CONFIG = {
-  siteTitle: "Nonni Club",
-  lockTitle: "Nonni Club",
-  lockSubtitle: "Casa Vomero — Via Santo Stefano 23, Napoli • Accesso riservato alla famiglia.",
-  passwordSalt: "cv-napoli-2026-9e4b1c",
-  passwordHash: "9c75cf06c4145027972bb94eef34f18fd766e7a264084059b5222f93e94b078a",
-  rememberDays: 30,
-  storageKey: "casa_vomero_auth_v1",
-  checklistStorageKey: "casa_vomero_checklist_v1"
-};
-
 window.CASA_DATA = {
   meta: {
     title: "Via Santo Stefano 23",
@@ -1306,7 +1300,7 @@ window.CASA_DATA = {
           matchNote: "Confermata — finitura noce",
           options: [
             { store: "IKEA", label: "STOCKHOLM tavolino impiallacciatura di noce (180×59 cm)", price: "€299", url: "https://www.ikea.com/it/it/p/stockholm-tavolino-impiallacciatura-di-noce-70239710/" },
-            { store: "La Redoute", label: "Tavolino impiallacciato noce Dilba", price: "€125", url: "https://www.laredoute.it/ppdp/prod-350345304.aspx" }
+            { store: "La Redoute", label: "Tavolino impiallacciato noce Dilba", price: "€125", url: "https://www.laredoute.it/pplp/100/75363/158092/cat-228705.aspx?brndid=la-redoute-interieurs" }
           ]
         },
         {
@@ -1316,7 +1310,7 @@ window.CASA_DATA = {
           priceRange: "€129 – €179",
           matchNote: "Confermata — vetro opalino diffuso",
           options: [
-            { store: "Westwing", label: "Lampada grande a sospensione in vetro opale Venja", price: "€129", url: "https://www.westwing.it/lampada-a-sospensione-con-sfere-di-vetro-grover-113349.html" },
+            { store: "Westwing", label: "Lampada grande a sospensione in vetro opale Venja", price: "€129", url: "https://www.westwing.it/lampadari/~vetro/" },
             { store: "Westwing", label: "Lampada a sospensione cluster in vetro opale Candela", price: "€179", url: "https://www.westwing.it/opal-glass-cluster-pendant-lamp-candela-en-24wes95127.html" }
           ]
         }
@@ -1342,7 +1336,7 @@ window.CASA_DATA = {
           options: [
             { store: "La Redoute", label: "Credenza 4 ante impiallacciata in noce Pontez (200×45×74,6 cm)", price: "€699", url: "https://www.laredoute.it/ppdp/prod-350345304.aspx" },
             { store: "La Redoute", label: "Mobile credenza impiallacciato noce Larsen (180×44×79 cm)", price: "€1.007", url: "https://www.laredoute.it/ppdp/prod-350233621.aspx" },
-            { store: "Kave Home", label: "Credenza 2 ante 2 cassetti in noce Elan (180×73 cm)", price: "€1.599", url: "https://kavehome.com/it/it/p/tavolo-allungabile-elan-impiallacciatura-e-legno-massiccio-in-noce-200260x100cm" }
+            { store: "Kave Home", label: "Credenza 2 ante 2 cassetti in noce Elan (180×73 cm)", price: "€1.599", url: "https://kavehome.com/en/en/c/elan" }
           ]
         },
         {
@@ -1352,7 +1346,7 @@ window.CASA_DATA = {
           priceRange: "€305 – €1.349",
           matchNote: "Confermata — finitura noce caldo",
           options: [
-            { store: "La Redoute", label: "Tavolo da pranzo vintage intarsiato noce 6 posti Watford", price: "€305", url: "https://www.laredoute.it/ppdp/prod-350345304.aspx" },
+            { store: "La Redoute", label: "Tavolo da pranzo vintage intarsiato noce 6 posti Watford", price: "€305", url: "https://www.laredoute.it/pplp/100/75363/158090/75502/cat-75508.aspx" },
             { store: "Kave Home", label: "Tavolo allungabile Narevi finitura noce (130–190×80 cm)", price: "€699", url: "https://kavehome.com/it/it/p/tavolo-allungabile-narevi-in-impiallacciatura-di-rovere-con-finitura-noce-130-190-x-80-cm" },
             { store: "Kave Home", label: "Tavolo allungabile Elan in noce (200×100 cm)", price: "€1.349", url: "https://kavehome.com/it/it/p/tavolo-allungabile-elan-impiallacciatura-e-legno-massiccio-in-noce-200260x100cm" }
           ]
@@ -1443,12 +1437,12 @@ window.CASA_DATA = {
     {
       id: "camera",
       galleryGroup: "camera",
-      name: "Camera Padronale (In Alto al Centro)",
-      area: "16,1 m²",
-      dims: "3,59 × 4,49 m",
-      exposure: "Sud-Sud-Est + Ovest-Sud-Ovest • Vista Capri & Golfo",
-      sunNote: "Doppia esposizione panoramica: valutare tende oscuranti/filtranti per il riposo.",
-      description: "Camera matrimoniale in alto al centro (3,59 × 4,49 m) con letto Dorelan Origami blu già acquistato, nuovo guardaroba ad ante scorrevoli sulla parete a destra della porta (mantenendo ≥87 cm di passaggio) e comodini in noce.",
+      name: "Camera Padronale (In Alto a Sinistra)",
+      area: "16,0 m²",
+      dims: "3,57 × 4,49 m",
+      exposure: "Sud-Sud-Est • Vista Capri & Golfo",
+      sunNote: "Finestra panoramica a Sud-Sud-Est con sole pieno da tarda mattina al primo pomeriggio: valutare tende oscuranti/filtranti per il riposo.",
+      description: "Camera matrimoniale in alto a sinistra (3,57 × 4,49 m) con letto Dorelan Origami blu già acquistato, nuovo guardaroba ad ante scorrevoli sulla parete a destra della porta (mantenendo ≥87 cm di passaggio) e comodini in noce.",
       alreadyOwned: ["Letto matrimoniale Dorelan Origami (blu) + materasso già acquistati"],
       items: [
         {
@@ -1488,12 +1482,12 @@ window.CASA_DATA = {
     {
       id: "sala-tv",
       galleryGroup: "sala-tv",
-      name: "Sala TV & Secondo Soggiorno (In Alto a Sinistra)",
-      area: "16,0 m²",
-      dims: "3,57 × 4,49 m",
-      exposure: "Sud-Sud-Est • Vista Capri & Golfo",
+      name: "Sala TV & Secondo Soggiorno (In Alto al Centro)",
+      area: "16,1 m²",
+      dims: "3,59 × 4,49 m",
+      exposure: "Sud-Sud-Est + Ovest-Sud-Ovest • Vista Capri & Golfo",
       sunNote: "Vetrina alta di famiglia collocata sulla parete a sinistra della porta; divano lounge a L con TV di fronte.",
-      description: "Secondo soggiorno in alto a sinistra (3,57 × 4,49 m) con vetrina alta già di proprietà sulla parete a sinistra della porta e TV a parete già presente, completato da divano angolare a L, poltrona lounge e luce opalina calda.",
+      description: "Secondo soggiorno in alto al centro (3,59 × 4,49 m) con vetrina alta già di proprietà sulla parete a sinistra della porta e TV a parete già presente, completato da divano angolare a L, poltrona lounge e luce opalina calda.",
       alreadyOwned: [
         "Vetrina alta esistente (parete a sinistra della porta)",
         "Televisore esistente (montaggio a parete)"
@@ -1503,7 +1497,7 @@ window.CASA_DATA = {
           id: "tv-divano",
           name: "Divano lounge angolare a L in tessuto chiaro/beige",
           spec: "Circa 236 × 195 cm • disposizione con TV di fronte",
-          priceRange: "€539 – €799",
+          priceRange: "€749 – €799",
           matchNote: "Confermata — divano angolare EKHOLMA sfoderabile",
           options: [
             { store: "IKEA", label: "EKHOLMA divano angolare 4 posti Kilanda beige chiaro (236×195 cm)", price: "€799", url: "https://www.ikea.com/it/it/p/ekholma-divano-angolare-4-posti-termin-aper-kilanda-beige-chiaro-s29562976/" },
@@ -1608,7 +1602,7 @@ window.CASA_DATA = {
       spec: "Opzionale — valutare se portare da casa • da inserire con misura",
       priceRange: "€229",
       options: [
-        { store: "Kave Home", label: "Quadro Klis di lino con forme geometriche bianco (120×200 cm)", price: "€229", url: "https://kavehome.com/it/it/p/tavolo-allungabile-elan-impiallacciatura-e-legno-massiccio-in-noce-200260x100cm" }
+        { store: "Kave Home", label: "Quadro Klis di lino con forme geometriche bianco (120×200 cm)", price: "€229", url: "https://kavehome.com/en/en/p/klis-white-linen-picture-with-geometric-shapes-120-x-200-cm" }
       ]
     }
   ],
@@ -1623,19 +1617,19 @@ window.CASA_DATA = {
       vendor: "Westwing Italia",
       badge: "Corriere & resi",
       summary: "Consegna a domicilio dal lunedì al venerdì e condizioni di reso indicate nella scheda prodotto.",
-      url: "https://www.westwing.it/lampada-a-sospensione-con-sfere-di-vetro-grover-113349.html"
+      url: "https://www.westwing.it/i/terms_and_conditions/"
     },
     {
       vendor: "La Redoute Intérieurs",
       badge: "Consegna a domicilio",
       summary: "Verificare dimensioni colli, porte e ascensore prima del passaggio; tempi indicati per il Sud Italia.",
-      url: "https://www.laredoute.it/ppdp/prod-350345304.aspx"
+      url: "https://www.laredoute.it/services/spedizioni.aspx"
     },
     {
       vendor: "Leroy Merlin & Deghi",
       badge: "Bagni & installazione",
       summary: "Controllare ingombri, sifoni e attacchi idraulici prima dell'installazione dei mobili bagno.",
-      url: "https://www.leroymerlin.it/prodotti/bagno-e-arredo-bagno/mobili-e-specchi-bagno/mobili-bagno/mobili-bagno-sospesi/mobile-bagno-sospeso-60-cm-p.html"
+      url: "https://www.leroymerlin.it/servizi/mobili-da-bagno/installiamo-tuo-mobile-bagno.html"
     }
   ]
 };
@@ -1795,13 +1789,16 @@ window.CASA_DATA = {
 
   function isSessionValid() {
     try {
-      const saved = JSON.parse(localStorage.getItem(CFG.storageKey) || sessionStorage.getItem(CFG.storageKey) || "null");
-      if (!saved || saved.hash !== CFG.passwordHash) return false;
-      if (saved.expiresAt && Date.now() > saved.expiresAt) {
-        localStorage.removeItem(CFG.storageKey);
-        return false;
-      }
-      return true;
+      // Check both stores: a stale localStorage entry (old password) must not hide a valid session login.
+      return [localStorage, sessionStorage].some((store) => {
+        const saved = JSON.parse(store.getItem(CFG.storageKey) || "null");
+        if (!saved || saved.hash !== CFG.passwordHash) return false;
+        if (saved.expiresAt && Date.now() > saved.expiresAt) {
+          store.removeItem(CFG.storageKey);
+          return false;
+        }
+        return true;
+      });
     } catch (_) {
       return false;
     }
@@ -1851,7 +1848,8 @@ window.CASA_DATA = {
   let lbList = [];
   let lbIndex = 0;
 
-  const formatEUR = (n) => "€" + Number(n).toLocaleString("it-IT");
+  // it-IT omits the group separator on 4-digit numbers (€8742 vs €12.713): group manually for consistency.
+  const formatEUR = (n) => "€" + String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
   function setupMobileMenu() {
     const burgerBtn = document.getElementById("burger-btn");
