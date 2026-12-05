@@ -422,108 +422,107 @@ button, input { font-family: inherit; }
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-.compare-shell {
-  max-width: 820px;
-  margin: 0 auto;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 16px;
-  box-shadow: var(--shadow-card);
-}
-.compare-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1600 / 1886;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #ffffff;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-.compare-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-}
-.compare-before-layer {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
-  -webkit-clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
-  pointer-events: none;
-}
-.compare-pill {
-  position: absolute;
-  top: 14px;
-  z-index: 4;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink);
-  border: 1px solid rgba(34, 34, 34, 0.12);
-  backdrop-filter: blur(6px);
-  pointer-events: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-.compare-pill-left { left: 14px; }
-.compare-pill-right { right: 14px; background: rgba(180, 83, 60, 0.94); color: #ffffff; border-color: transparent; }
+/* ---------------- PLAN VIEWER (Vuota / A / B + stanze) ---------------- */
+.pv-controls { display: flex; align-items: center; gap: 8px; }
+.pv-seg { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; transition: opacity 0.2s ease; }
+.pv-seg-thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.06); transition: transform 0.32s cubic-bezier(.2,.7,.2,1), width 0.32s cubic-bezier(.2,.7,.2,1); }
+.pv-seg button { position: relative; z-index: 1; height: 34px; padding: 0 14px; border: 0; background: none; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; cursor: pointer; transition: color 0.2s ease; -webkit-tap-highlight-color: transparent; }
+.pv-seg button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.pv-seg.is-off { opacity: 0.45; pointer-events: none; }
+.pv-cmp { flex: 0 0 auto; height: 42px; padding: 0 14px 0 12px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); border-radius: 999px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; -webkit-tap-highlight-color: transparent; }
+.pv-cmp svg { width: 18px; height: 18px; }
+.pv-cmp[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+.pv-pairs { display: flex; gap: 8px; margin: -8px 0 14px; overflow-x: auto; scrollbar-width: none; }
+.pv-pairs::-webkit-scrollbar { display: none; }
+.pv-chip { flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: #ffffff; font: inherit; font-size: 13px; font-weight: 500; color: var(--ink); white-space: nowrap; cursor: pointer; transition: all 0.2s ease; }
+.pv-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #ffffff; }
 
-.compare-divider {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--split, 50%);
-  width: 56px;
-  transform: translateX(-50%);
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: ew-resize;
-  touch-action: none;
-  outline: none;
+.pv-shell { max-width: 820px; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #ffffff; overflow: hidden; box-shadow: var(--shadow-card); }
+.pv-plan { position: relative; aspect-ratio: 1600 / 1886; max-height: 80vh; margin: 0 auto; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.pv-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; transition: opacity 0.38s cubic-bezier(.2,.7,.2,1); }
+.pv-layer.is-on { opacity: 1; }
+.pv-layer.is-clip { clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); -webkit-clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
+.pv-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; }
+.pv-hit { fill: transparent; stroke: transparent; stroke-width: 6; cursor: pointer; outline: none; transition: fill 0.2s ease, stroke 0.2s ease; }
+@media (hover: hover) { .pv-hit:hover { fill: rgba(180, 83, 60, 0.08); } }
+.pv-hit:focus-visible { stroke: var(--accent); }
+.pv-hit.is-active { fill: rgba(180, 83, 60, 0.14); stroke: var(--accent); }
+.pv-diff { fill: none; stroke: var(--accent); stroke-width: 5; stroke-dasharray: 18 12; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.pv-plan.show-diff .pv-diff { opacity: 0.9; }
+.pv-tag { pointer-events: none; }
+.pv-tag rect { fill: #ffffff; stroke: var(--border-strong); stroke-width: 2; }
+.pv-tag text { font-family: var(--font); font-size: 44px; font-weight: 600; fill: var(--ink); }
+.pv-fix rect { fill: #ffffff; }
+.pv-fix text { font-family: var(--font); font-size: 37px; font-weight: 500; fill: #1e1e1e; }
+.pv-pill { position: absolute; z-index: 4; top: 12px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border); font-size: 12px; font-weight: 600; pointer-events: none; }
+.pv-pill-l { left: 12px; }
+.pv-pill-r { right: 12px; }
+.pv-divider { position: absolute; z-index: 4; top: 0; bottom: 0; left: var(--split, 50%); width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; outline: none; }
+.pv-divider::before { content: ""; position: absolute; left: 21px; top: 0; bottom: 0; width: 2px; background: var(--ink); opacity: 0.85; }
+.pv-handle { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #ffffff; border: 1px solid var(--border-strong); box-shadow: var(--shadow-float); display: grid; place-items: center; color: var(--ink); }
+.pv-handle svg { width: 18px; height: 18px; }
+.pv-divider:focus-visible .pv-handle { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pv-foot { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+.pv-foot b { color: var(--ink); font-weight: 600; }
+.pv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+
+.pv-strip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; max-width: 820px; margin: 22px auto 10px; }
+.pv-strip-head h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.pv-strip-head span { font-size: 13px; color: var(--muted); }
+.pv-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 42%); gap: 10px; max-width: 820px; margin: 0 auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+.pv-strip::-webkit-scrollbar { display: none; }
+@media (min-width: 769px) { .pv-strip { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; } }
+.pv-card { scroll-snap-align: start; text-align: left; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: #ffffff; font: inherit; color: inherit; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease; -webkit-tap-highlight-color: transparent; }
+.pv-card:active { transform: scale(0.98); }
+@media (hover: hover) { .pv-card:hover { border-color: var(--border-strong); } }
+.pv-card-thumb { aspect-ratio: 4 / 3; background: var(--surface); overflow: hidden; }
+.pv-card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pv-card-meta { padding: 10px 12px 12px; }
+.pv-card-name { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.pv-card-sub { margin-top: 2px; font-size: 12px; color: var(--muted); }
+.pv-badge { font-size: 10.5px; font-weight: 700; letter-spacing: 0.03em; color: var(--accent); background: rgba(180, 83, 60, 0.10); padding: 2px 6px; border-radius: 999px; }
+
+.pv-scrim { position: fixed; inset: 0; z-index: 80; background: rgba(17, 17, 17, 0.36); opacity: 0; transition: opacity 0.28s ease; }
+.pv-scrim.is-open { opacity: 1; }
+.pv-sheet { position: fixed; z-index: 81; left: 0; right: 0; bottom: 0; max-height: 92dvh; display: flex; flex-direction: column; background: #ffffff; border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.14); transform: translateY(102%); transition: transform 0.36s cubic-bezier(.2,.7,.2,1); padding-bottom: env(safe-area-inset-bottom); }
+.pv-sheet.is-open { transform: none; }
+@media (min-width: 900px) { .pv-sheet { left: auto; top: 16px; right: 16px; bottom: 16px; width: 440px; max-height: none; border-radius: var(--radius-lg); transform: translateX(calc(100% + 24px)); } }
+.pv-grabber { width: 36px; height: 4px; border-radius: 2px; background: var(--border-strong); margin: 8px auto 2px; }
+@media (min-width: 900px) { .pv-grabber { display: none; } }
+.pv-sh-head { display: flex; align-items: center; gap: 12px; padding: 10px 16px 12px; }
+.pv-mini { width: 52px; height: 52px; flex: 0 0 auto; border-radius: 12px; border: 1px solid var(--border); background: #ffffff; overflow: hidden; }
+.pv-mini svg { display: block; width: 100%; height: 100%; }
+.pv-sh-title { flex: 1; min-width: 0; }
+.pv-sh-title h4 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.2; }
+.pv-sh-title p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.pv-close { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
+.pv-close svg { width: 16px; height: 16px; }
+.pv-tabs { display: flex; gap: 4px; padding: 0 16px; border-bottom: 1px solid var(--border); }
+.pv-tab { position: relative; height: 42px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.pv-tab span { font-size: 11px; font-weight: 600; color: var(--muted); background: var(--surface); border-radius: 999px; padding: 1px 6px; }
+.pv-tab[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.pv-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--ink); }
+.pv-tab:disabled { opacity: 0.4; cursor: default; }
+.pv-sh-body { overflow-y: auto; overscroll-behavior: contain; padding: 14px 0 18px; }
+.pv-note { margin: 0 16px 12px; padding: 9px 12px; border-radius: var(--radius-sm); background: var(--sage-bg); color: var(--sage-ink); font-size: 13px; }
+.pv-car { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: 10px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; }
+.pv-car::-webkit-scrollbar { display: none; }
+.pv-car figure { margin: 0; scroll-snap-align: start; }
+.pv-car button { display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: var(--radius-md); overflow: hidden; background: var(--surface); cursor: zoom-in; }
+.pv-car img { width: 100%; height: 100%; object-fit: cover; }
+.pv-car figcaption { margin-top: 6px; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+.pv-empty { margin: 8px 16px; padding: 28px 16px; text-align: center; font-size: 14px; color: var(--muted); border: 1px dashed var(--border-strong); border-radius: var(--radius-md); }
+.pv-dots { display: flex; justify-content: center; gap: 5px; margin-top: 12px; }
+.pv-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--border-strong); transition: background 0.2s ease, width 0.2s ease; }
+.pv-dots i.is-on { width: 16px; background: var(--ink); }
+@media (max-width: 519px) {
+  .pv-controls { width: 100%; }
+  .pv-seg { flex: 1 1 auto; }
+  .pv-cmp { width: 42px; padding: 0; justify-content: center; }
+  .pv-cmp .pv-cmp-label { display: none; }
 }
-.compare-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2.5px;
-  transform: translateX(-50%);
-  background: var(--accent);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85), 0 0 10px rgba(0, 0, 0, 0.18);
-}
-.compare-handle {
-  position: relative;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #ffffff;
-  border: 3px solid #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.12s ease, background 0.12s ease;
-}
-.compare-divider:hover .compare-handle,
-.compare-divider:focus-visible .compare-handle,
-.compare-frame.is-dragging .compare-handle {
-  transform: scale(1.08);
-  background: var(--accent-dark);
-}
-.compare-divider:focus-visible .compare-handle {
-  box-shadow: 0 0 0 4px rgba(180, 83, 60, 0.35), 0 6px 18px rgba(0, 0, 0, 0.24);
+@media (prefers-reduced-motion: reduce) {
+  .pv-layer, .pv-seg-thumb, .pv-sheet, .pv-scrim, .pv-hit { transition: none; }
 }
 
 .filter-bar {
@@ -927,10 +926,6 @@ button, input { font-family: inherit; }
   .bento-tile:first-child { grid-column: 1 / span 2; grid-row: 1; }
   .bento-tile:nth-child(n+4) { display: none; }
   .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .compare-shell { padding: 10px; }
-  .compare-pill { font-size: 11px; padding: 5px 10px; top: 10px; }
-  .compare-pill-left { left: 10px; }
-  .compare-pill-right { right: 10px; }
   .tracker-summary { grid-template-columns: 1fr; }
   .room-photo-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .hero-meta span:first-child { flex-basis: 100%; }
@@ -1043,7 +1038,7 @@ button, input { font-family: inherit; }
 
       <div id="mobile-drawer" class="mobile-drawer" hidden>
         <nav class="mobile-drawer-nav" aria-label="Menu mobile">
-          <a href="#planimetria" class="drawer-link">Planimetria Prima / Dopo</a>
+          <a href="#planimetria" class="drawer-link">Planimetria</a>
           <a href="#galleria" class="drawer-link">Galleria Foto</a>
           <a href="#stanze" class="drawer-link">Guida Stanze</a>
           <a href="#accessori" class="drawer-link">Tappeti &amp; Accessori (Opzionali)</a>
@@ -1069,65 +1064,46 @@ button, input { font-family: inherit; }
       <section id="planimetria" class="section">
         <div class="section-header">
           <div>
-            <h2>Planimetria — Prima e Dopo</h2>
-            <p class="section-sub">Trascina il cursore al centro per confrontare la casa vuota con il progetto arredato.</p>
+            <h2>Planimetria</h2>
+            <p class="section-sub">Scegli la versione da vedere. Tocca una stanza per aprire le foto del sopralluogo e i render del progetto.</p>
           </div>
-          <div class="segmented" role="group" aria-label="Scelta rapida vista planimetria">
-            <button type="button" class="seg-btn" data-split-jump="100">Vuota</button>
-            <button type="button" class="seg-btn active" data-split-jump="50">50 / 50</button>
-            <button type="button" class="seg-btn" data-split-jump="0">Arredata</button>
+          <div class="pv-controls">
+            <div class="pv-seg" id="pv-seg" role="group" aria-label="Versione planimetria">
+              <span class="pv-seg-thumb" id="pv-seg-thumb" aria-hidden="true"></span>
+              <button type="button" data-v="0" aria-pressed="false">Vuota</button>
+              <button type="button" data-v="a" aria-pressed="true">Progetto A</button>
+              <button type="button" data-v="b" aria-pressed="false">Progetto B</button>
+            </div>
+            <button type="button" class="pv-cmp" id="pv-cmp" aria-pressed="false" aria-label="Confronta due versioni">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h12M16 3l4 4-4 4M16 17H4M8 21l-4-4 4-4"/></svg>
+              <span class="pv-cmp-label">Confronta</span>
+            </button>
           </div>
         </div>
 
-        <div class="compare-shell">
-          <div
-            id="plan-compare"
-            class="compare-frame"
-            style="--split: 50%;"
-            role="group"
-            aria-label="Confronto interattivo planimetria vuota e arredata"
-          >
-            <img
-              id="fp-after-img"
-              src="images/floorplan-design-a.webp"
-              alt="Planimetria arredata Casa Vomero"
-              class="compare-img"
-              draggable="false"
-            />
+        <div class="pv-pairs" id="pv-pairs" role="group" aria-label="Versioni da confrontare" hidden>
+          <button type="button" class="pv-chip" data-p="a,b" aria-pressed="true">A ↔ B</button>
+          <button type="button" class="pv-chip" data-p="0,a" aria-pressed="false">Vuota ↔ A</button>
+          <button type="button" class="pv-chip" data-p="0,b" aria-pressed="false">Vuota ↔ B</button>
+        </div>
 
-            <div class="compare-before-layer">
-              <img
-                id="fp-before-img"
-                src="images/floorplan-empty.webp"
-                alt="Planimetria originale vuota Casa Vomero"
-                class="compare-img"
-                draggable="false"
-              />
-            </div>
-
-            <span class="compare-pill compare-pill-left">Prima • Vuota</span>
-            <span class="compare-pill compare-pill-right">Dopo • Arredata</span>
-
-            <div
-              id="compare-divider"
-              class="compare-divider"
-              role="slider"
-              tabindex="0"
-              aria-label="Cursore confronto planimetria vuota e arredata"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              aria-valuenow="50"
-            >
-              <div class="compare-line"></div>
-              <div class="compare-handle" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 3 12 9 6"></polyline>
-                  <polyline points="15 6 21 12 15 18"></polyline>
-                </svg>
-              </div>
+        <div class="pv-shell">
+          <div class="pv-plan" id="pv-plan" style="--split: 50%;">
+            <img class="pv-layer" data-l="0" src="images/floorplan-empty.webp" alt="Planimetria della casa vuota" draggable="false" />
+            <img class="pv-layer is-on" data-l="a" src="images/floorplan-design-a.webp" alt="Planimetria Progetto A" draggable="false" />
+            <img class="pv-layer" data-l="b" src="images/floorplan-design-b.webp" alt="Planimetria Progetto B" draggable="false" loading="lazy" />
+            <svg class="pv-svg" id="pv-svg" viewBox="0 0 1600 1886" aria-label="Stanze della casa"></svg>
+            <span class="pv-pill pv-pill-l" id="pv-pill-l" hidden></span>
+            <span class="pv-pill pv-pill-r" id="pv-pill-r" hidden></span>
+            <div class="pv-divider" id="pv-divider" role="slider" tabindex="0" aria-label="Cursore di confronto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden>
+              <div class="pv-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 3 12 9 6"></polyline><polyline points="15 6 21 12 15 18"></polyline></svg></div>
             </div>
           </div>
+          <div class="pv-foot" id="pv-foot" aria-live="polite"></div>
         </div>
+
+        <div class="pv-strip-head"><h3>Stanze</h3><span id="pv-strip-meta"></span></div>
+        <div class="pv-strip" id="pv-strip"></div>
       </section>
 
       <section id="galleria" class="section">
@@ -1184,6 +1160,19 @@ button, input { font-family: inherit; }
       </div>
     </footer>
   </div>
+
+  <!-- ================= ROOM SHEET (planimetria) ================= -->
+  <div class="pv-scrim" id="pv-scrim" hidden></div>
+  <aside class="pv-sheet" id="pv-sheet" role="dialog" aria-modal="true" aria-labelledby="pv-sh-title" hidden>
+    <div class="pv-grabber" aria-hidden="true"></div>
+    <div class="pv-sh-head">
+      <div class="pv-mini" id="pv-mini" aria-hidden="true"></div>
+      <div class="pv-sh-title"><h4 id="pv-sh-title"></h4><p id="pv-sh-sub"></p></div>
+      <button type="button" class="pv-close" id="pv-sh-close" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="pv-tabs" id="pv-tabs" role="tablist"></div>
+    <div class="pv-sh-body" id="pv-sh-body"></div>
+  </aside>
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Anteprima foto" hidden>
     <div class="lightbox-top">
@@ -1709,20 +1698,6 @@ window.CASA_DATA = {
     return img;
   }
 
-  function attachFloorplanFallback(imgEl, stem) {
-    if (!imgEl) return;
-    const candidates = buildImageCandidates(stem);
-    imgEl.dataset.attempt = "0";
-    imgEl.src = candidates[0];
-    imgEl.addEventListener("error", () => {
-      const nextIdx = Number(imgEl.dataset.attempt || "0") + 1;
-      if (nextIdx < candidates.length) {
-        imgEl.dataset.attempt = String(nextIdx);
-        imgEl.src = candidates[nextIdx];
-      }
-    });
-  }
-
   function sha256Fallback(ascii) {
     const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
     const maxWord = Math.pow(2, 32);
@@ -1929,97 +1904,294 @@ window.CASA_DATA = {
     });
   }
 
-  function setupFloorPlanDragger() {
-    const frame = document.getElementById("plan-compare");
-    const divider = document.getElementById("compare-divider");
-    const jumpBtns = document.querySelectorAll("[data-split-jump]");
+  function setupPlanViewer() {
+    const plan = document.getElementById("pv-plan");
+    if (!plan) return;
+    const svg = document.getElementById("pv-svg");
+    const NS = "http://www.w3.org/2000/svg";
+    const V = { "0": "Vuota", a: "Progetto A", b: "Progetto B" };
+    const PLAN_SRC = { "0": "images/floorplan-empty.webp", a: "images/floorplan-design-a.webp", b: "images/floorplan-design-b.webp" };
+    const S = "sopralluogo/"; // foto del sopralluogo del 3 dicembre
 
-    attachFloorplanFallback(document.getElementById("fp-after-img"), "floorplan-design-a");
-    attachFloorplanFallback(document.getElementById("fp-before-img"), "floorplan-empty");
+    // Stanze in coordinate pixel della tavola (1600×1886). Le tre tavole sono allineate.
+    const ROOMS = [
+      { id: "r1", pts: "92,80 506,80 506,612 92,612", base: "Stanza 1", name: { a: "Camera padronale", b: "Sala TV" }, area: "16,0 m²", diff: true,
+        today: [[S + "6636", "Verso la finestra"], [S + "6648", "Verso la porta"], [S + "6649", "Angolo della porta"]],
+        a: [["r1-01", "Letto e vista mare"], ["r1-02", "Armadio scorrevole e comò"]],
+        b: [["r1-b01", "Divano angolare e vetrina di casa"], ["r1-b02", "Parete TV e vetrina in noce"]] },
+      { id: "r2", pts: "528,80 956,80 956,612 528,612", base: "Stanza 2", name: { a: "Sala TV", b: "Camera padronale" }, area: "16,1 m²", diff: true,
+        today: [[S + "6637", "Doppia finestra d'angolo"], [S + "6646", "Sagome dei mobili a terra"], [S + "6652", "Verso la porta"]],
+        a: [["r2-01", "Divano angolare e vista mare"], ["r2-02", "Parete TV e madia"]],
+        b: [["r2-b01", "Letto sotto le finestre"], ["r2-b02", "Armadio a quattro ante"]] },
+      { id: "studio", pts: "968,364 1432,364 1432,856 968,856", name: { all: "Studio e ospiti" }, area: "15,9 m²",
+        today: [[S + "6638", "Finestre su due lati"], [S + "6647", "Sagome di scrivania e libreria"], [S + "6653", "Verso la porta"]],
+        a: [["r3-01", "Libreria, scrivania e divano letto"]] },
+      { id: "salone", pts: "600,904 1040,904 1040,1422 880,1422 880,1770 600,1770", name: { all: "Salone" }, area: "20,6 m²",
+        today: [[S + "6642", "Portafinestra sul balcone"], [S + "6645", "Sagoma del tavolo"], [S + "6643", "Verso il corridoio"], [S + "6644", "Alcova e finestra interna"], [S + "6656", "Dalla zona lounge"]],
+        a: [["r4a-01", "Pranzo e lounge"], ["r4a-02", "Tavolo e nicchia da 3,09 m"], ["r4b-01", "Alcova lounge"]] },
+      { id: "cucina", pts: "92,1000 412,1000 412,1512 152,1512 152,1404 92,1404", name: { all: "Cucina" }, area: "11,2 m²",
+        today: [[S + "6657", "Basi e forno"], [S + "6658", "Piano e maioliche"]],
+        a: [["r5-02", "Tavolo compatto e forno"], ["r5-01", "Dispensa e carrello"]] },
+      { id: "bagno", pts: "92,632 412,632 412,980 92,980", name: { all: "Bagno principale" }, area: "7,2 m²",
+        today: [],
+        a: [["r6-01", "Mobile sospeso in noce"], ["r6-02", "Finestra e scaldasalviette"]] },
+      { id: "ingresso", pts: "412,632 960,632 960,856 592,856 592,1770 452,1770 452,1520 412,1520", name: { all: "Ingresso e corridoio" }, area: "20,3 m²",
+        today: [[S + "6654", "Corridoio verso l'ingresso"], [S + "6655", "Corridoio verso l'arco"]],
+        a: [["r9-01", "Panca sotto la finestra interna"], ["r9-02", "Verso il corridoio"], ["r8-01", "Consolle e arco"], ["r8-02", "Porte delle camere"]] },
+      { id: "ospiti", pts: "124,1524 444,1524 444,1770 124,1770", name: { all: "Bagno ospiti" }, area: "4,2 m²",
+        today: [], a: [] }
+    ];
+    ROOMS.forEach((r) => {
+      const xy = r.pts.split(" ").map((p) => p.split(",").map(Number));
+      const xs = xy.map((p) => p[0]), ys = xy.map((p) => p[1]);
+      r.box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+      r.cx = (r.box[0] + r.box[2]) / 2;
+      r.cy = (r.box[1] + r.box[3]) / 2;
+    });
+    const nameOf = (r, v) => r.name.all || (v === "0" ? r.base : r.name[v]);
+    const rendersOf = (r, v) => (v === "b" && r.b ? r.b : r.a);
+    const itemsOf = (r, t) => (t === "today" ? r.today : t === "b" ? r.b || [] : r.a);
 
-    let splitPct = 50;
-    let dragging = false;
+    const state = { v: "a", compare: false, pair: ["a", "b"], split: 50, room: null, tab: "a" };
 
-    function updateSplit(pct) {
-      splitPct = Math.max(0, Math.min(100, pct));
-      frame.style.setProperty("--split", splitPct.toFixed(2) + "%");
-      divider.setAttribute("aria-valuenow", String(Math.round(splitPct)));
-      jumpBtns.forEach((b) => {
-        const target = Number(b.dataset.splitJump);
-        b.classList.toggle("active", Math.abs(splitPct - target) < 3);
+    function el(tag, attrs, parent) {
+      const e = document.createElementNS(NS, tag);
+      Object.keys(attrs).forEach((k) => e.setAttribute(k, attrs[k]));
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+
+    // Correzione etichetta Salone: la tavola riporta 16,1 m², la superficie corretta è 20,6 m².
+    const fix = el("g", { class: "pv-fix", "aria-hidden": "true" }, svg);
+    el("rect", { x: 772, y: 1332, width: 88, height: 42 }, fix);
+    el("text", { x: 778, y: 1366 }, fix).textContent = "20,6 m²";
+
+    const diffG = el("g", {}, svg), hitG = el("g", {}, svg), tagG = el("g", { "aria-hidden": "true" }, svg);
+    ROOMS.forEach((r) => {
+      if (r.diff) el("polygon", { points: r.pts, class: "pv-diff" }, diffG);
+      const p = el("polygon", { points: r.pts, class: "pv-hit", tabindex: 0, role: "button", "aria-label": `${nameOf(r, "a")}, ${r.area}` }, hitG);
+      p.addEventListener("click", () => openRoom(r));
+      p.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRoom(r); }
+      });
+      r.hit = p;
+      if (r.diff) {
+        const g = el("g", { class: "pv-tag" }, tagG);
+        r.tagRect = el("rect", { rx: 34, height: 68, y: r.cy + 70 }, g);
+        r.tagText = el("text", { x: r.cx, y: r.cy + 119, "text-anchor": "middle" }, g);
+      }
+    });
+
+    function paintTags() {
+      ROOMS.filter((r) => r.diff).forEach((r) => {
+        const show = !state.compare && state.v !== "0";
+        r.tagRect.parentNode.style.display = show ? "" : "none";
+        if (!show) return;
+        r.tagText.textContent = nameOf(r, state.v);
+        r.hit.setAttribute("aria-label", `${nameOf(r, state.v)}, ${r.area}`);
+        const w = r.tagText.getComputedTextLength() + 52;
+        r.tagRect.setAttribute("width", w);
+        r.tagRect.setAttribute("x", r.cx - w / 2);
       });
     }
 
-    function pctFromClientX(clientX) {
-      const rect = frame.getBoundingClientRect();
-      return ((clientX - rect.left) / rect.width) * 100;
+    /* --- versioni e confronto --- */
+    const seg = document.getElementById("pv-seg");
+    const segBtns = Array.from(seg.querySelectorAll("button"));
+    const thumb = document.getElementById("pv-seg-thumb");
+    const cmpBtn = document.getElementById("pv-cmp");
+    const pairs = document.getElementById("pv-pairs");
+    const divider = document.getElementById("pv-divider");
+    const pillL = document.getElementById("pv-pill-l");
+    const pillR = document.getElementById("pv-pill-r");
+
+    function paintSeg() {
+      segBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === state.v)));
+      const on = segBtns.find((b) => b.dataset.v === state.v);
+      if (!on.offsetWidth) return;
+      thumb.style.width = on.offsetWidth + "px";
+      thumb.style.transform = `translateX(${on.offsetLeft - 3}px)`;
     }
 
-    divider.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      dragging = true;
-      frame.classList.add("is-dragging");
-      if (divider.setPointerCapture) divider.setPointerCapture(e.pointerId);
-      updateSplit(pctFromClientX(e.clientX));
-    });
-
-    divider.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      updateSplit(pctFromClientX(e.clientX));
-    });
-
-    function endDrag(e) {
-      if (!dragging) return;
-      dragging = false;
-      frame.classList.remove("is-dragging");
-      if (e && divider.releasePointerCapture) {
-        try { divider.releasePointerCapture(e.pointerId); } catch (_) {}
-      }
+    function paintFoot() {
+      const key = state.compare ? "c:" + state.pair.join(",") : state.v;
+      const t = {
+        "c:a,b": "<b>Cambiano solo due stanze.</b> B scambia Camera e Sala TV, il resto è identico.",
+        "0": "Casa vuota, <b>111,6 m²</b> netti. Tocca una stanza per le foto del sopralluogo.",
+        a: "<b>Progetto A.</b> Camera a sinistra, Sala TV al centro, vista mare per entrambe.",
+        b: "<b>Progetto B.</b> Sala TV a sinistra con la vetrina di casa, Camera al centro."
+      }[key] || `Trascina il cursore per confrontare <b>${V[state.pair[0]]}</b> e <b>${V[state.pair[1]]}</b>.`;
+      document.getElementById("pv-foot").innerHTML = `<span class="pv-dot"></span><span>${t}</span>`;
     }
 
-    divider.addEventListener("pointerup", endDrag);
-    divider.addEventListener("pointercancel", endDrag);
-
-    frame.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("#compare-divider")) return;
-      if (e.pointerType === "mouse") {
-        e.preventDefault();
-        dragging = true;
-        frame.classList.add("is-dragging");
-        if (frame.setPointerCapture) frame.setPointerCapture(e.pointerId);
-        updateSplit(pctFromClientX(e.clientX));
+    function paintLayers() {
+      plan.querySelectorAll(".pv-layer").forEach((l) => { l.classList.remove("is-on", "is-clip"); l.style.zIndex = ""; });
+      if (state.compare) {
+        const [L, R] = state.pair;
+        const right = plan.querySelector(`[data-l="${R}"]`), left = plan.querySelector(`[data-l="${L}"]`);
+        right.classList.add("is-on"); right.style.zIndex = 1;
+        left.classList.add("is-on", "is-clip"); left.style.zIndex = 2;
+        pillL.textContent = V[L];
+        pillR.textContent = V[R];
+      } else {
+        plan.querySelector(`[data-l="${state.v}"]`).classList.add("is-on");
       }
-    });
+      [pillL, pillR, divider, pairs].forEach((n) => { n.hidden = !state.compare; });
+      seg.classList.toggle("is-off", state.compare);
+      plan.classList.toggle("show-diff", state.compare && state.pair.join(",") === "a,b");
+      paintTags();
+      paintFoot();
+      paintStrip();
+    }
 
-    frame.addEventListener("pointermove", (e) => {
-      if (!dragging || e.pointerType !== "mouse") return;
-      updateSplit(pctFromClientX(e.clientX));
+    segBtns.forEach((b) => b.addEventListener("click", () => { state.v = b.dataset.v; paintSeg(); paintLayers(); }));
+    cmpBtn.addEventListener("click", () => {
+      state.compare = !state.compare;
+      cmpBtn.setAttribute("aria-pressed", String(state.compare));
+      setSplit(50);
+      paintLayers();
     });
+    pairs.querySelectorAll(".pv-chip").forEach((c) => c.addEventListener("click", () => {
+      pairs.querySelectorAll(".pv-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+      state.pair = c.dataset.p.split(",");
+      paintLayers();
+    }));
 
-    frame.addEventListener("pointerup", (e) => {
-      if (e.pointerType === "mouse") {
-        dragging = false;
-        frame.classList.remove("is-dragging");
-      }
-    });
-
-    frame.addEventListener("click", (e) => {
-      if (e.target.closest("#compare-divider")) return;
-      updateSplit(pctFromClientX(e.clientX));
-    });
-
+    function setSplit(p) {
+      state.split = Math.max(0, Math.min(100, p));
+      plan.style.setProperty("--split", state.split.toFixed(2) + "%");
+      divider.setAttribute("aria-valuenow", String(Math.round(state.split)));
+    }
+    let dragging = false;
+    const fromX = (x) => { const r = plan.getBoundingClientRect(); setSplit(((x - r.left) / r.width) * 100); };
+    divider.addEventListener("pointerdown", (e) => { e.preventDefault(); dragging = true; divider.setPointerCapture(e.pointerId); fromX(e.clientX); });
+    divider.addEventListener("pointermove", (e) => { if (dragging) fromX(e.clientX); });
+    divider.addEventListener("pointerup", () => { dragging = false; });
+    divider.addEventListener("pointercancel", () => { dragging = false; });
     divider.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); updateSplit(splitPct - 5); }
-      if (e.key === "ArrowRight") { e.preventDefault(); updateSplit(splitPct + 5); }
-      if (e.key === "Home") { e.preventDefault(); updateSplit(0); }
-      if (e.key === "End") { e.preventDefault(); updateSplit(100); }
+      const step = e.shiftKey ? 10 : 2;
+      const k = { ArrowLeft: state.split - step, ArrowRight: state.split + step, Home: 0, End: 100 }[e.key];
+      if (k !== undefined) { e.preventDefault(); setSplit(k); }
     });
 
-    jumpBtns.forEach((btn) => {
-      btn.addEventListener("click", () => updateSplit(Number(btn.dataset.splitJump)));
+    /* --- schede stanza --- */
+    function paintStrip() {
+      const v = state.compare ? "a" : state.v;
+      const total = ROOMS.reduce((n, r) => n + r.today.length, 0);
+      document.getElementById("pv-strip-meta").textContent = v === "0" ? `${total} foto del 3 dicembre` : `Render ${v === "b" ? "Progetto B" : "Progetto A"} · ${total} foto del 3 dicembre`;
+      const strip = document.getElementById("pv-strip");
+      strip.innerHTML = "";
+      ROOMS.forEach((r) => {
+        const rend = rendersOf(r, v);
+        const cover = v === "0" ? r.today[0] || rend[0] : rend[0] || r.today[0];
+        const n = r.today.length + rend.length;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "pv-card";
+        card.innerHTML = `<div class="pv-card-thumb">${cover ? `<img src="images/${cover[0]}.webp" alt="" loading="lazy">` : ""}</div>
+          <div class="pv-card-meta"><div class="pv-card-name">${nameOf(r, v)}${r.diff && v === "b" ? '<span class="pv-badge">B</span>' : ""}</div>
+          <div class="pv-card-sub">${r.area} · ${n ? n + " foto" : "nessuna foto"}</div></div>`;
+        card.addEventListener("click", () => openRoom(r));
+        strip.appendChild(card);
+      });
+    }
+
+    const sheet = document.getElementById("pv-sheet");
+    const scrim = document.getElementById("pv-scrim");
+    const body = document.getElementById("pv-sh-body");
+    let lastFocus = null;
+
+    function openRoom(r) {
+      state.room = r;
+      lastFocus = document.activeElement;
+      ROOMS.forEach((x) => x.hit.classList.toggle("is-active", x === r));
+      const v = state.compare ? "a" : state.v;
+      state.tab = v === "0" ? "today" : r.diff && v === "b" ? "b" : "a";
+      if (!itemsOf(r, state.tab).length) state.tab = r.today.length ? "today" : "a";
+      const shown = v === "0" ? "a" : v;
+      document.getElementById("pv-sh-title").textContent = r.diff ? `${r.base} · ${nameOf(r, shown)}` : nameOf(r, v);
+      document.getElementById("pv-sh-sub").textContent = r.diff ? `${r.area} · A: ${r.name.a} · B: ${r.name.b}` : r.area;
+      const pad = 140, [x0, y0, x1, y1] = r.box, s = Math.max(x1 - x0, y1 - y0) + pad * 2;
+      document.getElementById("pv-mini").innerHTML =
+        `<svg viewBox="${(x0 + x1) / 2 - s / 2} ${(y0 + y1) / 2 - s / 2} ${s} ${s}"><image href="${PLAN_SRC[v]}" width="1600" height="1886"/>` +
+        `<polygon points="${r.pts}" fill="rgba(180,83,60,.16)" stroke="#b4533c" stroke-width="10"/></svg>`;
+      paintSheet();
+      scrim.hidden = false;
+      sheet.hidden = false;
+      requestAnimationFrame(() => {
+        scrim.classList.add("is-open");
+        sheet.classList.add("is-open");
+        document.getElementById("pv-sh-close").focus({ preventScroll: true });
+      });
+    }
+
+    function paintSheet() {
+      const r = state.room;
+      const tabs = [["today", "Oggi", r.today], ["a", r.diff ? "Progetto A" : "Progetto", r.a]];
+      if (r.diff) tabs.push(["b", "Progetto B", r.b]);
+      const tabsEl = document.getElementById("pv-tabs");
+      tabsEl.innerHTML = tabs.map(([k, label, items]) =>
+        `<button type="button" class="pv-tab" role="tab" data-t="${k}" aria-selected="${state.tab === k}"${items.length ? "" : " disabled"}>${label}<span>${items.length}</span></button>`).join("");
+      tabsEl.querySelectorAll(".pv-tab").forEach((t) => t.addEventListener("click", () => { state.tab = t.dataset.t; paintSheet(); }));
+
+      const items = itemsOf(r, state.tab);
+      let note = "";
+      if (state.tab === "today") note = '<p class="pv-note">Sopralluogo del 3 dicembre. Il nastro a terra segna gli ingombri dei mobili.</p>';
+      else if (!r.diff && r.a.length) note = '<p class="pv-note">Uguale nei progetti A e B.</p>';
+      body.innerHTML = note + (items.length
+        ? `<div class="pv-car">${items.map(([f, c], i) => `<figure><button type="button" data-i="${i}" aria-label="Ingrandisci: ${c}"><img src="images/${f}.webp" alt="${c}" loading="lazy"></button><figcaption>${c}</figcaption></figure>`).join("")}</div>` +
+          (items.length > 1 ? `<div class="pv-dots" aria-hidden="true">${items.map((_, i) => `<i class="${i ? "" : "is-on"}"></i>`).join("")}</div>` : "")
+        : '<div class="pv-empty">Nessuna foto per questa stanza.</div>');
+      body.scrollTop = 0;
+
+      const car = body.querySelector(".pv-car");
+      if (!car) return;
+      const label = state.tab === "today" ? "Sopralluogo 3 dic" : V[state.tab === "b" ? "b" : "a"];
+      const title = document.getElementById("pv-sh-title").textContent;
+      const list = items.map(([f, c]) => ({ stem: f, title, caption: c, roomLabel: label }));
+      car.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => openLightbox(list, Number(b.dataset.i))));
+      const dots = body.querySelectorAll(".pv-dots i");
+      car.addEventListener("scroll", () => {
+        const i = Math.round(car.scrollLeft / (car.firstElementChild.offsetWidth + 10));
+        dots.forEach((d, j) => d.classList.toggle("is-on", j === i));
+      }, { passive: true });
+    }
+
+    function closeSheet() {
+      if (sheet.hidden) return;
+      sheet.classList.remove("is-open");
+      scrim.classList.remove("is-open");
+      ROOMS.forEach((x) => x.hit.classList.remove("is-active"));
+      setTimeout(() => { sheet.hidden = true; scrim.hidden = true; }, 360);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    document.getElementById("pv-sh-close").addEventListener("click", closeSheet);
+    scrim.addEventListener("click", closeSheet);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.getElementById("lightbox").hidden) closeSheet();
     });
 
-    updateSplit(50);
+    // Trascina giù per chiudere (mobile)
+    let startY = null, startX = 0;
+    sheet.addEventListener("touchstart", (e) => { if (body.scrollTop <= 0 && !e.target.closest(".pv-car")) { startY = e.touches[0].clientY; startX = e.touches[0].clientX; } }, { passive: true });
+    sheet.addEventListener("touchmove", (e) => {
+      if (startY === null) return;
+      const d = e.touches[0].clientY - startY;
+      if (d > 0 && d > Math.abs(e.touches[0].clientX - startX)) { sheet.style.transition = "none"; sheet.style.transform = `translateY(${d}px)`; }
+    }, { passive: true });
+    sheet.addEventListener("touchend", (e) => {
+      if (startY === null) return;
+      const d = e.changedTouches[0].clientY - startY;
+      startY = null;
+      sheet.style.transition = "";
+      sheet.style.transform = "";
+      if (d > 90) closeSheet();
+    });
+
+    window.addEventListener("resize", paintSeg);
+    paintSeg();
+    paintLayers();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { paintSeg(); paintTags(); });
   }
 
   function renderHero() {
@@ -2306,7 +2478,7 @@ window.CASA_DATA = {
   }
 
   function initApp() {
-    const steps = [setupMobileMenu, setupFloorPlanDragger, renderHero, renderGallery, renderRooms, renderExtrasAndBudget];
+    const steps = [setupMobileMenu, setupPlanViewer, renderHero, renderGallery, renderRooms, renderExtrasAndBudget];
     steps.forEach((fn) => {
       try { fn(); } catch (err) { console.error("Init error in", fn.name, err); }
     });
