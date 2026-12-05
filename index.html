@@ -1057,7 +1057,7 @@ button, input { font-family: inherit; }
         <div class="section-header">
           <div>
             <h2>Planimetria</h2>
-            <p class="section-sub">Scegli la versione da vedere. Tocca una stanza per aprire le foto del sopralluogo e i render del progetto.</p>
+            <p class="section-sub">Scegli la versione da vedere. Tocca una stanza per aprire le foto della casa vuota e i render del progetto.</p>
           </div>
           <div class="pv-controls">
             <div class="pv-seg" id="pv-seg" role="group" aria-label="Versione planimetria">
@@ -1890,35 +1890,35 @@ window.CASA_DATA = {
     const NS = "http://www.w3.org/2000/svg";
     const V = { "0": "Vuota", a: "Progetto A", b: "Progetto B" };
     const PLAN_SRC = { "0": "images/floorplan-empty.webp", a: "images/floorplan-design-a.webp", b: "images/floorplan-design-b.webp" };
-    const S = "sopralluogo/"; // foto del sopralluogo del 3 dicembre
+    const O = "originali/"; // foto originali della casa vuota (1 dicembre)
 
     // Stanze in coordinate pixel della tavola (1600×1886). Le tre tavole sono allineate.
     const ROOMS = [
       { id: "r1", pts: "92,80 506,80 506,612 92,612", base: "Stanza 1", name: { a: "Camera padronale", b: "Sala TV" }, area: "16,0 m²", diff: true,
-        today: [[S + "6636", "Verso la finestra"], [S + "6648", "Verso la porta"], [S + "6649", "Angolo della porta"]],
+        today: [[O + "stanza1-01", "Finestra vista mare"], [O + "stanza1-02", "Finestra vista mare"], [O + "stanza1-03", "Dalla porta verso la finestra"], [O + "stanza1-04", "Angolo finestra"]],
         a: [["r1-01", "Letto e vista mare"], ["r1-02", "Armadio scorrevole e comò"]],
         b: [["r1-b01", "Divano angolare e vetrina di casa"], ["r1-b02", "Parete TV e vetrina in noce"]] },
       { id: "r2", pts: "528,80 956,80 956,612 528,612", base: "Stanza 2", name: { a: "Sala TV", b: "Camera padronale" }, area: "16,1 m²", diff: true,
-        today: [[S + "6637", "Doppia finestra d'angolo"], [S + "6646", "Sagome dei mobili a terra"], [S + "6652", "Verso la porta"]],
+        today: [[O + "stanza2-01", "Due finestre d'angolo, vista mare"], [O + "stanza2-02", "Due finestre d'angolo"], [O + "stanza2-03", "Vista lunga verso le finestre"], [O + "stanza2-04", "Verso la porta"]],
         a: [["r2-01", "Divano angolare e vista mare"], ["r2-02", "Parete TV e madia"]],
         b: [["r2-b01", "Letto, doppia finestra e TV su madia"], ["r2-b02", "Armadio a due ante in noce"]] },
       { id: "studio", pts: "968,364 1432,364 1432,856 968,856", name: { all: "Studio e ospiti" }, area: "15,9 m²",
-        today: [[S + "6638", "Finestre su due lati"], [S + "6647", "Sagome di scrivania e libreria"], [S + "6653", "Verso la porta"]],
+        today: [[O + "studio-01", "Finestra e parete est"], [O + "studio-02", "Finestra verso i palazzi"], [O + "studio-03", "Due finestre, pini"], [O + "studio-04", "Finestra e parete lunga"], [O + "studio-05", "Verso la porta"], [O + "studio-06", "Porta e finestra"]],
         a: [["r3-01", "Scrivania sotto la finestra e libreria"], ["r3-02", "Finestre su due lati e divano letto"]] },
       { id: "salone", pts: "600,904 1040,904 1040,1422 880,1422 880,1770 600,1770", name: { all: "Salone" }, area: "20,6 m²",
-        today: [[S + "6642", "Portafinestra sul balcone"], [S + "6645", "Sagoma del tavolo"], [S + "6643", "Verso il corridoio"], [S + "6644", "Alcova e finestra interna"], [S + "6656", "Dalla zona lounge"]],
+        today: [[O + "salone-01", "Portafinestra sul balcone"], [O + "salone-02", "Portafinestra, vista frontale"], [O + "salone-03", "Portafinestra di sera"], [O + "salone-04", "Pranzo verso il lounge"], [O + "salone-05", "Zona lounge"], [O + "salone-06", "Alcova e finestra interna"], [O + "salone-07", "Parete della nicchia"], [O + "salone-08", "Nicchia e portafinestra"]],
         a: [["r4a-01", "Pranzo e lounge"], ["r4a-02", "Tavolo e nicchia da 3,09 m"], ["r4b-01", "Alcova lounge"]] },
       { id: "cucina", pts: "92,1000 412,1000 412,1512 152,1512 152,1404 92,1404", name: { all: "Cucina" }, area: "11,2 m²",
-        today: [[S + "6657", "Basi e forno"], [S + "6658", "Piano e maioliche"]],
+        today: [[O + "cucina-01", "Vista frontale"], [O + "cucina-02", "Basi, pensili e forno"], [O + "cucina-03", "Angolo forno e finestrella"], [O + "cucina-04", "Cucina e finestra"], [O + "cucina-05", "Finestra e forno"], [O + "cucina-06", "Finestra e frigorifero"], [O + "cucina-07", "Parete del frigorifero"], [O + "cucina-08", "Frigorifero"]],
         a: [["r5-02", "Tavolo compatto e forno"], ["r5-01", "Dispensa e carrello"]] },
       { id: "bagno", pts: "92,632 412,632 412,980 92,980", name: { all: "Bagno principale" }, area: "7,2 m²",
-        today: [],
+        today: [[O + "bagno-principale-01", "Lavabo e finestra"], [O + "bagno-principale-02", "Dalla porta"], [O + "bagno-principale-03", "Lavabo e scaldasalviette"], [O + "bagno-principale-04", "Sanitari e scaldabagno"], [O + "bagno-principale-05", "Doccia e sanitari"], [O + "bagno-principale-06", "Box doccia"]],
         a: [["r6-01", "Mobile sospeso in noce"], ["r6-02", "Finestra e scaldasalviette"]] },
       { id: "ingresso", pts: "412,632 960,632 960,856 592,856 592,1770 452,1770 452,1520 412,1520", name: { all: "Ingresso e corridoio" }, area: "20,3 m²",
-        today: [[S + "6654", "Corridoio verso l'ingresso"], [S + "6655", "Corridoio verso l'arco"]],
+        today: [[O + "ingresso-01", "Porta d'ingresso e corridoio"], [O + "ingresso-02", "Corridoio verso la porta d'ingresso"], [O + "ingresso-03", "Corridoio e finestra interna del salone"], [O + "ingresso-04", "Corridoio verso l'arco"], [O + "ingresso-05", "Arco verso la zona notte"], [O + "ingresso-06", "Corridoio verso l'arco, lato bagno"], [O + "ingresso-07", "Porte di Stanza 1 e Stanza 2"], [O + "ingresso-08", "Disimpegno con armadio a muro"], [O + "ingresso-09", "Disimpegno verso il bagno principale"]],
         a: [["r9-01", "Panca sotto la finestra interna"], ["r9-02", "Verso il corridoio"], ["r8-01", "Consolle e arco"], ["r8-02", "Porte delle camere"]] },
       { id: "ospiti", pts: "124,1524 444,1524 444,1770 124,1770", name: { all: "Bagno ospiti e lavanderia" }, area: "4,2 m²",
-        today: [],
+        today: [[O + "bagno-ospiti-01", "Lavabo, WC e doccia"], [O + "bagno-ospiti-02", "Doccia e finestra"], [O + "bagno-ospiti-03", "Doccia angolare"], [O + "bagno-ospiti-04", "Spazio lavatrice accanto alla doccia"]],
         a: [["bo-02", "Colonna lavatrice e asciugatrice accanto alla doccia"], ["bo-03", "Vano a giorno per biancheria e detersivi"], ["bo-01", "Lavabo, mobile e specchio già presenti"]] }
     ];
     ROOMS.forEach((r) => {
@@ -1988,7 +1988,7 @@ window.CASA_DATA = {
 
     function paintFoot() {
       const t = {
-        "0": "Casa vuota, <b>111,6 m²</b> netti. Tocca una stanza per le foto del sopralluogo.",
+        "0": "Casa vuota, <b>111,6 m²</b> netti. Tocca una stanza per le foto della casa vuota.",
         a: "<b>Progetto A.</b> Camera a sinistra, Sala TV al centro, vista mare per entrambe.",
         b: "<b>Progetto B.</b> Sala TV a sinistra con la vetrina di casa, Camera al centro. Il resto è uguale ad A."
       }[state.v];
@@ -2007,7 +2007,7 @@ window.CASA_DATA = {
     function paintStrip() {
       const v = state.v;
       const total = ROOMS.reduce((n, r) => n + r.today.length, 0);
-      document.getElementById("pv-strip-meta").textContent = v === "0" ? `${total} foto del 3 dicembre` : `Render ${v === "b" ? "Progetto B" : "Progetto A"} · ${total} foto del 3 dicembre`;
+      document.getElementById("pv-strip-meta").textContent = v === "0" ? `${total} foto della casa vuota` : `Render ${v === "b" ? "Progetto B" : "Progetto A"} · ${total} foto della casa vuota`;
       const strip = document.getElementById("pv-strip");
       strip.innerHTML = "";
       ROOMS.forEach((r) => {
@@ -2066,7 +2066,7 @@ window.CASA_DATA = {
 
       const items = itemsOf(r, state.tab);
       let note = "";
-      if (state.tab === "today") note = '<p class="pv-note">Sopralluogo del 3 dicembre. Il nastro a terra segna gli ingombri dei mobili.</p>';
+      if (state.tab === "today") note = '<p class="pv-note">La casa com\'è oggi, vuota (foto del 1 dicembre).</p>';
       else if (!r.diff && r.a.length) note = '<p class="pv-note">Uguale nei progetti A e B.</p>';
       body.innerHTML = note + (items.length
         ? `<div class="pv-car">${items.map(([f, c], i) => `<figure><button type="button" data-i="${i}" aria-label="Ingrandisci: ${c}"><img src="images/${f}.webp" alt="${c}" loading="lazy"></button><figcaption>${c}</figcaption></figure>`).join("")}</div>` +
@@ -2076,7 +2076,7 @@ window.CASA_DATA = {
 
       const car = body.querySelector(".pv-car");
       if (!car) return;
-      const label = state.tab === "today" ? "Sopralluogo 3 dic" : V[state.tab === "b" ? "b" : "a"];
+      const label = state.tab === "today" ? "Oggi · casa vuota" : V[state.tab === "b" ? "b" : "a"];
       const title = document.getElementById("pv-sh-title").textContent;
       const list = items.map(([f, c]) => ({ stem: f, title, caption: c, roomLabel: label }));
       car.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => openLightbox(list, Number(b.dataset.i))));
