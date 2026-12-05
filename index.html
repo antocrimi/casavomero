@@ -102,16 +102,15 @@ button, input { font-family: inherit; }
   margin-bottom: 14px;
 }
 .auth-title {
-  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 28px;
   font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-.auth-subtitle {
-  margin: 0 0 24px;
-  color: var(--muted);
-  font-size: 15px;
-}
+.auth-logo { flex-shrink: 0; }
 .auth-form { display: flex; flex-direction: column; gap: 14px; }
 .auth-label { font-size: 14px; font-weight: 600; color: var(--ink); }
 .auth-input-wrap { position: relative; display: flex; align-items: center; }
@@ -967,8 +966,7 @@ button, input { font-family: inherit; }
   <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
     <div class="auth-card">
       <div class="auth-badge">Accesso Riservato</div>
-      <h1 id="auth-title" class="auth-title">Nonni Club</h1>
-      <p id="auth-subtitle" class="auth-subtitle">Casa Vomero — Via Santo Stefano 23, Napoli • Accesso riservato alla famiglia.</p>
+      <h1 id="auth-title" class="auth-title"><svg class="auth-logo" width="24" height="32" viewBox="7 4 18 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" fill="#b4533c" d="M7 28V13A9 9 0 0 1 25 13V28ZM12 28V13A4 4 0 0 1 20 13V28Z"/></svg><span id="auth-title-text">Nonni Club</span></h1>
 
       <form id="auth-form" class="auth-form" autocomplete="on">
         <label for="auth-password" class="auth-label">Password di famiglia</label>
@@ -1794,8 +1792,7 @@ window.CASA_DATA = {
     }
   }
 
-  document.getElementById("auth-title").textContent = CFG.lockTitle;
-  document.getElementById("auth-subtitle").textContent = CFG.lockSubtitle;
+  document.getElementById("auth-title-text").textContent = CFG.lockTitle;
 
   togglePwdBtn.addEventListener("click", () => {
     const showing = pwdInput.type === "text";
