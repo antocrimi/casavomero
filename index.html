@@ -282,6 +282,7 @@ main { padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
 
 .page { max-width: 1400px; margin: 0 auto; padding: 0 16px 80px; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 48px 0 16px; }
+.sec-desc { margin: -6px 0 14px; max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .page-head h1, .page-head h2 { font-size: 26px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
 .icon-text { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .icon-text svg { width: 20px; height: 20px; flex-shrink: 0; }
@@ -529,12 +530,15 @@ html.dark .pal-empty { color: #6f665e; background: repeating-linear-gradient(135
           <h2>Galleria</h2>
           <a class="icon-text" id="dl-all" href="images/download/nonni-club-foto.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica tutte</a>
         </div>
+        <p class="sec-desc">Come potrebbe essere la casa, stanza per stanza. Tocca una foto per vederla grande; «Vuota» mostra la casa com'è oggi.</p>
         <div class="chips" id="g-chips" role="group" aria-label="Filtra per stanza"></div>
         <div class="grid" id="g-grid"></div>
         <div class="page-head"><h2>Palette</h2><a class="icon-text" id="dl-pal" href="images/download/nonni-club-palette.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica tutte</a></div>
+        <p class="sec-desc">Due proposte di colori per le pareti: calda (Palette 1) o salvia (Palette 2). Scegline una e scorri le stanze per confrontarle.</p>
         <div class="chips" id="p-chips" role="group" aria-label="Scegli la palette"></div>
         <div id="palette"></div>
         <div class="page-head" id="planimetrie"><h2>Planimetrie</h2><a class="icon-text" id="dl-plans" href="images/download/nonni-club-planimetrie.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica tutte</a></div>
+        <p class="sec-desc">«Vuota» è la pianta di oggi; Progetto A e B sono due modi di arredarla (cambiano camera e living). Tocca una stanza per vedere le foto.</p>
         <div class="chips" id="pl-chips" role="group" aria-label="Scegli la pianta"></div>
         <div class="plans" id="plans"></div>
       </section>
