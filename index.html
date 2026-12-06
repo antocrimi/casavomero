@@ -284,9 +284,10 @@ main { padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 48px 0 16px; }
 .sec-desc { margin: -6px 0 14px; max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .page-head h1, .page-head h2 { font-size: 26px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
-.icon-text { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.icon-text { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .icon-text svg { width: 20px; height: 20px; flex-shrink: 0; }
-.icon-text.round { width: 44px; padding: 0; justify-content: center; background: var(--surface); color: var(--ink); }
+.icon-text.round { width: 44px; padding: 0; justify-content: center; background: var(--surface); color: var(--ink); border: 0; }
+.cover .icon-text { color: #fff; border-color: rgba(255,255,255,.85); background: rgba(0,0,0,.18); }
 
 .hero-title { margin: 14px 2px 0; }
 .hero-title h1 { font-size: 26px; margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
@@ -534,7 +535,7 @@ html.dark .pal-empty { color: #6f665e; background: repeating-linear-gradient(135
         <div class="chips" id="g-chips" role="group" aria-label="Filtra per stanza"></div>
         <div class="grid" id="g-grid"></div>
         <div class="page-head"><h2>Palette</h2><a class="icon-text" id="dl-pal" href="images/download/nonni-club-palette.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica tutte</a></div>
-        <p class="sec-desc">Due proposte di colori per le pareti: calda (Palette 1) o salvia (Palette 2). Scegline una e scorri le stanze per confrontarle.</p>
+        <p class="sec-desc">Due versioni di colori per le pareti: calda o salvia.</p>
         <div class="chips" id="p-chips" role="group" aria-label="Scegli la palette"></div>
         <div id="palette"></div>
         <div class="page-head" id="planimetrie"><h2>Planimetrie</h2><a class="icon-text" id="dl-plans" href="images/download/nonni-club-planimetrie.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica tutte</a></div>
