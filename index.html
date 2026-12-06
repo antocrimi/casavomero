@@ -236,230 +236,220 @@ button, input { font-family: inherit; }
 .btn-primary:hover { background: var(--accent-dark); }
 .btn-primary:active { transform: scale(0.99); }
 
-/* =================== APP (3 schede: Casa · Pianta · Da comprare) =================== */
+
+/* =================== APP (Galleria · Planimetria · Acquisti) =================== */
 body { font-size: 17px; }
 .app-header {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--border);
 }
-.app-header-in { max-width: 1180px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; gap: 16px; min-height: 60px; }
-.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 18px; text-decoration: none; color: var(--ink); }
+.app-header-in { max-width: 1400px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 18px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
 .brand svg { width: 18px; height: 24px; flex-shrink: 0; }
-.top-tabs { display: none; }
+.brand span { display: none; }
+.nav { display: flex; gap: 4px; margin: 0 auto; }
+.nav a { display: flex; align-items: center; justify-content: center; gap: 8px; width: 52px; height: 44px; border-radius: 12px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 16px; }
+.nav a svg { width: 24px; height: 24px; flex-shrink: 0; }
+.nav a span { display: none; }
+.nav a[aria-current="page"] { color: var(--accent); background: var(--surface-warm); }
 .budget-chip {
-  margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
   border: 1px solid var(--border-strong); background: #fff; border-radius: 999px;
-  padding: 7px 12px 7px 10px; font-size: 14px; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap;
+  padding: 7px 11px 7px 9px; font-size: 14px; color: var(--ink); text-decoration: none; white-space: nowrap;
 }
 .budget-chip b { font-weight: 700; }
-.budget-chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sage-ink); }
+.budget-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage-ink); }
 .budget-chip.is-over .dot { background: #c0392b; }
 .budget-chip .of { color: var(--muted); }
 
-.tab-panel { max-width: 1180px; margin: 0 auto; padding: 22px 18px 120px; }
-.panel-head h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
-.panel-head p { margin: 0; color: var(--muted); font-size: 16px; }
-.panel-head { margin-bottom: 18px; }
+.page { max-width: 1400px; margin: 0 auto; padding: 0 16px 80px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 14px; }
+.page-head h1, .page-head h2 { font-size: 26px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.icon-text { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.icon-text svg { width: 20px; height: 20px; flex-shrink: 0; }
+.icon-text.round { width: 44px; padding: 0; justify-content: center; }
 
-/* A/B switch */
-.ab { margin: 0 0 22px; }
-.ab-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 4px; gap: 4px; }
-.ab-seg button {
-  border: 0; background: transparent; border-radius: 10px; min-height: 46px; font-size: 16px; font-weight: 600; color: var(--muted); cursor: pointer;
-}
-.ab-seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
-.ab-note { margin: 9px 2px 0; font-size: 15px; color: var(--muted); }
-.ab-note b { color: var(--ink); font-weight: 600; }
+/* ---------- Hero 1 · Mosaico ---------- */
+.hero { margin-top: 16px; position: relative; }
+.mosaic { position: relative; border-radius: var(--radius-lg); overflow: hidden; }
+.mosaic-grid { display: grid; gap: 8px; }
+.mosaic-grid button { border: 0; padding: 0; background: var(--surface); cursor: zoom-in; overflow: hidden; }
+.mosaic-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+@media (hover: hover) { .mosaic-grid button:hover img { transform: scale(1.03); } }
+.mosaic-grid button:not(:first-child) { display: none; }
+.mosaic-grid button:first-child { aspect-ratio: 4 / 3; }
+.hero-all { position: absolute; right: 14px; bottom: 14px; background: #fff; border: 1px solid rgba(0,0,0,.15); box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.hero-count { position: absolute; right: 12px; top: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+.hero-title { margin: 14px 2px 0; }
+.hero-title h1 { font-size: 26px; margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
+.hero-title p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
 
-/* ---------- Casa ---------- */
-.room-cards { display: grid; gap: 28px; }
-.rc-media { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
-.rc-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.rc-track::-webkit-scrollbar { display: none; }
-.rc-track button { flex: 0 0 100%; scroll-snap-align: start; border: 0; padding: 0; background: none; cursor: zoom-in; aspect-ratio: 4 / 3; }
-.rc-track img { width: 100%; height: 100%; object-fit: cover; }
-.rc-count { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.55); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
-.rc-dots { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
-.rc-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.6); transition: width .2s; }
-.rc-dots i.on { background: #fff; width: 18px; border-radius: 4px; }
-.rc-body { padding: 12px 2px 0; }
-.rc-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.rc-title h2 { font-size: 22px; margin: 0; }
-.rc-title span { color: var(--muted); font-size: 15px; white-space: nowrap; }
-.rc-cap { margin: 2px 0 12px; color: var(--muted); font-size: 15px; min-height: 1.5em; }
-.rc-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.btn-soft {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--border-strong);
-  background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none;
-}
-.btn-soft.accent { background: var(--surface-warm); border-color: #e6ddd2; }
-.btn-soft svg { width: 18px; height: 18px; flex-shrink: 0; }
+/* ---------- Hero 2 · Carosello ---------- */
+.carousel { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: #111; }
+.car-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-track > button { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; border: 0; padding: 0; background: none; cursor: zoom-in; aspect-ratio: 4 / 3; }
+.car-track img { width: 100%; height: 100%; object-fit: cover; }
+.car-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.2); color: var(--ink); }
+.car-arrow svg { width: 20px; height: 20px; }
+.car-arrow.prev { left: 12px; } .car-arrow.next { right: 12px; }
+.car-count { position: absolute; right: 12px; top: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+.car-cap { position: absolute; left: 12px; bottom: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: 14px; font-weight: 600; padding: 5px 11px; border-radius: 999px; pointer-events: none; }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 8px; scrollbar-width: none; padding-bottom: 2px; }
+.thumbs::-webkit-scrollbar { display: none; }
+.thumbs button { flex: 0 0 auto; width: 76px; height: 56px; border-radius: 10px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; opacity: .6; background: var(--surface); }
+.thumbs button.on { border-color: var(--ink); opacity: 1; }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ---------- Pianta ---------- */
-.plan-wrap { display: grid; gap: 18px; }
+/* ---------- Hero 3 · Copertina ---------- */
+.cover { position: relative; margin: 0 -16px; height: calc(100svh - 61px); min-height: 460px; max-height: 900px; overflow: hidden; background: #222; color: #fff; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
+.cover img.on { opacity: 1; animation: kb 9s ease-out both; }
+@keyframes kb { from { transform: scale(1.07); } to { transform: scale(1); } }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.62) 100%); pointer-events: none; }
+.cover-text { position: absolute; left: 20px; right: 20px; bottom: 28px; z-index: 2; }
+.cover-text h1 { font-size: clamp(34px, 6vw, 72px); line-height: 1.02; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.cover-text p { margin: 8px 0 0; font-size: 17px; opacity: .92; }
+.cover-dots { display: flex; gap: 6px; margin-top: 16px; }
+.cover-dots i { width: 22px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.45); }
+.cover-dots i.on { background: #fff; }
+.cover .hero-all { top: 16px; bottom: auto; right: 16px; z-index: 3; }
+
+/* ---------- Galleria ---------- */
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 14px; padding: 2px 16px; }
+.chips::-webkit-scrollbar { display: none; }
+.chips button { flex-shrink: 0; border: 1px solid var(--border-strong); background: #fff; border-radius: 999px; padding: 9px 15px; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 42px; }
+.chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chips button.muted:not([aria-pressed="true"]) { color: var(--muted); border-style: dashed; }
+.grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+.grid::-webkit-scrollbar { display: none; }
+.grid button { flex: 0 0 82%; min-width: 0; scroll-snap-align: center; border: 0; padding: 0; background: none; text-align: left; cursor: zoom-in; color: var(--ink); }
+.grid .ph { aspect-ratio: 3 / 4; border-radius: var(--radius-md); overflow: hidden; background: var(--surface); }
+.grid .ph img { width: 100%; height: 100%; object-fit: cover; }
+.grid .lb { display: block; font-weight: 600; font-size: 16px; margin-top: 8px; }
+.grid .lb small { font-weight: 500; color: var(--muted); font-size: 14px; margin-left: 6px; }
+
+/* ---------- Planimetria ---------- */
+.plans { display: grid; gap: 26px; }
+.plan-card h2 { font-size: 20px; margin: 0; }
+.plan-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .plan-box { position: relative; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: #fff; }
-.plan-box img { width: 100%; height: auto; transition: opacity .35s; }
-.plan-box img.under { position: absolute; inset: 0; }
+.plan-box img { width: 100%; height: auto; }
 .plan-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .plan-hit { fill: rgba(180, 83, 60, 0); stroke: transparent; stroke-width: 6; cursor: pointer; transition: fill .15s; outline: none; }
 .plan-hit:focus-visible, .plan-hit.on { fill: rgba(180, 83, 60, 0.16); stroke: var(--accent); }
 @media (hover: hover) { .plan-hit:hover { fill: rgba(180, 83, 60, 0.09); } }
-.plan-tag rect { fill: #fff; stroke: rgba(0,0,0,0.12); stroke-width: 2; }
-.plan-tag text { font: 700 50px var(--font); fill: var(--ink); }
-.plan-hint { font-size: 15px; color: var(--muted); margin: 0; display: flex; align-items: center; gap: 8px; }
-.plan-hint svg { width: 18px; height: 18px; color: var(--accent); }
-.plan-side { display: none; }
+.plan-tag rect { fill: #fff; stroke: rgba(0,0,0,0.18); stroke-width: 3; }
+.plan-tag text { font: 700 56px var(--font); fill: var(--ink); }
 
-/* Sheet (stanza) */
-.scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.38); z-index: 60; opacity: 0; transition: opacity .2s; }
+/* Sheet */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 60; opacity: 0; transition: opacity .2s; }
 .scrim.open { opacity: 1; }
 .sheet {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; background: #fff;
   border-radius: 22px 22px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,0.18);
-  max-height: 88vh; overflow-y: auto; padding: 8px 18px calc(22px + env(safe-area-inset-bottom));
+  max-height: 90vh; overflow-y: auto; padding: 8px 16px calc(18px + env(safe-area-inset-bottom));
   transform: translateY(105%); transition: transform .28s cubic-bezier(.2,.8,.2,1);
 }
 .sheet.open { transform: none; }
-.sheet-grab { width: 40px; height: 5px; border-radius: 3px; background: #d6d6d6; margin: 2px auto 12px; }
-.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.sheet-grab { width: 40px; height: 5px; border-radius: 3px; background: #d6d6d6; margin: 2px auto 10px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .sheet-head h3 { margin: 0; font-size: 22px; }
-.sheet-head p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.sheet-head span { color: var(--muted); font-size: 15px; margin-left: 8px; font-weight: 500; }
 .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; color: var(--ink); }
 .icon-btn svg { width: 20px; height: 20px; }
-.sheet .rc-media { margin-bottom: 12px; }
-.sheet .rc-actions .btn-soft { flex: 1 1 140px; }
+.sheet .carousel { margin-bottom: 12px; }
+.sheet .btn-primary { width: 100%; min-height: 52px; font-size: 16px; }
 
-/* ---------- Da comprare ---------- */
-.budget {
-  border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; background: #fff; margin-bottom: 18px;
-}
-.budget-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.budget-total { font-size: 34px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
-.budget-cap { font-size: 16px; color: var(--muted); }
-.meter { height: 12px; background: var(--surface); border-radius: 999px; overflow: hidden; margin: 12px 0 10px; }
+/* ---------- Acquisti ---------- */
+.budget { display: flex; align-items: center; gap: 14px; margin: 22px 0 14px; }
+.budget-num { font-size: 22px; font-weight: 700; white-space: nowrap; }
+.budget-num small { font-size: 15px; font-weight: 500; color: var(--muted); }
+.meter { flex: 1; height: 10px; background: var(--surface); border-radius: 999px; overflow: hidden; min-width: 60px; }
 .meter i { display: block; height: 100%; background: var(--sage-ink); border-radius: 999px; transition: width .3s, background .3s; }
 .budget.is-over .meter i { background: #c0392b; }
-.budget-msg { font-size: 16px; font-weight: 600; color: var(--sage-ink); margin: 0; }
-.budget.is-over .budget-msg { color: #c0392b; }
-.budget-split { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; font-size: 14px; color: var(--muted); }
-.budget-reset { margin-top: 12px; }
-.ab-same { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
-
-.room-jump {
-  position: sticky; top: 60px; z-index: 30; background: rgba(255,255,255,0.96);
-  display: flex; gap: 8px; overflow-x: auto; padding: 10px 18px; margin: 0 -18px 8px; scrollbar-width: none;
-  border-bottom: 1px solid var(--border);
-}
-.room-jump::-webkit-scrollbar { display: none; }
-.room-jump a {
-  flex-shrink: 0; text-decoration: none; border: 1px solid var(--border-strong); border-radius: 999px; padding: 9px 14px; font-size: 15px; font-weight: 600; color: var(--ink); background: #fff;
-}
-.room-jump a.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-
-.shop-room { padding: 22px 0 6px; scroll-margin-top: 124px; }
-.shop-room + .shop-room { border-top: 1px solid var(--border); }
-.sr-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
-.sr-thumb { width: 64px; height: 64px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: var(--surface); border: 0; padding: 0; cursor: pointer; }
-.sr-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.sr-name { flex: 1; min-width: 0; }
-.sr-name h2 { margin: 0; font-size: 22px; line-height: 1.2; }
-.sr-name span { color: var(--muted); font-size: 15px; }
-.sr-sum { text-align: right; font-size: 20px; font-weight: 700; white-space: nowrap; }
-.sr-sum small { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.owned { background: var(--sage-bg); color: var(--sage-ink); border-radius: 12px; padding: 10px 14px; font-size: 15px; margin: 0 0 12px; }
-.owned b { font-weight: 700; }
-.zone { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 2px 8px; }
-
-.item { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 12px; background: #fff; }
-.item h3 { margin: 0; font-size: 18px; line-height: 1.3; }
-.item-spec { margin: 4px 0 12px; font-size: 15px; color: var(--muted); }
-.opts { display: grid; gap: 8px; }
-.opt { display: flex; align-items: stretch; border: 1.5px solid var(--border-strong); border-radius: 14px; overflow: hidden; transition: border-color .15s, background .15s; }
-.opt.sel { border-color: var(--accent); background: #fcf7f4; }
-.opt-pick { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: flex-start; text-align: left; background: none; border: 0; padding: 12px 12px 12px 14px; cursor: pointer; color: var(--ink); font-size: 15px; line-height: 1.35; }
-.radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #b9b9b9; flex-shrink: 0; margin-top: 1px; display: grid; place-items: center; }
-.opt.sel .radio { border-color: var(--accent); }
-.opt.sel .radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-.opt-txt { flex: 1; min-width: 0; }
-.opt-line { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.opt-store { font-weight: 700; }
-.opt-label { display: block; color: #4a4a4a; }
-.opt-tag { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--sage-ink); background: var(--sage-bg); border-radius: 6px; padding: 1px 7px; }
-.opt-price { font-weight: 700; font-size: 16px; white-space: nowrap; }
-.opt-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 60px; flex-shrink: 0; border-left: 1px solid var(--border); text-decoration: none; color: var(--accent); font-size: 12px; font-weight: 700; }
-.opt-link svg { width: 20px; height: 20px; }
-.opt-link:hover { background: var(--surface-warm); }
-
-details.more { border: 1px solid var(--border); border-radius: var(--radius-md); margin-top: 18px; background: #fff; }
-details.more summary { list-style: none; cursor: pointer; padding: 16px; font-size: 18px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.budget.is-over .budget-num { color: #c0392b; }
+.shop-hero { margin-bottom: 18px; }
+.item-row { margin: 0 0 22px; }
+.item-row h3 { font-size: 18px; margin: 0 0 10px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.item-row h3 small { font-size: 15px; font-weight: 700; color: var(--ink); }
+.cards { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 4px; }
+.cards::-webkit-scrollbar { display: none; }
+.pcard { position: relative; flex: 0 0 168px; min-width: 0; border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; background: #fff; scroll-snap-align: start; display: flex; flex-direction: column; }
+.pcard.sel { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
+.pcard a { text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1; }
+.pimg { aspect-ratio: 1; background: #f3f3f3; display: grid; place-items: center; overflow: hidden; }
+.pimg img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.pimg .ph { font-size: 15px; font-weight: 700; color: #9a8f86; text-align: center; padding: 12px; }
+.pbody { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 3px; }
+.ptitle { color: #1a0dab; font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+.pprice { font-size: 16px; font-weight: 700; }
+.pstore { font-size: 13px; color: #4d5156; display: flex; align-items: center; gap: 6px; }
+.pstore i { width: 18px; height: 18px; border-radius: 50%; background: var(--surface-warm); color: var(--accent); font-style: normal; font-size: 10px; font-weight: 800; display: grid; place-items: center; }
+.pick { position: absolute; top: 8px; left: 8px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.95); box-shadow: 0 1px 5px rgba(0,0,0,.2); display: grid; place-items: center; cursor: pointer; }
+.pick::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #b5b5b5; }
+.pcard.sel .pick { background: var(--accent); }
+.pcard.sel .pick::after { border: 0; width: 14px; height: 8px; border-radius: 0; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: translateY(-2px) rotate(-45deg); }
+.gcard { flex: 0 0 132px; border: 1px dashed var(--border-strong); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 600; text-align: center; padding: 14px; scroll-snap-align: start; }
+.gcard svg { width: 30px; height: 30px; }
+details.more { border-top: 1px solid var(--border); margin-top: 10px; }
+details.more summary { list-style: none; cursor: pointer; padding: 16px 0; font-size: 17px; font-weight: 700; display: flex; justify-content: space-between; }
 details.more summary::-webkit-details-marker { display: none; }
-details.more summary span { font-size: 14px; font-weight: 600; color: var(--muted); }
-details.more summary::after { content: "+"; font-size: 24px; font-weight: 400; color: var(--muted); }
+details.more summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--muted); }
 details.more[open] summary::after { content: "−"; }
-details.more .more-body { padding: 0 16px 16px; }
-.vendor { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); font-size: 15px; }
-.vendor p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
-.vendor a { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.owned { font-size: 15px; color: var(--sage-ink); margin: -6px 0 16px; }
 
-/* ---------- Barra in basso (mobile) ---------- */
-.bottom-nav {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #fff; border-top: 1px solid var(--border);
-  display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-  box-shadow: 0 -4px 18px rgba(0,0,0,0.05);
-}
-.bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 12px; text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600; }
-.bottom-nav a svg { width: 26px; height: 26px; }
-.bottom-nav a[aria-current="page"] { color: var(--accent); background: var(--surface-warm); }
-
-/* ---------- Visore foto ---------- */
+/* ---------- Visore ---------- */
 .viewer { position: fixed; inset: 0; z-index: 80; background: #111; color: #fff; display: flex; flex-direction: column; }
-.viewer-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; gap: 10px; }
-.viewer-top div { font-size: 15px; }
-.viewer-top b { display: block; font-size: 17px; }
+.viewer-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; gap: 10px; }
+.viewer-top b { font-size: 16px; }
+.viewer-top span { opacity: .75; font-size: 14px; margin-left: 8px; }
 .viewer .icon-btn { background: rgba(255,255,255,0.14); color: #fff; }
 .viewer-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; touch-action: pan-y; }
 .viewer-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .viewer-nav { position: absolute; top: 50%; transform: translateY(-50%); }
 .viewer-nav.prev { left: 12px; } .viewer-nav.next { right: 12px; }
-.viewer-cap { padding: 12px 18px calc(18px + env(safe-area-inset-bottom)); font-size: 16px; text-align: center; color: #e8e8e8; min-height: 3em; }
+.viewer-cap { padding: 10px 18px calc(16px + env(safe-area-inset-bottom)); font-size: 15px; text-align: center; color: #ddd; min-height: 2.6em; margin: 0; }
+
+/* anteprima: scelta della testata */
+.hero-pick { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 70; display: flex; gap: 4px; background: rgba(20,20,20,.88); color: #fff; padding: 5px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.25); font-size: 14px; align-items: center; }
+.hero-pick span { padding: 0 8px 0 10px; opacity: .8; }
+.hero-pick button { border: 0; background: transparent; color: #fff; font-weight: 600; padding: 8px 12px; border-radius: 999px; cursor: pointer; font-size: 14px; }
+.hero-pick button[aria-pressed="true"] { background: #fff; color: #111; }
 
 /* ---------- Desktop ---------- */
 @media (min-width: 900px) {
-  .bottom-nav { display: none; }
-  .top-tabs { display: flex; gap: 4px; margin: 0 auto; background: var(--surface); border-radius: 14px; padding: 4px; }
-  .top-tabs a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 16px; padding: 9px 18px; border-radius: 10px; display: flex; align-items: center; gap: 8px; }
-  .top-tabs a svg { width: 20px; height: 20px; }
-  .top-tabs a[aria-current="page"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-  .budget-chip { margin-left: 0; }
-  .tab-panel { padding: 34px 24px 80px; }
-  .panel-head h1 { font-size: 38px; }
-  .ab { max-width: 520px; }
-  .room-cards { grid-template-columns: repeat(2, 1fr); gap: 34px 28px; }
-  .plan-wrap { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 28px; }
-  .plan-side { display: block; position: sticky; top: 84px; }
-  .plan-side .placeholder { border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); padding: 40px 24px; color: var(--muted); text-align: center; }
-  .shop-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; }
-  .shop-aside { position: sticky; top: 84px; order: 2; }
-  .room-jump { position: static; flex-wrap: wrap; margin: 0; padding: 0; border: 0; background: none; }
-  .room-jump a { padding: 7px 12px; font-size: 14px; }
-  .shop-room { scroll-margin-top: 80px; }
-  .sheet { display: none !important; }
-  .scrim { display: none !important; }
+  .app-header-in { padding: 8px 28px; }
+  .brand span { display: inline; }
+  .nav a { width: auto; padding: 0 16px; }
+  .nav a span { display: inline; }
+  .page { padding: 0 28px 80px; }
+  .page-head h1, .page-head h2 { font-size: 32px; }
+  .mosaic-grid { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; height: min(62vh, 560px); }
+  .mosaic-grid button:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .mosaic-grid button:not(:first-child) { display: block; }
+  .mosaic .hero-count { display: none; }
+  .hero-title h1 { font-size: 34px; }
+  .carousel .car-track > button { aspect-ratio: 16 / 8; }
+  .thumbs button { width: 104px; height: 72px; }
+  .cover { margin: 0 -28px; }
+  .cover-text { left: 48px; bottom: 48px; }
+  .cover .hero-all { right: 48px; bottom: 48px; top: auto; }
+  .chips { margin: 0 0 16px; padding: 2px 0; flex-wrap: wrap; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; overflow: visible; }
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .sheet { left: 50%; right: auto; bottom: auto; top: 50%; width: 560px; border-radius: 22px; transform: translate(-50%, -46%); opacity: 0; transition: opacity .2s, transform .2s; padding: 18px 20px 20px; }
+  .sheet.open { transform: translate(-50%, -50%); opacity: 1; }
+  .sheet-grab { display: none; }
+  .shop-hero .car-track > button { aspect-ratio: auto; height: min(50vh, 460px); }
+  .cards { margin: 0; padding: 2px 0 4px; flex-wrap: wrap; overflow: visible; }
+  .pcard { flex-basis: 196px; }
+  .budget { max-width: 640px; }
 }
-@media (max-width: 899px) {
-  .shop-aside { display: contents; }
-  .sheet .rc-actions { flex-direction: column; }
-  .sheet .rc-actions .btn-soft { flex: none; width: 100%; min-height: 52px; font-size: 16px; }
-}
-@media (prefers-reduced-motion: reduce) { .sheet, .scrim, .plan-box img, .meter i { transition: none; } }
-@media print {
-  .app-header, .bottom-nav, .room-jump, .budget-reset, .opt-link, .auth-gate { display: none !important; }
-  .tab-panel[hidden] { display: none !important; }
-}
-
+@media (prefers-reduced-motion: reduce) { .sheet, .scrim, .meter i, .cover img { transition: none; animation: none; } }
+@media print { .app-header, .hero-pick, .pick, .gcard { display: none !important; } }
   </style>
 </head>
 <body>
@@ -505,71 +495,40 @@ details.more .more-body { padding: 0 16px 16px; }
   <div id="app" hidden>
     <header class="app-header">
       <div class="app-header-in">
-        <a class="brand" href="#casa" aria-label="Nonni Club, torna all'inizio"><svg viewBox="7 4 18 24" aria-hidden="true"><path fill-rule="evenodd" fill="#b4533c" d="M7 28V13A9 9 0 0 1 25 13V28ZM12 28V13A4 4 0 0 1 20 13V28Z"/></svg>Nonni Club</a>
-        <nav class="top-tabs" aria-label="Sezioni">
-          <a href="#casa" data-tab="casa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>La casa</a>
-          <a href="#pianta" data-tab="pianta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h7v9M14 3v8h7"/></svg>Pianta</a>
-          <a href="#acquisti" data-tab="acquisti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Da comprare</a>
+        <a class="brand" href="#galleria" aria-label="Nonni Club"><svg viewBox="7 4 18 24" aria-hidden="true"><path fill-rule="evenodd" fill="#b4533c" d="M7 28V13A9 9 0 0 1 25 13V28ZM12 28V13A4 4 0 0 1 20 13V28Z"/></svg><span>Nonni Club</span></a>
+        <nav class="nav" aria-label="Sezioni">
+          <a href="#galleria" data-tab="galleria" aria-label="Galleria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>Galleria</span></a>
+          <a href="#planimetria" data-tab="planimetria" aria-label="Planimetria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h7v9M14 3v8h7"/></svg><span>Planimetria</span></a>
+          <a href="#acquisti" data-tab="acquisti" aria-label="Acquisti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Acquisti</span></a>
         </nav>
-        <a class="budget-chip" id="budget-chip" href="#acquisti" aria-label="Budget"><span class="dot"></span><b id="chip-total">€0</b><span class="of">/ €10.000</span></a>
+        <a class="budget-chip" id="budget-chip" href="#acquisti"><span class="dot"></span><b id="chip-total">€0</b><span class="of">/ 10.000</span></a>
       </div>
     </header>
 
     <main>
-      <!-- 1 · LA CASA -->
-      <section class="tab-panel" id="tab-casa" data-panel="casa" aria-labelledby="h-casa">
-        <div class="panel-head">
-          <h1 id="h-casa">Via Santo Stefano 23</h1>
-          <p id="casa-meta"></p>
+      <section class="page" data-panel="galleria" aria-label="Galleria">
+        <div class="hero" id="hero"></div>
+        <div class="page-head">
+          <h2>Galleria</h2>
+          <a class="icon-text" id="dl-all" href="images/download/nonni-club-foto.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica tutte</a>
         </div>
-        <div class="ab" data-ab></div>
-        <div class="room-cards" id="room-cards"></div>
+        <div class="chips" id="g-chips" role="group" aria-label="Filtra per stanza"></div>
+        <div class="grid" id="g-grid"></div>
       </section>
 
-      <!-- 2 · PIANTA -->
-      <section class="tab-panel" id="tab-pianta" data-panel="pianta" aria-labelledby="h-pianta" hidden>
-        <div class="panel-head">
-          <h1 id="h-pianta">Pianta</h1>
-          <p>Tocca una stanza per vederla e sapere cosa comprare.</p>
-        </div>
-        <div class="ab" data-ab data-with-empty></div>
-        <div class="plan-wrap">
-          <div>
-            <div class="plan-box" id="plan-box">
-              <img id="plan-img" src="images/floorplan-design-a.webp" alt="Pianta della casa" width="1600" height="1886" />
-              <svg class="plan-svg" id="plan-svg" viewBox="0 0 1600 1886" aria-label="Stanze della casa"></svg>
-            </div>
-          </div>
-          <aside class="plan-side" id="plan-side" aria-live="polite"><div class="placeholder">Scegli una stanza sulla pianta.</div></aside>
-        </div>
+      <section class="page" data-panel="planimetria" aria-label="Planimetria" hidden>
+        <div class="page-head"><h1>Planimetria</h1></div>
+        <div class="plans" id="plans"></div>
       </section>
 
-      <!-- 3 · DA COMPRARE -->
-      <section class="tab-panel" id="tab-acquisti" data-panel="acquisti" aria-labelledby="h-acquisti" hidden>
-        <div class="panel-head">
-          <h1 id="h-acquisti">Da comprare</h1>
-          <p>Stanza per stanza. Per ogni mobile scegli un'opzione: il totale si aggiorna.</p>
-        </div>
-        <div class="shop-grid">
-          <aside class="shop-aside">
-            <div class="budget" id="budget"></div>
-            <p class="ab-same">La lista vale sia per il Progetto A sia per il B: cambia solo quale stanza diventa camera e quale sala TV.</p>
-            <nav class="room-jump" id="room-jump" aria-label="Vai alla stanza"></nav>
-          </aside>
-          <div>
-            <div id="shop-rooms"></div>
-            <details class="more" id="extras"></details>
-            <details class="more" id="delivery"></details>
-          </div>
-        </div>
+      <section class="page" data-panel="acquisti" aria-label="Acquisti" hidden>
+        <div class="budget" id="budget"></div>
+        <div class="chips" id="s-chips" role="group" aria-label="Scegli la stanza"></div>
+        <div id="shop"></div>
+        <details class="more" id="extras"></details>
+        <details class="more" id="delivery"></details>
       </section>
     </main>
-
-    <nav class="bottom-nav" aria-label="Sezioni">
-      <a href="#casa" data-tab="casa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>La casa</a>
-      <a href="#pianta" data-tab="pianta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h7v9M14 3v8h7"/></svg>Pianta</a>
-      <a href="#acquisti" data-tab="acquisti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Da comprare</a>
-    </nav>
   </div>
 
   <div class="scrim" id="scrim" hidden></div>
@@ -1211,382 +1170,391 @@ window.CASA_DATA = {
   authSubmit.disabled = false;
   authSubmit.textContent = "Entra nel progetto";
 
-  /* =================== APP: La casa · Pianta · Da comprare =================== */
-  const O = "originali/"; // foto della casa vuota (sopralluogo)
+  /* =================== APP: Galleria · Planimetria · Acquisti =================== */
+  const O = "originali/";
   const formatEUR = (n) => "€" + String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const imgSrc = (stem) => `images/${stem}.webp`;
+  const SVG = (d, w = 2.2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const ICON = {
-    plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h7v9M14 3v8h7"/></svg>',
-    bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
-    photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>',
-    open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
-    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    tap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v5l4 .8a2 2 0 0 1 1.6 2.3L18 18a3 3 0 0 1-3 3h-3.5a3 3 0 0 1-2.4-1.2L6 16"/></svg>'
+    prev: SVG('<path d="M15 5l-7 7 7 7"/>', 2.4), next: SVG('<path d="M9 5l7 7-7 7"/>', 2.4),
+    close: SVG('<path d="M6 6l12 12M18 6L6 18"/>', 2.4), grid: SVG('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>', 2),
+    dl: SVG('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', 2), search: SVG('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 2),
+    bag: SVG('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', 2)
   };
 
-  // Polygons in plan pixels (1600×1886). The three plan images are pixel-aligned.
+  // Plan polygons (pixels of the 1600×1886 drawings, all three aligned).
   const POLY = {
-    r1: "92,80 506,80 506,612 92,612",
-    r2: "528,80 956,80 956,612 528,612",
-    studio: "968,364 1432,364 1432,856 968,856",
-    salone: "600,904 1040,904 1040,1422 880,1422 880,1770 600,1770",
-    cucina: "92,1000 412,1000 412,1512 152,1512 152,1404 92,1404",
-    bagno: "92,632 412,632 412,980 92,980",
-    ingresso: "412,632 960,632 960,856 592,856 592,1770 452,1770 452,1520 412,1520",
-    ospiti: "124,1524 444,1524 444,1770 124,1770"
+    r1: "92,80 506,80 506,612 92,612", r2: "528,80 956,80 956,612 528,612",
+    studio: "968,364 1432,364 1432,856 968,856", salone: "600,904 1040,904 1040,1422 880,1422 880,1770 600,1770",
+    cucina: "92,1000 412,1000 412,1512 152,1512 152,1404 92,1404", bagno: "92,632 412,632 412,980 92,980",
+    ingresso: "412,632 960,632 960,856 592,856 592,1770 452,1770 452,1520 412,1520", ospiti: "124,1524 444,1524 444,1770 124,1770"
+  };
+  // Label spots chosen on the white floor of each drawing.
+  const TAG = {
+    "0": { r1: [300, 330], r2: [742, 330], studio: [1200, 450], bagno: [222, 735], cucina: [205, 1135], ospiti: [272, 1606], ingresso: [760, 676], salone: [820, 1150] },
+    f: { r1: [232, 512], r2: [646, 512], studio: [1222, 690], bagno: [222, 735], cucina: [190, 1135], ospiti: [272, 1606], ingresso: [760, 676], salone: [800, 1292] }
   };
   const shots = (stems, caps) => stems.map((s, i) => [s, caps[i]]);
   const today = (prefix, caps) => caps.map((c, i) => [O + prefix + "-0" + (i + 1), c]);
   const T1 = today("stanza1", ["Finestra vista mare", "Finestra vista mare", "Dalla porta verso la finestra", "Angolo finestra"]);
   const T2 = today("stanza2", ["Due finestre d'angolo, vista mare", "Due finestre d'angolo", "Vista lunga verso le finestre", "Verso la porta"]);
 
-  // One entry per room, in walking order. Camera and Sala TV swap places between A and B.
+  // Rooms with the family's names. Living = the old "Sala TV"; Camera and Living swap places in Progetto B.
   const ROOMS = [
-    { key: "ingresso", name: "Ingresso e corridoio", area: "20,3 m²", list: ["ingresso"], poly: { a: "ingresso", b: "ingresso" },
-      renders: { a: shots(["r9-01", "r9-02", "r8-01", "r8-02"], ["Panca sotto la finestra interna", "Verso il corridoio", "Consolle sottile e arco", "Porte delle camere"]) },
-      today: today("ingresso", ["Porta d'ingresso e corridoio", "Corridoio verso la porta d'ingresso", "Corridoio e finestra interna del salone", "Corridoio verso l'arco", "Arco verso la zona notte", "Corridoio verso l'arco, lato bagno", "Porte delle due stanze", "Disimpegno con armadio a muro", "Disimpegno verso il bagno principale"]) },
-    { key: "salone", name: "Salone", area: "20,6 m²", list: ["salone-pranzo", "salone-lounge"], poly: { a: "salone", b: "salone" },
-      renders: { a: shots(["r4a-01", "r4a-02", "r4b-01"], ["Pranzo e lounge", "Tavolo da sei davanti al balcone", "Divano nella nicchia e poltrona"]) },
-      today: today("salone", ["Portafinestra sul balcone", "Portafinestra, vista frontale", "Portafinestra di sera", "Pranzo verso il lounge", "Zona lounge", "Alcova e finestra interna", "Parete della nicchia", "Nicchia e portafinestra"]) },
-    { key: "cucina", name: "Cucina", area: "11,2 m²", list: ["cucina"], poly: { a: "cucina", b: "cucina" },
-      renders: { a: shots(["r5-02", "r5-01"], ["Tavolo compatto, due sedie con braccioli", "Dispensa antracite accanto al frigo"]) },
-      today: today("cucina", ["Vista frontale", "Basi, pensili e forno", "Angolo forno e finestrella", "Cucina e finestra", "Finestra e forno", "Finestra e frigorifero", "Parete del frigorifero", "Frigorifero"]) },
-    { key: "camera", name: "Camera padronale", area: { a: "16,0 m²", b: "16,1 m²" }, list: ["camera"], poly: { a: "r1", b: "r2" },
-      renders: { a: shots(["r1-01", "r1-02"], ["Letto blu e vista mare", "Armadio scorrevole"]), b: shots(["r2-b01", "r2-b02"], ["Letto, doppia finestra e TV su madia", "Armadio a due ante in noce"]) },
-      today: { a: T1, b: T2 } },
-    { key: "salatv", name: "Sala TV", area: { a: "16,1 m²", b: "16,0 m²" }, list: ["sala-tv"], poly: { a: "r2", b: "r1" },
-      renders: { a: shots(["r2-01", "r2-02"], ["Divano angolare e vista mare", "Parete TV e vetrina"]), b: shots(["r1-b01", "r1-b02"], ["Divano angolare e vetrina di casa", "Parete TV e vetrina in noce"]) },
-      today: { a: T2, b: T1 } },
-    { key: "studio", name: "Studio e ospiti", area: "15,9 m²", list: ["studio"], poly: { a: "studio", b: "studio" },
-      renders: { a: shots(["r3-01", "r3-02"], ["Scrivania sotto la finestra e libreria", "Divano letto per gli ospiti"]) },
-      today: today("studio", ["Finestra e parete est", "Finestra verso i palazzi", "Due finestre, pini", "Finestra e parete lunga", "Verso la porta", "Porta e finestra"]) },
-    { key: "bagno", name: "Bagno principale", area: "7,2 m²", list: ["bagno-principale"], poly: { a: "bagno", b: "bagno" },
+    { key: "corridoio", name: "Corridoio", area: "20,3 m²", list: ["ingresso"], poly: { a: "ingresso", b: "ingresso" }, shop: "r8-01",
+      renders: { a: shots(["r8-01", "r9-01", "r9-02", "r8-02"], ["Consolle sottile e arco", "Panca sotto la finestra interna", "Verso il corridoio", "Porte delle camere"]) },
+      today: today("ingresso", ["Porta d'ingresso", "Verso la porta d'ingresso", "Finestra interna del salone", "Verso l'arco", "Arco verso la zona notte", "Verso l'arco, lato bagno", "Porte delle due stanze", "Armadio a muro", "Verso il bagno"]) },
+    { key: "salone", name: "Salone", area: "20,6 m²", list: ["salone-pranzo", "salone-lounge"], poly: { a: "salone", b: "salone" }, shop: "r4a-01",
+      renders: { a: shots(["r4a-01", "r4a-02", "r4b-01"], ["Pranzo e lounge", "Tavolo davanti al balcone", "Divano nella nicchia"]) },
+      today: today("salone", ["Portafinestra sul balcone", "Portafinestra", "Portafinestra di sera", "Pranzo verso il lounge", "Zona lounge", "Alcova e finestra interna", "Parete della nicchia", "Nicchia e portafinestra"]) },
+    { key: "cucina", name: "Cucina", area: "11,2 m²", list: ["cucina"], poly: { a: "cucina", b: "cucina" }, shop: "r5-02",
+      renders: { a: shots(["r5-02", "r5-01"], ["Tavolo e sedie con braccioli", "Dispensa accanto al frigo"]) },
+      today: today("cucina", ["Vista frontale", "Basi, pensili e forno", "Forno e finestrella", "Cucina e finestra", "Finestra e forno", "Finestra e frigorifero", "Parete del frigorifero", "Frigorifero"]) },
+    { key: "bagno", name: "Bagno", area: "7,2 m²", list: ["bagno-principale"], poly: { a: "bagno", b: "bagno" }, shop: "r6-01",
       renders: { a: shots(["r6-01", "r6-02"], ["Mobile sospeso in noce", "Finestra e scaldasalviette"]) },
-      today: today("bagno-principale", ["Lavabo e finestra", "Dalla porta", "Lavabo e scaldasalviette", "Sanitari e scaldabagno", "Doccia e sanitari", "Box doccia"]) },
-    { key: "ospiti", name: "Bagno ospiti e lavanderia", area: "4,2 m²", list: ["bagno-ospiti"], poly: { a: "ospiti", b: "ospiti" },
-      renders: { a: shots(["bo-02", "bo-03", "bo-01"], ["Colonna lavatrice e asciugatrice accanto alla doccia", "Vano a giorno per biancheria e detersivi", "Lavabo, mobile e specchio: ci sono già"]) },
-      today: today("bagno-ospiti", ["Lavabo, WC e doccia", "Doccia e finestra", "Doccia angolare", "Spazio lavatrice accanto alla doccia"]) }
+      today: today("bagno-principale", ["Lavabo e finestra", "Dalla porta", "Lavabo e scaldasalviette", "Sanitari", "Doccia e sanitari", "Box doccia"]) },
+    { key: "bagno2", name: "Bagno 2", area: "4,2 m²", list: ["bagno-ospiti"], poly: { a: "ospiti", b: "ospiti" }, shop: "bo-02",
+      renders: { a: shots(["bo-02", "bo-03", "bo-01"], ["Colonna lavatrice e asciugatrice", "Vano a giorno", "Lavabo e specchio: ci sono già"]) },
+      today: today("bagno-ospiti", ["Lavabo, WC e doccia", "Doccia e finestra", "Doccia angolare", "Spazio lavatrice"]) },
+    { key: "camera", name: "Camera", area: { a: "16,0 m²", b: "16,1 m²" }, list: ["camera"], poly: { a: "r1", b: "r2" }, shop: "r1-01",
+      renders: { a: shots(["r1-01", "r1-02"], ["Letto blu e vista mare", "Armadio scorrevole"]), b: shots(["r2-b01", "r2-b02"], ["Letto e doppia finestra", "Armadio in noce"]) },
+      today: { a: T1, b: T2 } },
+    { key: "living", name: "Living", area: { a: "16,1 m²", b: "16,0 m²" }, list: ["sala-tv"], poly: { a: "r2", b: "r1" }, shop: "r2-01",
+      renders: { a: shots(["r2-01", "r2-02"], ["Divano angolare e vista mare", "Parete TV e vetrina"]), b: shots(["r1-b01", "r1-b02"], ["Divano angolare e vetrina di casa", "Parete TV e vetrina"]) },
+      today: { a: T2, b: T1 } },
+    { key: "studio", name: "Studio", area: "15,9 m²", list: ["studio"], poly: { a: "studio", b: "studio" }, shop: "r3-01",
+      renders: { a: shots(["r3-01", "r3-02"], ["Scrivania e libreria", "Divano letto per gli ospiti"]) },
+      today: today("studio", ["Finestra e parete est", "Finestra verso i palazzi", "Due finestre, pini", "Finestra e parete lunga", "Verso la porta", "Porta e finestra"]) }
   ];
-  const ZONE = { "salone-pranzo": "Zona pranzo", "salone-lounge": "Zona lounge" };
   const pick = (v, d) => (d && typeof d === "object" && !Array.isArray(d) ? d[v] || d.a : d);
   const rendersOf = (r, v) => pick(v, r.renders);
   const todayOf = (r, v) => (Array.isArray(r.today) ? r.today : r.today[v] || r.today.a);
   const areaOf = (r, v) => pick(v, r.area);
+  const byKey = (k) => ROOMS.find((r) => r.key === k);
 
-  // ---- choices & budget ----
-  function parsePrices(str) {
-    return (String(str).match(/\d{1,3}(?:\.\d{3})*(?:,\d+)?/g) || []).map((t) => parseFloat(t.replace(/\./g, "").replace(",", ".")));
-  }
+  // Short card titles and Google Shopping searches (type, material, colour, size).
+  const ITEM = {
+    "ing-consolle": ["Consolle", "consolle noce profondità 28 cm 120 cm"],
+    "bo-colonna-lavatrice": ["Colonna lavatrice", "mobile colonna lavatrice asciugatrice rovere 70x65x190 cm"],
+    "bo-colonna-laterale": ["Colonna stretta", "colonna bagno rovere 30 cm altezza 180 cm"],
+    "lounge-poltrona": ["Poltrona", "poltrona lounge bouclé bianca legno scuro"],
+    "lounge-tavolino": ["Tavolino", "tavolino basso ovale noce"],
+    "lounge-sospensione": ["Lampada lounge", "lampada sospensione vetro opalino ottone"],
+    "pranzo-madia": ["Madia", "madia bassa noce 180 cm"],
+    "pranzo-tavolo": ["Tavolo", "tavolo pranzo allungabile noce 6 posti"],
+    "pranzo-sedie": ["6 sedie", "sedia con braccioli bouclé legno"],
+    "pranzo-lampadario": ["Lampadario", "lampadario sfere vetro opale ottone"],
+    "cucina-colonna": ["Dispensa", "colonna dispensa cucina antracite opaco 60 cm"],
+    "cucina-sedie": ["2 sedie", "sedia con braccioli bouclé legno"],
+    "bp-mobile": ["Mobile lavabo", "mobile bagno sospeso 80 cm noce 2 cassetti con lavabo"],
+    "cam-guardaroba": ["Armadio", "armadio ante scorrevoli effetto rovere 150 cm"],
+    "cam-comodini": ["2 comodini", "comodino noce con cassetto"],
+    "cam-lampada": ["Lampada", "lampada sospensione vetro opalino globo"],
+    "tv-divano": ["Divano", "divano angolare beige sfoderabile 4 posti"],
+    "tv-poltrona": ["Poltrona", "poltrona lounge bouclé bianca legno scuro"],
+    "tv-lampada": ["Lampada", "lampada sospensione vetro opalino globo"],
+    "stu-scaffale": ["Libreria", "libreria rovere 120x40x188 cm"],
+    "stu-scrivania": ["Scrivania", "scrivania noce 145 cm"],
+    "stu-divanoletto": ["Divano letto", "divano letto beige apertura italiana 3 posti"]
+  };
+  const gShop = (q) => "https://www.google.com/search?tbm=shop&hl=it&gl=it&q=" + encodeURIComponent(q);
+
+  // Product photos, as published by each shop (La Redoute, Kave Home and Maisons du Monde: not collected yet).
+  const IK = "https://www.ikea.com/it/it/images/products/", SH = "https://cdn.shopify.com/s/files/1/0613/3107/9307/files/";
+  const PIMG = {
+    "besta-mobili-con-cassetti": IK + "besta-mobili-con-cassetti-marrone-nero-lappviken-stubbarp-marrone-effetto-noce__1603553_pe1044246_s5.jpg?f=s",
+    "termin-aper-hakebo": IK + "ekholma-divano-angolare-4-posti-termin-aper-hakebo-beige__1577909_pe1033655_s5.jpg?f=s",
+    "termin-aper-kilanda": IK + "ekholma-divano-angolare-4-posti-termin-aper-kilanda-beige-chiaro__1577907_pe1033653_s5.jpg?f=s",
+    "metod-mobile-alto": IK + "metod-mobile-alto-con-cestelli-dispensa-nero-grigio-upploev-antracite-opaco__1410515_pe972639_s5.jpg?f=s",
+    "mudderverk": IK + "mudderverk-lampada-a-sospensione-ottone-bianco-opalino-vetro__1353360_pe952221_s5.jpg?f=s",
+    "double-face-effetto-rovere-s19608828": IK + "pax-mehamn-guardaroba-con-ante-scorrevoli-bianco-alluminio-double-face-effetto-rovere__1497499_pe1006011_s5.jpg?f=s",
+    "effetto-noce-blu-s19608550": IK + "pax-mehamn-guardaroba-con-ante-scorrevoli-effetto-rovere-con-mordente-bianco-alluminio-effetto-noce-blu__1486695_pe1002521_s5.jpg?f=s",
+    "radmansoe": IK + "radmansoe-comodino-marrone-effetto-noce__1384141_pe962860_s5.jpg?f=s",
+    "stockholm-2025-scaffale": IK + "stockholm-2025-scaffale-impiallacciatura-di-rovere__1397706_pe967722_s5.jpg?f=s",
+    "stockholm-tavolino": IK + "stockholm-tavolino-impiallacciatura-di-noce__0181245_pe332924_s5.jpg?f=s",
+    "bianco-marrone-azzurro": IK + "stockholm-2025-tappeto-tessitura-piatta-bianco-marrone-azzurro-tessuto-a-mano__1290820_pe934750_s5.jpg?f=s",
+    "verde-bianco-nero": IK + "stockholm-2025-tappeto-tessitura-piatta-verde-bianco-nero-tessuto-a-mano__1290824_pe934752_s5.jpg?f=s",
+    "a-righe-nero-bianco": IK + "stockholm-tappeto-tessitura-piatta-fatto-a-mano-a-righe-nero-bianco-sporco__56123_pe161531_s5.jpg?f=s",
+    "grover-113349": SH + "DEQ19WES45254-142177_ac929ce8136a09a756146a8ef7b1309e_dtl_1.jpg?width=400",
+    "atlanta-143444": SH + "DEQ22WES82945-181448_34d9b1575167009f0a6889eb843ddb73_dtl_1.jpg?width=400",
+    "candela-en-24wes95127": SH + "DEQ24WES95127-218021_54fb3f429b8ee141095b96f0b635d64d_dtl_1.jpg?width=400",
+    "celia-di-design": SH + "DEQ19WES63335-149094_adccb5062bf3a0476dcd0e89ebe8aa5a_dtl_1.jpg?width=400",
+    "mikkel-158924": SH + "DEQ23WES10869-204217_9419bd1fde1c6e1f8b1386a95da63e27_dtl_1.jpg?width=400",
+    "toni-156847": SH + "DEQ23WES75068-201373_3bbb2cac608752322820ed415924f7f1_dtl_1.jpg?width=400",
+    "linea-1-anta": "https://media.adeo.com/media/5580868/media.jpg",
+    "studio-sensea-2-ante": "https://media.adeo.com/media/3744913/media.png",
+    "homcom-mobile-lavatrice": "https://media.adeo.com/mkp/4db0b6a5a8ef977d84553730db11df71/media.jpg",
+    "pola-twin": "https://media.adeo.com/mkp/ec2b9947f27dc34ce5344342ad869134/media.jpg",
+    "noce-maya-con-maniglia-oro": "https://assets.deghi.it/_p/aft/webp/900/237072/mobile-bagno-sospeso-80-cm-2-cassetti-noce-maya-con-maniglia-oro-e-lavabo-pulia-1.webp"
+  };
+  const photoOf = (url) => { const k = Object.keys(PIMG).find((k) => url.includes(k)); return k ? PIMG[k] : ""; };
+
+  // ---- scelte e budget ----
+  function parsePrices(str) { return (String(str).match(/\d{1,3}(?:\.\d{3})*(?:,\d+)?/g) || []).map((t) => parseFloat(t.replace(/\./g, "").replace(",", "."))); }
   const priceOf = (o) => { const n = parsePrices(o.price); return n.length ? Math.min(...n) : 0; };
-  function baseIndex(item) {
-    let best = 0, val = Infinity;
-    item.options.forEach((o, i) => { const p = priceOf(o); if (p && p < val) { val = p; best = i; } });
-    return best;
-  }
+  function baseIndex(item) { let best = 0, val = Infinity; item.options.forEach((o, i) => { const p = priceOf(o); if (p && p < val) { val = p; best = i; } }); return best; }
   const DATA_ROOMS = Object.fromEntries(DATA.rooms.map((r) => [r.id, r]));
   const CHOICE_KEY = "casa_vomero_scelte_v1";
   let choices = {};
   try { choices = JSON.parse(localStorage.getItem(CHOICE_KEY) || "{}") || {}; } catch (_) { choices = {}; }
   const saveChoices = () => { try { localStorage.setItem(CHOICE_KEY, JSON.stringify(choices)); } catch (_) {} };
   const chosen = (item) => { const c = choices[item.id]; return Number.isInteger(c) && item.options[c] ? c : baseIndex(item); };
-  const itemsOfRoom = (r) => r.list.flatMap((id) => (DATA_ROOMS[id] ? DATA_ROOMS[id].items.map((it) => ({ ...it, zone: r.list.length > 1 ? ZONE[id] : null })) : []));
+  const itemsOfRoom = (r) => r.list.flatMap((id) => (DATA_ROOMS[id] ? DATA_ROOMS[id].items : []));
   const roomSum = (r) => itemsOfRoom(r).reduce((s, it) => s + priceOf(it.options[chosen(it)]), 0);
   const goodsSum = () => ROOMS.reduce((s, r) => s + roomSum(r), 0);
 
-  const state = { v: "a", plan: "a", tab: "casa", room: null };
+  const state = { tab: null, gFilter: "all", sRoom: "salone", hero: 1 };
 
-  // ---- A/B switch (shared by La casa and Pianta) ----
-  const AB_NOTE = {
-    "0": "<b>Casa vuota</b>, com'è oggi.",
-    a: "<b>Progetto A</b>: camera a sinistra, sala TV al centro.",
-    b: "<b>Progetto B</b>: sala TV a sinistra, camera al centro."
-  };
-  function paintAB() {
-    document.querySelectorAll("[data-ab]").forEach((box) => {
-      const withEmpty = box.hasAttribute("data-with-empty");
-      const cur = withEmpty ? state.plan : state.v;
-      const opts = withEmpty ? [["0", "Vuota"], ["a", "Progetto A"], ["b", "Progetto B"]] : [["a", "Progetto A"], ["b", "Progetto B"]];
-      box.innerHTML = `<div class="ab-seg" role="group" aria-label="Scegli il progetto">${opts
-        .map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="${k === cur}">${l}</button>`).join("")}</div>
-        <p class="ab-note">${AB_NOTE[cur]}</p>`;
-      box.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
-        const k = b.dataset.v;
-        if (withEmpty) { state.plan = k; if (k !== "0") state.v = k; } else { state.v = k; if (state.plan !== "0") state.plan = k; }
-        paintAB(); renderCasa(); paintPlan();
-      }));
-    });
-  }
-
-  // ---- carousel of photos ----
-  function carousel(list, title) {
+  // ---- carosello (stessa navigazione ovunque) ----
+  function carousel(list, title, opts = {}) {
     const wrap = document.createElement("div");
-    wrap.className = "rc-media";
-    wrap.innerHTML = `<div class="rc-track">${list.map(([s, c], i) =>
-      `<button type="button" data-i="${i}" aria-label="${esc(c)}, apri a schermo intero"><img src="${imgSrc(s)}" alt="${esc(c)}" loading="lazy" decoding="async" /></button>`).join("")}</div>
-      ${list.length > 1 ? `<span class="rc-count">1 / ${list.length}</span><div class="rc-dots">${list.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}`;
-    const track = wrap.querySelector(".rc-track");
+    wrap.className = "carousel";
+    wrap.innerHTML = `<div class="car-track">${list.map(([s, c], i) =>
+      `<button type="button" data-i="${i}" aria-label="${esc(c)}"><img src="${imgSrc(s)}" alt="${esc(c)}" ${i ? 'loading="lazy"' : ""} decoding="async" /></button>`).join("")}</div>
+      ${list.length > 1 ? `<button type="button" class="car-arrow prev" aria-label="Foto precedente">${ICON.prev}</button><button type="button" class="car-arrow next" aria-label="Foto successiva">${ICON.next}</button><span class="car-count">1 / ${list.length}</span>` : ""}
+      ${opts.caption ? `<span class="car-cap">${esc(list[0][1])}</span>` : ""}`;
+    const track = wrap.querySelector(".car-track");
+    const go = (i) => track.scrollTo({ left: Math.max(0, Math.min(list.length - 1, i)) * track.clientWidth, behavior: "smooth" });
+    let cur = 0;
     track.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) openViewer(list, +b.dataset.i, title); });
+    wrap.querySelectorAll(".car-arrow").forEach((a) => a.addEventListener("click", () => go(cur + (a.classList.contains("next") ? 1 : -1))));
     let raf = 0;
     track.addEventListener("scroll", () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const i = Math.round(track.scrollLeft / track.clientWidth);
-        wrap.querySelectorAll(".rc-dots i").forEach((d, j) => d.classList.toggle("on", i === j));
-        const cnt = wrap.querySelector(".rc-count"); if (cnt) cnt.textContent = `${i + 1} / ${list.length}`;
-        wrap.dispatchEvent(new CustomEvent("slide", { detail: i }));
+        cur = Math.round(track.scrollLeft / track.clientWidth);
+        const cnt = wrap.querySelector(".car-count"); if (cnt) cnt.textContent = `${cur + 1} / ${list.length}`;
+        const cap = wrap.querySelector(".car-cap"); if (cap) cap.textContent = list[cur][1];
+        wrap.dispatchEvent(new CustomEvent("slide", { detail: cur }));
       });
     }, { passive: true });
+    wrap.go = go;
     return wrap;
   }
 
-  function roomActions(r, opts = {}) {
-    const n = itemsOfRoom(r).length;
-    const buy = n
-      ? `<a class="btn-soft accent" href="#acquisti-${r.key}">${ICON.bag}Da comprare · ${formatEUR(roomSum(r))}</a>`
-      : "";
-    const plan = opts.plan ? `<a class="btn-soft" href="#pianta-${r.key}">${ICON.plan}Sulla pianta</a>` : "";
-    const photos = opts.photos ? `<button type="button" class="btn-soft" data-photos>${ICON.photo}Com'è oggi</button>` : "";
-    return `<div class="rc-actions">${buy}${plan}${photos}</div>`;
-  }
-
-  // ---- 1 · La casa ----
-  function renderCasa() {
-    const m = DATA.meta;
-    document.getElementById("casa-meta").textContent = `${m.location.replace("•", "·")} · ${m.area} · ${m.view}`;
-    const box = document.getElementById("room-cards");
+  // ---- GALLERIA ----
+  const galleryAll = () => ROOMS.flatMap((r) => {
+    const a = rendersOf(r, "a").map(([s, c]) => ({ s, c, room: r.name, key: r.key }));
+    const b = r.renders.b ? r.renders.b.map(([s, c]) => ({ s, c, room: r.name, key: r.key, tag: "Progetto B" })) : [];
+    return a.concat(b);
+  });
+  const galleryEmpty = () => ROOMS.flatMap((r) => todayOf(r, "a").map(([s, c]) => ({ s, c, room: r.key === "camera" || r.key === "living" ? "Camera o Living" : r.name, key: r.key, tag: "oggi" })))
+    .filter((x, i, arr) => arr.findIndex((y) => y.s === x.s) === i);
+  const HERO_SHOTS = [["r4a-01", "Salone"], ["r1-01", "Camera"], ["r2-01", "Living"], ["r4b-01", "Salone"], ["r3-01", "Studio"], ["r5-02", "Cucina"], ["r6-01", "Bagno"], ["bo-02", "Bagno 2"], ["r8-01", "Corridoio"]];
+  const META = "Vomero, Napoli · 4° piano · 111 m² · vista Capri";
+  let coverTimer = 0;
+  function renderHero() {
+    const box = document.getElementById("hero");
+    clearInterval(coverTimer);
     box.innerHTML = "";
-    ROOMS.forEach((r) => {
-      const list = rendersOf(r, state.v);
-      const card = document.createElement("article");
-      card.className = "room-card";
-      card.id = "casa-" + r.key;
-      card.appendChild(carousel(list, r.name));
-      const body = document.createElement("div");
-      body.className = "rc-body";
-      body.innerHTML = `<div class="rc-title"><h2>${r.name}</h2><span>${areaOf(r, state.v)}</span></div>
-        <p class="rc-cap">${esc(list[0][1])}</p>${roomActions(r, { plan: true, photos: true })}`;
-      card.appendChild(body);
-      card.querySelector(".rc-media").addEventListener("slide", (e) => { body.querySelector(".rc-cap").textContent = list[e.detail][1]; });
-      body.querySelector("[data-photos]").addEventListener("click", () => openViewer(todayOf(r, state.v), 0, r.name + " · oggi"));
-      box.appendChild(card);
-    });
-  }
-
-  // ---- 2 · Pianta ----
-  const NS = "http://www.w3.org/2000/svg";
-  const PLAN_SRC = { "0": "images/floorplan-empty.webp", a: "images/floorplan-design-a.webp", b: "images/floorplan-design-b.webp" };
-  function bbox(pts) {
-    const xy = pts.split(" ").map((p) => p.split(",").map(Number));
-    const xs = xy.map((p) => p[0]), ys = xy.map((p) => p[1]);
-    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-  }
-  const LABEL_AT = { r1: [299, 360], r2: [742, 360], studio: [1200, 620], salone: [820, 1180], cucina: [252, 1250], bagno: [252, 820], ingresso: [522, 1180], ospiti: [284, 1660] };
-  const SHORT = { ingresso: "Ingresso", salone: "Salone", cucina: "Cucina", camera: "Camera", salatv: "Sala TV", studio: "Studio", bagno: "Bagno", ospiti: "Bagno ospiti" };
-  function paintPlan() {
-    const img = document.getElementById("plan-img");
-    if (img.getAttribute("src") !== PLAN_SRC[state.plan]) img.src = PLAN_SRC[state.plan];
-    const svg = document.getElementById("plan-svg");
-    svg.innerHTML = "";
-    const v = state.plan === "0" ? state.v : state.plan;
-    ROOMS.forEach((r) => {
-      const id = r.poly[v];
-      const p = document.createElementNS(NS, "polygon");
-      p.setAttribute("points", POLY[id]);
-      p.setAttribute("class", "plan-hit" + (state.room === r.key ? " on" : ""));
-      p.setAttribute("tabindex", "0");
-      p.setAttribute("role", "button");
-      p.setAttribute("aria-label", `${state.plan === "0" ? "Stanza" : r.name}, ${areaOf(r, v)}`);
-      p.addEventListener("click", () => openRoom(r.key));
-      p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRoom(r.key); } });
-      svg.appendChild(p);
-    });
-    if (state.plan === "0") return; // on the empty plan the drawing has its own labels
-    ROOMS.forEach((r) => {
-      const [x, y] = LABEL_AT[r.poly[v]];
-      const label = SHORT[r.key];
-      const w = label.length * 27 + 44;
-      const g = document.createElementNS(NS, "g");
-      g.setAttribute("class", "plan-tag"); g.setAttribute("aria-hidden", "true"); g.style.pointerEvents = "none";
-      g.innerHTML = `<rect x="${x - w / 2}" y="${y - 30}" width="${w}" height="72" rx="36"/><text x="${x}" y="${y + 23}" text-anchor="middle">${label}</text>`;
-      svg.appendChild(g);
-    });
-  }
-
-  const desktop = window.matchMedia("(min-width: 900px)");
-  const sheet = document.getElementById("sheet");
-  const scrim = document.getElementById("scrim");
-  function roomPanel(r) {
-    const v = state.plan === "0" ? state.v : state.plan;
-    const empty = state.plan === "0";
-    const list = empty ? todayOf(r, v) : rendersOf(r, v);
-    const wrap = document.createElement("div");
-    wrap.innerHTML = `<div class="sheet-head"><div><h3>${r.name}</h3><p>${areaOf(r, v)} · ${empty ? "com'è oggi" : "Progetto " + v.toUpperCase()}</p></div>
-      <button type="button" class="icon-btn" data-close aria-label="Chiudi">${ICON.close}</button></div>`;
-    wrap.appendChild(carousel(list, r.name));
-    const act = document.createElement("div");
-    act.innerHTML = roomActions(r, { photos: !empty });
-    wrap.appendChild(act.firstElementChild);
-    const ph = wrap.querySelector("[data-photos]");
-    if (ph) ph.addEventListener("click", () => openViewer(todayOf(r, v), 0, r.name + " · oggi"));
-    wrap.querySelector("[data-close]").addEventListener("click", closeRoom);
-    return wrap;
-  }
-  function openRoom(key) {
-    const r = ROOMS.find((x) => x.key === key);
-    if (!r) return;
-    state.room = key;
-    paintPlan();
-    const panel = roomPanel(r);
-    if (desktop.matches) {
-      const side = document.getElementById("plan-side");
-      side.innerHTML = ""; side.appendChild(panel);
-      return;
+    const all = galleryAll().map((g) => [g.s, g.room + (g.tag ? " · " + g.tag : "")]);
+    const allBtn = `<button type="button" class="icon-text hero-all" data-all>${ICON.grid}Tutte le foto</button>`;
+    if (state.hero === 1) {
+      box.innerHTML = `<div class="mosaic"><div class="mosaic-grid">${HERO_SHOTS.slice(0, 5).map(([s, c], i) =>
+        `<button type="button" data-i="${i}" aria-label="${c}"><img src="${imgSrc(s)}" alt="${c}" decoding="async" /></button>`).join("")}</div>
+        <span class="hero-count">${all.length} foto</span>${allBtn}</div>
+        <div class="hero-title"><h1>Via Santo Stefano 23</h1><p>${META}</p></div>`;
+      box.querySelectorAll(".mosaic-grid button").forEach((b) => b.addEventListener("click", () => openViewer(HERO_SHOTS, +b.dataset.i, "Via Santo Stefano 23")));
+    } else if (state.hero === 2) {
+      const car = carousel(HERO_SHOTS, "Via Santo Stefano 23", { caption: true });
+      box.appendChild(car);
+      const th = document.createElement("div");
+      th.className = "thumbs";
+      th.innerHTML = HERO_SHOTS.map(([s, c], i) => `<button type="button" class="${i ? "" : "on"}" aria-label="${c}"><img src="${imgSrc(s)}" alt="" loading="lazy" /></button>`).join("");
+      th.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => car.go(i)));
+      car.addEventListener("slide", (e) => th.querySelectorAll("button").forEach((b, i) => { b.classList.toggle("on", i === e.detail); if (i === e.detail) b.scrollIntoView({ inline: "nearest", block: "nearest" }); }));
+      box.appendChild(th);
+      const t = document.createElement("div");
+      t.className = "hero-title";
+      t.innerHTML = `<h1>Via Santo Stefano 23</h1><p>${META}</p>`;
+      box.appendChild(t);
+    } else {
+      const shots5 = HERO_SHOTS.slice(0, 5);
+      box.innerHTML = `<div class="cover">${shots5.map(([s, c], i) => `<img src="${imgSrc(s)}" alt="${c}" class="${i ? "" : "on"}" ${i ? 'loading="lazy"' : ""} />`).join("")}
+        <div class="cover-text"><h1>Via Santo Stefano 23</h1><p>${META}</p><div class="cover-dots">${shots5.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div>${allBtn}</div>`;
+      const imgs = box.querySelectorAll(".cover img"), dots = box.querySelectorAll(".cover-dots i");
+      let k = 0;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) coverTimer = setInterval(() => {
+        imgs[k].classList.remove("on"); dots[k].classList.remove("on");
+        k = (k + 1) % imgs.length; imgs[k].classList.add("on"); dots[k].classList.add("on");
+      }, 5000);
     }
-    sheet.innerHTML = '<div class="sheet-grab" aria-hidden="true"></div>';
-    sheet.appendChild(panel);
+    const ab = box.querySelector("[data-all]");
+    if (ab) ab.addEventListener("click", () => openViewer(all, 0, "Tutte le foto"));
+  }
+
+  function renderGallery() {
+    const chips = document.getElementById("g-chips");
+    const opts = [["all", "Tutte"], ...ROOMS.map((r) => [r.key, r.name]), ["empty", "Vuota"]];
+    chips.innerHTML = opts.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === state.gFilter}" class="${k === "empty" ? "muted" : ""}">${l}</button>`).join("");
+    chips.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.gFilter = b.dataset.k; renderGallery(); }));
+    const f = state.gFilter;
+    const list = f === "empty" ? galleryEmpty() : galleryAll().filter((g) => f === "all" || g.key === f);
+    const grid = document.getElementById("g-grid");
+    grid.innerHTML = list.map((g, i) => `<button type="button" data-i="${i}"><div class="ph"><img src="${imgSrc(g.s)}" alt="${esc(g.c)}" loading="lazy" decoding="async" /></div>
+      <span class="lb">${esc(g.room)}${g.tag === "Progetto B" ? "<small>B</small>" : ""}</span></button>`).join("");
+    grid.scrollLeft = 0;
+    const vl = list.map((g) => [g.s, g.c]);
+    grid.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => openViewer(vl, +b.dataset.i, list[+b.dataset.i].room)));
+  }
+
+  // ---- PLANIMETRIA ----
+  const NS = "http://www.w3.org/2000/svg";
+  const PLANS = [
+    { v: "0", name: "Vuota", src: "images/floorplan-empty.webp", dl: "images/download/pianta-vuota.jpg" },
+    { v: "a", name: "Progetto A", src: "images/floorplan-design-a.webp", dl: "images/download/pianta-progetto-a.jpg" },
+    { v: "b", name: "Progetto B", src: "images/floorplan-design-b.webp", dl: "images/download/pianta-progetto-b.jpg" }
+  ];
+  function renderPlans() {
+    const host = document.getElementById("plans");
+    host.innerHTML = "";
+    PLANS.forEach((p) => {
+      const card = document.createElement("article");
+      card.className = "plan-card";
+      card.innerHTML = `<div class="plan-head"><h2>${p.name}</h2><a class="icon-text round" href="${p.dl}" download aria-label="Scarica la pianta ${p.name}">${ICON.dl}</a></div>
+        <div class="plan-box"><img src="${p.src}" alt="Pianta ${p.name}" width="1600" height="1886" loading="lazy" /><svg class="plan-svg" viewBox="0 0 1600 1886"></svg></div>`;
+      const svg = card.querySelector(".plan-svg");
+      const v = p.v === "0" ? "a" : p.v;
+      const tags = TAG[p.v === "0" ? "0" : "f"];
+      ROOMS.forEach((r) => {
+        const id = r.poly[v];
+        const poly = document.createElementNS(NS, "polygon");
+        poly.setAttribute("points", POLY[id]); poly.setAttribute("class", "plan-hit");
+        poly.setAttribute("tabindex", "0"); poly.setAttribute("role", "button");
+        poly.setAttribute("aria-label", `${r.name}, ${p.name}`);
+        const open = () => openRoom(r, p, poly);
+        poly.addEventListener("click", open);
+        poly.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+        svg.appendChild(poly);
+      });
+      ROOMS.forEach((r) => {
+        const [x, y] = tags[r.poly[v]];
+        const label = p.v === "0" && (r.key === "camera" || r.key === "living") ? (r.poly.a === "r1" ? "Stanza 1" : "Stanza 2") : r.name;
+        const w = label.length * 30 + 48;
+        const g = document.createElementNS(NS, "g");
+        g.setAttribute("class", "plan-tag"); g.setAttribute("aria-hidden", "true"); g.style.pointerEvents = "none";
+        g.innerHTML = `<rect x="${x - w / 2}" y="${y - 40}" width="${w}" height="80" rx="40"/><text x="${x}" y="${y + 19}" text-anchor="middle">${label}</text>`;
+        svg.appendChild(g);
+      });
+      host.appendChild(card);
+    });
+  }
+
+  const sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
+  let lastHit = null;
+  function openRoom(r, p, poly) {
+    if (lastHit) lastHit.classList.remove("on");
+    lastHit = poly; poly.classList.add("on");
+    const empty = p.v === "0", v = empty ? "a" : p.v;
+    const list = empty ? todayOf(r, v) : rendersOf(r, v);
+    const title = empty && (r.key === "camera" || r.key === "living") ? (r.poly.a === "r1" ? "Stanza 1" : "Stanza 2") : r.name;
+    sheet.innerHTML = `<div class="sheet-grab" aria-hidden="true"></div><div class="sheet-head"><h3>${title}<span>${areaOf(r, v)} · ${p.name}</span></h3>
+      <button type="button" class="icon-btn" data-close aria-label="Chiudi">${ICON.close}</button></div>`;
+    sheet.appendChild(carousel(list, title, { caption: true }));
+    if (itemsOfRoom(r).length) {
+      const a = document.createElement("a");
+      a.className = "btn-primary"; a.href = "#acquisti-" + r.key;
+      a.innerHTML = `${ICON.bag}Acquisti · ${formatEUR(roomSum(r))}`;
+      a.querySelector("svg").style.cssText = "width:20px;height:20px";
+      sheet.appendChild(a);
+    }
+    sheet.querySelector("[data-close]").addEventListener("click", closeRoom);
     sheet.hidden = false; scrim.hidden = false;
     requestAnimationFrame(() => { sheet.classList.add("open"); scrim.classList.add("open"); });
   }
   function closeRoom() {
-    state.room = null;
-    paintPlan();
-    if (desktop.matches) { document.getElementById("plan-side").innerHTML = '<div class="placeholder">Scegli una stanza sulla pianta.</div>'; return; }
+    if (lastHit) lastHit.classList.remove("on");
     sheet.classList.remove("open"); scrim.classList.remove("open");
-    setTimeout(() => { sheet.hidden = true; scrim.hidden = true; }, 280);
+    setTimeout(() => { sheet.hidden = true; scrim.hidden = true; }, 250);
   }
   scrim.addEventListener("click", closeRoom);
   let sy = null;
   sheet.addEventListener("touchstart", (e) => { sy = sheet.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
   sheet.addEventListener("touchend", (e) => { if (sy !== null && e.changedTouches[0].clientY - sy > 80) closeRoom(); sy = null; }, { passive: true });
 
-  // ---- 3 · Da comprare ----
+  // ---- ACQUISTI ----
   function paintBudget() {
-    const goods = goodsSum();
-    const services = DATA.meta.servicesTotal || 0;
-    const cap = DATA.meta.budgetCap || 10000;
-    const total = goods + services;
-    const over = total > cap;
-    const changed = Object.keys(choices).some((id) => {
-      const it = DATA.rooms.flatMap((r) => r.items).find((x) => x.id === id);
-      return it && choices[id] !== baseIndex(it);
-    });
+    const goods = goodsSum(), services = DATA.meta.servicesTotal || 0, cap = DATA.meta.budgetCap || 10000;
+    const total = goods + services, over = total > cap;
     const b = document.getElementById("budget");
     b.classList.toggle("is-over", over);
-    b.innerHTML = `<div class="budget-top"><span class="budget-total">${formatEUR(total)}</span><span class="budget-cap">tetto ${formatEUR(cap)}</span></div>
-      <div class="meter" role="img" aria-label="${Math.round((total / cap) * 100)}% del tetto"><i style="width:${Math.min(100, (total / cap) * 100).toFixed(1)}%"></i></div>
-      <p class="budget-msg">${over ? `Oltre il tetto di ${formatEUR(total - cap)}` : `Restano ${formatEUR(cap - total)} sotto il tetto`}</p>
-      <div class="budget-split"><span>Mobili ${formatEUR(goods)}</span><span>Consegna e montaggio ${formatEUR(services)}</span></div>
-      ${changed ? '<button type="button" class="btn-soft budget-reset" id="reset-choices">Torna alle scelte più economiche</button>' : ""}`;
-    const rs = document.getElementById("reset-choices");
-    if (rs) rs.addEventListener("click", () => { choices = {}; saveChoices(); renderShop(); });
+    b.innerHTML = `<span class="budget-num">${formatEUR(total)} <small>/ ${formatEUR(cap)}</small></span>
+      <div class="meter" role="img" aria-label="${over ? "Oltre il tetto" : "Sotto il tetto"}: ${Math.round((total / cap) * 100)}%"><i style="width:${Math.min(100, (total / cap) * 100).toFixed(1)}%"></i></div>`;
     const chip = document.getElementById("budget-chip");
     chip.classList.toggle("is-over", over);
     document.getElementById("chip-total").textContent = formatEUR(total);
-    chip.setAttribute("aria-label", `Totale ${formatEUR(total)} su tetto ${formatEUR(cap)}. Apri la lista`);
+    chip.setAttribute("aria-label", `Totale ${formatEUR(total)} su ${formatEUR(cap)}`);
   }
-
+  const initials = (s) => s.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  function card(it, o, i, sel) {
+    const src = photoOf(o.url);
+    return `<article class="pcard${sel ? " sel" : ""}" data-i="${i}">
+      <button type="button" class="pick" aria-pressed="${sel}" aria-label="Scegli ${esc(o.label)}"></button>
+      <a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">
+        <div class="pimg">${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" />` : ""}<span class="ph"${src ? " hidden" : ""}>${esc(o.store)}</span></div>
+        <div class="pbody"><span class="ptitle">${esc(o.label)}</span><span class="pprice">${esc(o.price)}</span><span class="pstore"><i>${initials(o.store)}</i>${esc(o.store)}</span></div>
+      </a></article>`;
+  }
+  function renderShopChips() {
+    const chips = document.getElementById("s-chips");
+    chips.innerHTML = ROOMS.map((r) => `<button type="button" data-k="${r.key}" aria-pressed="${r.key === state.sRoom}">${r.name}</button>`).join("");
+    chips.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { location.hash = "acquisti-" + b.dataset.k; }));
+  }
   function renderShop() {
-    const jump = document.getElementById("room-jump");
-    const host = document.getElementById("shop-rooms");
-    jump.innerHTML = ROOMS.map((r) => `<a href="#acquisti-${r.key}" data-k="${r.key}">${SHORT[r.key]}</a>`).join("");
+    renderShopChips();
+    const r = byKey(state.sRoom) || ROOMS[1];
+    const host = document.getElementById("shop");
     host.innerHTML = "";
-    ROOMS.forEach((r) => {
-      const items = itemsOfRoom(r);
-      const owned = r.list.flatMap((id) => (DATA_ROOMS[id] && DATA_ROOMS[id].alreadyOwned) || []);
-      const sec = document.createElement("section");
-      sec.className = "shop-room";
-      sec.id = "buy-" + r.key;
-      const thumb = rendersOf(r, state.v)[0];
-      let zone = null;
-      sec.innerHTML = `<div class="sr-head">
-          <button type="button" class="sr-thumb" aria-label="Foto di ${r.name}"><img src="${imgSrc(thumb[0])}" alt="" loading="lazy" /></button>
-          <div class="sr-name"><h2>${r.name}</h2><span>${items.length} ${items.length === 1 ? "cosa" : "cose"} da comprare</span></div>
-          <div class="sr-sum" data-sum><small>Totale</small>${formatEUR(roomSum(r))}</div>
-        </div>
-        ${owned.length ? `<p class="owned"><b>Già in casa:</b> ${owned.map(esc).join(" · ")}</p>` : ""}
-        ${items.map((it) => {
-          const z = it.zone && it.zone !== zone ? `<div class="zone">${(zone = it.zone)}</div>` : "";
-          const c = chosen(it), base = baseIndex(it);
-          return `${z}<article class="item" data-item="${it.id}">
-            <h3>${esc(it.name)}</h3>
-            <p class="item-spec">${esc(it.spec)}</p>
-            <div class="opts" role="radiogroup" aria-label="Opzioni per ${esc(it.name)}">
-              ${it.options.map((o, i) => `<div class="opt${i === c ? " sel" : ""}">
-                <button type="button" class="opt-pick" role="radio" aria-checked="${i === c}" data-i="${i}">
-                  <span class="radio" aria-hidden="true"></span>
-                  <span class="opt-txt"><span class="opt-line"><span class="opt-store">${esc(o.store)}</span><span class="opt-price">${esc(o.price)}</span></span><span class="opt-label">${esc(o.label)}</span>${i === base && it.options.length > 1 ? '<span class="opt-tag">Più economica</span>' : ""}</span>
-                </button>
-                <a class="opt-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer" aria-label="Apri ${esc(o.store)}: ${esc(o.label)}">${ICON.open}Apri</a>
-              </div>`).join("")}
-            </div>
-          </article>`;
-        }).join("")}`;
-      sec.querySelector(".sr-thumb").addEventListener("click", () => openViewer(rendersOf(r, state.v), 0, r.name));
-      sec.querySelectorAll(".item").forEach((art) => {
-        const it = items.find((x) => x.id === art.dataset.item);
-        art.querySelectorAll(".opt-pick").forEach((btn) => btn.addEventListener("click", () => {
-          choices[it.id] = +btn.dataset.i; saveChoices();
-          art.querySelectorAll(".opt").forEach((o, i) => {
-            o.classList.toggle("sel", i === +btn.dataset.i);
-            o.querySelector(".opt-pick").setAttribute("aria-checked", i === +btn.dataset.i);
-          });
-          sec.querySelector("[data-sum]").innerHTML = `<small>Totale</small>${formatEUR(roomSum(r))}`;
-          paintBudget();
-        }));
-      });
-      host.appendChild(sec);
+    const list = rendersOf(r, "a");
+    const first = list.findIndex(([s]) => s === r.shop);
+    const ordered = first > 0 ? [list[first], ...list.filter((_, i) => i !== first)] : list;
+    const hero = carousel(ordered, r.name);
+    hero.classList.add("shop-hero");
+    host.appendChild(hero);
+    const owned = r.list.flatMap((id) => (DATA_ROOMS[id] && DATA_ROOMS[id].alreadyOwned) || []);
+    if (owned.length) host.insertAdjacentHTML("beforeend", `<p class="owned">Già in casa: ${owned.map(esc).join(" · ")}</p>`);
+    itemsOfRoom(r).forEach((it) => {
+      const [short, q] = ITEM[it.id] || [it.name, it.name];
+      const c = chosen(it);
+      const row = document.createElement("section");
+      row.className = "item-row";
+      row.innerHTML = `<h3>${esc(short)}<small>${esc(it.options[c].price)}</small></h3><div class="cards">${it.options.map((o, i) => card(it, o, i, i === c)).join("")}
+        <a class="gcard" href="${gShop(q)}" target="_blank" rel="noopener noreferrer">${ICON.search}Altri su Google</a></div>`;
+      row.querySelectorAll(".pick").forEach((btn) => btn.addEventListener("click", () => {
+        const i = +btn.closest(".pcard").dataset.i;
+        choices[it.id] = i; saveChoices();
+        row.querySelectorAll(".pcard").forEach((p, j) => { p.classList.toggle("sel", i === j); p.querySelector(".pick").setAttribute("aria-pressed", i === j); });
+        row.querySelector("h3 small").textContent = it.options[i].price;
+        paintBudget();
+      }));
+      row.querySelectorAll(".pimg img").forEach((im) => im.addEventListener("error", () => { im.hidden = true; im.nextElementSibling.hidden = false; }));
+      host.appendChild(row);
     });
-
-    const ex = document.getElementById("extras");
-    ex.innerHTML = `<summary>Tappeti e quadri, facoltativi <span>fuori dal totale</span></summary><div class="more-body">
-      ${(DATA.optionalExtras || []).map((it) => `<article class="item"><h3>${esc(it.name)}</h3><p class="item-spec">Forse da portare da casa.</p><div class="opts">
-        ${it.options.map((o) => `<div class="opt"><div class="opt-pick" style="cursor:default"><span class="opt-txt"><span class="opt-line"><span class="opt-store">${esc(o.store)}</span><span class="opt-price">${esc(o.price)}</span></span><span class="opt-label">${esc(o.label)}</span></span></div>
-        <a class="opt-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${ICON.open}Apri</a></div>`).join("")}</div></article>`).join("")}</div>`;
-    const dl = document.getElementById("delivery");
-    dl.innerHTML = `<summary>Consegna e montaggio <span>${formatEUR(DATA.meta.servicesTotal || 0)} nel totale</span></summary><div class="more-body">
-      <p class="item-spec">4° piano con ascensore. Stima per consegna al piano, montaggio e artigiani.</p>
-      ${(DATA.deliveryGuide || []).map((g) => `<div class="vendor"><div><b>${esc(g.vendor)}</b><p>${esc(g.summary)}</p></div><a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Apri ↗</a></div>`).join("")}</div>`;
     paintBudget();
-    if (!desktop.matches) watchJump();
+  }
+  function renderMore() {
+    const ex = document.getElementById("extras");
+    ex.innerHTML = `<summary>Tappeti e quadri</summary><div class="cards" style="margin-bottom:16px">${(DATA.optionalExtras || []).flatMap((it) => it.options.map((o) => card(it, o, 0, false).replace(/<button[^>]*class="pick"[^>]*><\/button>/, ""))).join("")}</div>`;
+    ex.querySelectorAll(".pimg img").forEach((im) => im.addEventListener("error", () => { im.hidden = true; im.nextElementSibling.hidden = false; }));
+    const dl = document.getElementById("delivery");
+    dl.innerHTML = `<summary>Consegna e montaggio · ${formatEUR(DATA.meta.servicesTotal || 0)}</summary><div style="padding-bottom:16px">${(DATA.deliveryGuide || []).map((g) =>
+      `<p style="margin:0 0 10px"><a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--accent);text-decoration:none">${esc(g.vendor)} ↗</a><br><span style="color:var(--muted);font-size:15px">${esc(g.summary)}</span></p>`).join("")}</div>`;
   }
 
-  let jumpObs = null;
-  function watchJump() {
-    if (jumpObs) jumpObs.disconnect();
-    if (!("IntersectionObserver" in window)) return;
-    jumpObs = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const k = e.target.id.replace("buy-", "");
-        document.querySelectorAll("#room-jump a").forEach((a) => {
-          const on = a.dataset.k === k;
-          a.classList.toggle("on", on);
-          if (on) a.scrollIntoView({ inline: "center", block: "nearest" });
-        });
-      });
-    }, { rootMargin: "-130px 0px -60% 0px" });
-    document.querySelectorAll(".shop-room").forEach((s) => jumpObs.observe(s));
-  }
-
-  // ---- Visore a schermo intero ----
-  const viewer = document.getElementById("viewer");
-  const vImg = document.getElementById("viewer-img");
+  // ---- visore ----
+  const viewer = document.getElementById("viewer"), vImg = document.getElementById("viewer-img");
   let vList = [], vI = 0, vTitle = "", vFocus = null;
   function paintViewer() {
     const [s, c] = vList[vI];
     vImg.src = imgSrc(s); vImg.alt = c;
     document.getElementById("viewer-title").textContent = vTitle;
-    document.getElementById("viewer-count").textContent = vList.length > 1 ? `${vI + 1} di ${vList.length}` : "";
+    document.getElementById("viewer-count").textContent = vList.length > 1 ? `${vI + 1} / ${vList.length}` : "";
     document.getElementById("viewer-cap").textContent = c;
     document.getElementById("viewer-prev").hidden = vList.length < 2;
     document.getElementById("viewer-next").hidden = vList.length < 2;
   }
-  function openViewer(list, i, title) {
-    vList = list; vI = i || 0; vTitle = title || ""; vFocus = document.activeElement;
-    paintViewer(); viewer.hidden = false; document.body.style.overflow = "hidden";
-    document.getElementById("viewer-close").focus();
-  }
+  function openViewer(list, i, title) { vList = list; vI = i || 0; vTitle = title || ""; vFocus = document.activeElement; paintViewer(); viewer.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("viewer-close").focus(); }
   function closeViewer() { viewer.hidden = true; document.body.style.overflow = ""; if (vFocus) vFocus.focus(); }
   const stepViewer = (d) => { vI = (vI + d + vList.length) % vList.length; paintViewer(); };
   document.getElementById("viewer-close").addEventListener("click", closeViewer);
@@ -1597,39 +1565,42 @@ window.CASA_DATA = {
   stage.addEventListener("touchstart", (e) => { vx = e.touches[0].clientX; vy = e.touches[0].clientY; }, { passive: true });
   stage.addEventListener("touchend", (e) => {
     const dx = e.changedTouches[0].clientX - vx, dy = e.changedTouches[0].clientY - vy;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) stepViewer(dx < 0 ? 1 : -1);
-    else if (dy > 90) closeViewer();
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) stepViewer(dx < 0 ? 1 : -1); else if (dy > 90) closeViewer();
   }, { passive: true });
   document.addEventListener("keydown", (e) => {
-    if (!viewer.hidden) {
-      if (e.key === "Escape") closeViewer();
-      if (e.key === "ArrowLeft") stepViewer(-1);
-      if (e.key === "ArrowRight") stepViewer(1);
-    } else if (e.key === "Escape" && state.room) closeRoom();
+    if (!viewer.hidden) { if (e.key === "Escape") closeViewer(); if (e.key === "ArrowLeft") stepViewer(-1); if (e.key === "ArrowRight") stepViewer(1); }
+    else if (e.key === "Escape" && !sheet.hidden) closeRoom();
   });
 
-  // ---- Schede e indirizzi (#casa, #pianta-salone, #acquisti-cucina) ----
+  // ---- pagine (#galleria, #planimetria, #acquisti-cucina) ----
   function route() {
-    const [tab, sub] = (location.hash.replace("#", "") || "casa").split("-");
-    const t = ["casa", "pianta", "acquisti"].includes(tab) ? tab : "casa";
-    const switched = t !== state.tab;
-    state.tab = t;
+    const [tab, sub] = (location.hash.replace("#", "") || "galleria").split("-");
+    const t = ["galleria", "planimetria", "acquisti"].includes(tab) ? tab : "galleria";
+    if (!viewer.hidden) closeViewer();
+    if (!sheet.hidden) { sheet.classList.remove("open"); scrim.classList.remove("open"); sheet.hidden = true; scrim.hidden = true; }
     document.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== t; });
     document.querySelectorAll("[data-tab]").forEach((a) => { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    if (!viewer.hidden) closeViewer();
-    if (!sheet.hidden) { state.room = null; sheet.classList.remove("open"); scrim.classList.remove("open"); sheet.hidden = true; scrim.hidden = true; }
-    if (t === "pianta" && sub) { openRoom(sub); window.scrollTo(0, 0); return; }
-    if (t === "acquisti" && sub) {
-      const el = document.getElementById("buy-" + sub);
-      if (el) { requestAnimationFrame(() => el.scrollIntoView({ behavior: switched ? "auto" : "smooth", block: "start" })); return; }
-    }
+    if (t === "acquisti") { if (sub && byKey(sub)) state.sRoom = sub; renderShop(); }
+    state.tab = t;
     window.scrollTo(0, 0);
   }
 
+  function heroPicker() {
+    if (!window.CASA_PREVIEW) return;
+    const bar = document.createElement("div");
+    bar.className = "hero-pick";
+    const paint = () => {
+      bar.innerHTML = `<span>Testata</span>${[1, 2, 3].map((n) => `<button type="button" aria-pressed="${state.hero === n}">${["Mosaico", "Carosello", "Copertina"][n - 1]}</button>`).join("")}`;
+      bar.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => { window.setHero(i + 1); }));
+    };
+    window.setHero = (n) => { state.hero = n; renderHero(); paint(); location.hash = "galleria"; window.scrollTo(0, 0); };
+    paint();
+    document.body.appendChild(bar);
+    window.addEventListener("hashchange", () => { bar.hidden = !(location.hash === "" || location.hash === "#galleria"); });
+  }
+
   function initApp() {
-    const steps = [paintAB, renderCasa, paintPlan, renderShop];
-    steps.forEach((fn) => { try { fn(); } catch (err) { console.error("Init error in", fn.name, err); } });
-    state.tab = null;
+    [renderHero, renderGallery, renderPlans, renderMore, paintBudget, heroPicker].forEach((fn) => { try { fn(); } catch (err) { console.error("Init error in", fn.name, err); } });
     window.addEventListener("hashchange", route);
     route();
   }
