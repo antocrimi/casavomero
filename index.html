@@ -239,30 +239,29 @@ button, input { font-family: inherit; }
 
 /* =================== APP (Galleria · Planimetria · Acquisti) =================== */
 body { font-size: 17px; }
-.app-header {
-  position: sticky; top: 0; z-index: 40;
-  background: rgba(255, 255, 255, 0.95);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 1px solid var(--border);
+.app-header { position: fixed; top: 0; left: 0; right: 0; z-index: 40; pointer-events: none; }
+.app-header-in {
+  pointer-events: auto; max-width: 1400px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 10px; min-height: 60px;
+  transition: background .25s, box-shadow .25s, margin .25s, border-radius .25s, max-width .25s;
 }
-.app-header-in { max-width: 1400px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; min-height: 60px; }
-.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 18px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+.app-header.float .app-header-in {
+  margin: 8px auto 0; max-width: min(1400px, calc(100% - 16px)); min-height: 56px; padding: 6px 8px 6px 14px;
+  background: rgba(255, 255, 255, 0.9); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px);
+  border-radius: 18px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 18px; text-decoration: none; color: var(--ink); flex-shrink: 0; transition: color .25s; }
 .brand svg { width: 18px; height: 24px; flex-shrink: 0; }
-.brand span { display: none; }
-.nav { display: flex; gap: 4px; margin: 0 auto; }
-.nav a { display: flex; align-items: center; justify-content: center; gap: 8px; width: 52px; height: 44px; border-radius: 12px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 16px; }
+.brand svg path { transition: fill .25s; }
+.nav { display: flex; gap: 2px; margin-left: auto; }
+.nav a { display: flex; align-items: center; justify-content: center; gap: 8px; width: 48px; height: 44px; border-radius: 12px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 16px; transition: color .25s, background .25s; }
 .nav a svg { width: 24px; height: 24px; flex-shrink: 0; }
 .nav a span { display: none; }
 .nav a[aria-current="page"] { color: var(--accent); background: var(--surface-warm); }
-.budget-chip {
-  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
-  border: 1px solid var(--border-strong); background: #fff; border-radius: 999px;
-  padding: 7px 11px 7px 9px; font-size: 14px; color: var(--ink); text-decoration: none; white-space: nowrap;
-}
-.budget-chip b { font-weight: 700; }
-.budget-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage-ink); }
-.budget-chip.is-over .dot { background: #c0392b; }
-.budget-chip .of { color: var(--muted); }
+.app-header.on-photo .brand, .app-header.on-photo .nav a { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+.app-header.on-photo .brand svg path { fill: #fff; }
+.app-header.on-photo .nav a svg { filter: drop-shadow(0 1px 6px rgba(0,0,0,.35)); }
+.app-header.on-photo .nav a[aria-current="page"] { background: rgba(255,255,255,.2); color: #fff; }
+main { padding-top: 76px; }
 
 .page { max-width: 1400px; margin: 0 auto; padding: 0 16px 80px; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 14px; }
@@ -271,17 +270,6 @@ body { font-size: 17px; }
 .icon-text svg { width: 20px; height: 20px; flex-shrink: 0; }
 .icon-text.round { width: 44px; padding: 0; justify-content: center; }
 
-/* ---------- Hero 1 · Mosaico ---------- */
-.hero { margin-top: 16px; position: relative; }
-.mosaic { position: relative; border-radius: var(--radius-lg); overflow: hidden; }
-.mosaic-grid { display: grid; gap: 8px; }
-.mosaic-grid button { border: 0; padding: 0; background: var(--surface); cursor: zoom-in; overflow: hidden; }
-.mosaic-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-@media (hover: hover) { .mosaic-grid button:hover img { transform: scale(1.03); } }
-.mosaic-grid button:not(:first-child) { display: none; }
-.mosaic-grid button:first-child { aspect-ratio: 4 / 3; }
-.hero-all { position: absolute; right: 14px; bottom: 14px; background: #fff; border: 1px solid rgba(0,0,0,.15); box-shadow: 0 2px 10px rgba(0,0,0,.12); }
-.hero-count { position: absolute; right: 12px; top: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
 .hero-title { margin: 14px 2px 0; }
 .hero-title h1 { font-size: 26px; margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
 .hero-title p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
@@ -297,25 +285,19 @@ body { font-size: 17px; }
 .car-arrow.prev { left: 12px; } .car-arrow.next { right: 12px; }
 .car-count { position: absolute; right: 12px; top: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
 .car-cap { position: absolute; left: 12px; bottom: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: 14px; font-weight: 600; padding: 5px 11px; border-radius: 999px; pointer-events: none; }
-.thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 8px; scrollbar-width: none; padding-bottom: 2px; }
-.thumbs::-webkit-scrollbar { display: none; }
-.thumbs button { flex: 0 0 auto; width: 76px; height: 56px; border-radius: 10px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; opacity: .6; background: var(--surface); }
-.thumbs button.on { border-color: var(--ink); opacity: 1; }
-.thumbs img { width: 100%; height: 100%; object-fit: cover; }
-
 /* ---------- Hero 3 · Copertina ---------- */
-.cover { position: relative; margin: 0 -16px; height: calc(100svh - 61px); min-height: 460px; max-height: 900px; overflow: hidden; background: #222; color: #fff; }
+.cover { position: relative; margin: -76px -16px 0; height: 100svh; min-height: 480px; max-height: 1000px; overflow: hidden; background: #222; color: #fff; }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
 .cover img.on { opacity: 1; animation: kb 9s ease-out both; }
 @keyframes kb { from { transform: scale(1.07); } to { transform: scale(1); } }
-.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.62) 100%); pointer-events: none; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.38) 0, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 50%, rgba(0,0,0,.62) 100%); pointer-events: none; z-index: 1; }
 .cover-text { position: absolute; left: 20px; right: 20px; bottom: 28px; z-index: 2; }
 .cover-text h1 { font-size: clamp(34px, 6vw, 72px); line-height: 1.02; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
 .cover-text p { margin: 8px 0 0; font-size: 17px; opacity: .92; }
 .cover-dots { display: flex; gap: 6px; margin-top: 16px; }
 .cover-dots i { width: 22px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.45); }
 .cover-dots i.on { background: #fff; }
-.cover .hero-all { top: 16px; bottom: auto; right: 16px; z-index: 3; }
+.cover .hero-all { display: none; z-index: 3; }
 
 /* ---------- Galleria ---------- */
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 14px; padding: 2px 16px; }
@@ -330,6 +312,16 @@ body { font-size: 17px; }
 .grid .ph img { width: 100%; height: 100%; object-fit: cover; }
 .grid .lb { display: block; font-weight: 600; font-size: 16px; margin-top: 8px; }
 .grid .lb small { font-weight: 500; color: var(--muted); font-size: 14px; margin-left: 6px; }
+
+/* ---------- Palette ---------- */
+.pal-hero { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); }
+.pal-hero button, .pal-walls button { border: 0; padding: 0; width: 100%; height: 100%; background: none; cursor: zoom-in; display: block; }
+.pal-hero img, .pal-walls img { width: 100%; height: 100%; object-fit: cover; }
+.pal-walls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.pal-walls > div { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--surface); }
+.pal-empty { width: 100%; height: 100%; display: grid; place-items: center; color: #b8afa7; background: repeating-linear-gradient(135deg, #f6f3ef 0 14px, #f1ece6 14px 28px); }
+.pal-empty svg { width: 34px; height: 34px; }
+.pal-walls .pal-empty svg { width: 22px; height: 22px; }
 
 /* ---------- Planimetria ---------- */
 .plans { display: grid; gap: 26px; }
@@ -364,8 +356,8 @@ body { font-size: 17px; }
 .sheet .btn-primary { width: 100%; min-height: 52px; font-size: 16px; }
 
 /* ---------- Acquisti ---------- */
-.budget { display: flex; align-items: center; gap: 14px; margin: 22px 0 14px; }
-.budget-num { font-size: 22px; font-weight: 700; white-space: nowrap; }
+.budget { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--border); }
+.budget-num { font-size: 17px; font-weight: 700; white-space: nowrap; }
 .budget-num small { font-size: 15px; font-weight: 500; color: var(--muted); }
 .meter { flex: 1; height: 10px; background: var(--surface); border-radius: 999px; overflow: hidden; min-width: 60px; }
 .meter i { display: block; height: 100%; background: var(--sage-ink); border-radius: 999px; transition: width .3s, background .3s; }
@@ -374,7 +366,6 @@ body { font-size: 17px; }
 .shop-hero { margin-bottom: 18px; }
 .item-row { margin: 0 0 22px; }
 .item-row h3 { font-size: 18px; margin: 0 0 10px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.item-row h3 small { font-size: 15px; font-weight: 700; color: var(--ink); }
 .cards { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 4px; }
 .cards::-webkit-scrollbar { display: none; }
 .pcard { position: relative; flex: 0 0 168px; min-width: 0; border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; background: #fff; scroll-snap-align: start; display: flex; flex-direction: column; }
@@ -413,33 +404,23 @@ details.more[open] summary::after { content: "−"; }
 .viewer-nav.prev { left: 12px; } .viewer-nav.next { right: 12px; }
 .viewer-cap { padding: 10px 18px calc(16px + env(safe-area-inset-bottom)); font-size: 15px; text-align: center; color: #ddd; min-height: 2.6em; margin: 0; }
 
-/* anteprima: scelta della testata */
-.hero-pick { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 70; display: flex; gap: 4px; background: rgba(20,20,20,.88); color: #fff; padding: 5px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.25); font-size: 14px; align-items: center; }
-.hero-pick span { padding: 0 8px 0 10px; opacity: .8; }
-.hero-pick button { border: 0; background: transparent; color: #fff; font-weight: 600; padding: 8px 12px; border-radius: 999px; cursor: pointer; font-size: 14px; }
-.hero-pick button[aria-pressed="true"] { background: #fff; color: #111; }
-
 /* ---------- Desktop ---------- */
 @media (min-width: 900px) {
-  .app-header-in { padding: 8px 28px; }
-  .brand span { display: inline; }
+  .app-header-in { padding: 10px 28px; }
   .nav a { width: auto; padding: 0 16px; }
   .nav a span { display: inline; }
   .page { padding: 0 28px 80px; }
   .page-head h1, .page-head h2 { font-size: 32px; }
-  .mosaic-grid { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; height: min(62vh, 560px); }
-  .mosaic-grid button:first-child { grid-row: span 2; aspect-ratio: auto; }
-  .mosaic-grid button:not(:first-child) { display: block; }
-  .mosaic .hero-count { display: none; }
   .hero-title h1 { font-size: 34px; }
   .carousel .car-track > button { aspect-ratio: 16 / 8; }
-  .thumbs button { width: 104px; height: 72px; }
-  .cover { margin: 0 -28px; }
+  .cover { margin: -76px -28px 0; }
   .cover-text { left: 48px; bottom: 48px; }
-  .cover .hero-all { right: 48px; bottom: 48px; top: auto; }
+  .cover .hero-all { display: inline-flex; right: 48px; bottom: 48px; top: auto; }
   .chips { margin: 0 0 16px; padding: 2px 0; flex-wrap: wrap; }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; overflow: visible; }
   .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .pal-hero { aspect-ratio: 16 / 7; }
+  .pal-walls { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
   .sheet { left: 50%; right: auto; bottom: auto; top: 50%; width: 560px; border-radius: 22px; transform: translate(-50%, -46%); opacity: 0; transition: opacity .2s, transform .2s; padding: 18px 20px 20px; }
   .sheet.open { transform: translate(-50%, -50%); opacity: 1; }
   .sheet-grab { display: none; }
@@ -449,7 +430,7 @@ details.more[open] summary::after { content: "−"; }
   .budget { max-width: 640px; }
 }
 @media (prefers-reduced-motion: reduce) { .sheet, .scrim, .meter i, .cover img { transition: none; animation: none; } }
-@media print { .app-header, .hero-pick, .pick, .gcard { display: none !important; } }
+@media print { .app-header, .pick, .gcard { display: none !important; } }
   </style>
 </head>
 <body>
@@ -501,7 +482,6 @@ details.more[open] summary::after { content: "−"; }
           <a href="#planimetria" data-tab="planimetria" aria-label="Planimetria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h7v9M14 3v8h7"/></svg><span>Planimetria</span></a>
           <a href="#acquisti" data-tab="acquisti" aria-label="Acquisti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Acquisti</span></a>
         </nav>
-        <a class="budget-chip" id="budget-chip" href="#acquisti"><span class="dot"></span><b id="chip-total">€0</b><span class="of">/ 10.000</span></a>
       </div>
     </header>
 
@@ -514,6 +494,9 @@ details.more[open] summary::after { content: "−"; }
         </div>
         <div class="chips" id="g-chips" role="group" aria-label="Filtra per stanza"></div>
         <div class="grid" id="g-grid"></div>
+        <div class="page-head"><h2>Palette</h2></div>
+        <div class="chips" id="p-chips" role="group" aria-label="Scegli la palette"></div>
+        <div id="palette"></div>
       </section>
 
       <section class="page" data-panel="planimetria" aria-label="Planimetria" hidden>
@@ -522,11 +505,11 @@ details.more[open] summary::after { content: "−"; }
       </section>
 
       <section class="page" data-panel="acquisti" aria-label="Acquisti" hidden>
-        <div class="budget" id="budget"></div>
-        <div class="chips" id="s-chips" role="group" aria-label="Scegli la stanza"></div>
+        <div class="chips" id="s-chips" role="group" aria-label="Scegli la stanza" style="margin-top:14px"></div>
         <div id="shop"></div>
         <details class="more" id="extras"></details>
         <details class="more" id="delivery"></details>
+        <div class="budget" id="budget"></div>
       </section>
     </main>
   </div>
@@ -1260,7 +1243,7 @@ window.CASA_DATA = {
   };
   const gShop = (q) => "https://www.google.com/search?tbm=shop&hl=it&gl=it&q=" + encodeURIComponent(q);
 
-  // Product photos, as published by each shop (La Redoute, Kave Home and Maisons du Monde: not collected yet).
+  // Product photos, as published by each shop (La Redoute not collected: its site asks for a human check).
   const IK = "https://www.ikea.com/it/it/images/products/", SH = "https://cdn.shopify.com/s/files/1/0613/3107/9307/files/";
   const PIMG = {
     "besta-mobili-con-cassetti": IK + "besta-mobili-con-cassetti-marrone-nero-lappviken-stubbarp-marrone-effetto-noce__1603553_pe1044246_s5.jpg?f=s",
@@ -1286,6 +1269,12 @@ window.CASA_DATA = {
     "studio-sensea-2-ante": "https://media.adeo.com/media/3744913/media.png",
     "homcom-mobile-lavatrice": "https://media.adeo.com/mkp/4db0b6a5a8ef977d84553730db11df71/media.jpg",
     "pola-twin": "https://media.adeo.com/mkp/ec2b9947f27dc34ce5344342ad869134/media.jpg",
+    "anley-3-posti": "https://d.media.kavehome.com/image/upload/w_400/v1709578589/products/S82961AU12_1V01.jpg",
+    "elan-impiallacciatura": "https://d.media.kavehome.com/image/upload/w_400/v1714717380/products/T0200004MM41_1V01.jpg",
+    "narevi-in-impiallacciatura": "https://d.media.kavehome.com/image/upload/w_400/v1785225241/products/T00600MO09_1V01.jpg",
+    "klis-white-linen": "https://d.media.kavehome.com/image/upload/w_400/v1739878085/products/D0700226JJ33_1V01.jpg",
+    "noce-lisa-M23100258": "https://medias.maisonsdumonde.com/images/ar_1:1,c_pad,f_auto,q_auto,w_425/v1/mkp/M23100258_1/tavolo-da-pranzo-ovale-allungabile-da-6-a-8-posti-noce.jpg",
+    "faggio-scuro-nebi-253770": "https://medias.maisonsdumonde.com/images/ar_1:1,c_fill,f_auto,q_auto,w_425/v1/img/253770/poltrona-a-tre-gambe-in-tessuto-grigio-chiaro-tramato-e-legno-massello-di-faggio-scuro.jpg",
     "noce-maya-con-maniglia-oro": "https://assets.deghi.it/_p/aft/webp/900/237072/mobile-bagno-sospeso-80-cm-2-cassetti-noce-maya-con-maniglia-oro-e-lavabo-pulia-1.webp"
   };
   const photoOf = (url) => { const k = Object.keys(PIMG).find((k) => url.includes(k)); return k ? PIMG[k] : ""; };
@@ -1304,7 +1293,7 @@ window.CASA_DATA = {
   const roomSum = (r) => itemsOfRoom(r).reduce((s, it) => s + priceOf(it.options[chosen(it)]), 0);
   const goodsSum = () => ROOMS.reduce((s, r) => s + roomSum(r), 0);
 
-  const state = { tab: null, gFilter: "all", sRoom: "salone", hero: 1 };
+  const state = { tab: null, gFilter: "all", sRoom: "salone" };
 
   // ---- carosello (stessa navigazione ovunque) ----
   function carousel(list, title, opts = {}) {
@@ -1347,41 +1336,39 @@ window.CASA_DATA = {
   function renderHero() {
     const box = document.getElementById("hero");
     clearInterval(coverTimer);
-    box.innerHTML = "";
     const all = galleryAll().map((g) => [g.s, g.room + (g.tag ? " · " + g.tag : "")]);
-    const allBtn = `<button type="button" class="icon-text hero-all" data-all>${ICON.grid}Tutte le foto</button>`;
-    if (state.hero === 1) {
-      box.innerHTML = `<div class="mosaic"><div class="mosaic-grid">${HERO_SHOTS.slice(0, 5).map(([s, c], i) =>
-        `<button type="button" data-i="${i}" aria-label="${c}"><img src="${imgSrc(s)}" alt="${c}" decoding="async" /></button>`).join("")}</div>
-        <span class="hero-count">${all.length} foto</span>${allBtn}</div>
-        <div class="hero-title"><h1>Via Santo Stefano 23</h1><p>${META}</p></div>`;
-      box.querySelectorAll(".mosaic-grid button").forEach((b) => b.addEventListener("click", () => openViewer(HERO_SHOTS, +b.dataset.i, "Via Santo Stefano 23")));
-    } else if (state.hero === 2) {
-      const car = carousel(HERO_SHOTS, "Via Santo Stefano 23", { caption: true });
-      box.appendChild(car);
-      const th = document.createElement("div");
-      th.className = "thumbs";
-      th.innerHTML = HERO_SHOTS.map(([s, c], i) => `<button type="button" class="${i ? "" : "on"}" aria-label="${c}"><img src="${imgSrc(s)}" alt="" loading="lazy" /></button>`).join("");
-      th.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => car.go(i)));
-      car.addEventListener("slide", (e) => th.querySelectorAll("button").forEach((b, i) => { b.classList.toggle("on", i === e.detail); if (i === e.detail) b.scrollIntoView({ inline: "nearest", block: "nearest" }); }));
-      box.appendChild(th);
-      const t = document.createElement("div");
-      t.className = "hero-title";
-      t.innerHTML = `<h1>Via Santo Stefano 23</h1><p>${META}</p>`;
-      box.appendChild(t);
-    } else {
-      const shots5 = HERO_SHOTS.slice(0, 5);
-      box.innerHTML = `<div class="cover">${shots5.map(([s, c], i) => `<img src="${imgSrc(s)}" alt="${c}" class="${i ? "" : "on"}" ${i ? 'loading="lazy"' : ""} />`).join("")}
-        <div class="cover-text"><h1>Via Santo Stefano 23</h1><p>${META}</p><div class="cover-dots">${shots5.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div>${allBtn}</div>`;
-      const imgs = box.querySelectorAll(".cover img"), dots = box.querySelectorAll(".cover-dots i");
-      let k = 0;
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) coverTimer = setInterval(() => {
-        imgs[k].classList.remove("on"); dots[k].classList.remove("on");
-        k = (k + 1) % imgs.length; imgs[k].classList.add("on"); dots[k].classList.add("on");
-      }, 5000);
-    }
-    const ab = box.querySelector("[data-all]");
-    if (ab) ab.addEventListener("click", () => openViewer(all, 0, "Tutte le foto"));
+    const shots5 = HERO_SHOTS.slice(0, 5);
+    box.innerHTML = `<div class="cover">${shots5.map(([s, c], i) => `<img src="${imgSrc(s)}" alt="${c}" class="${i ? "" : "on"}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} />`).join("")}
+      <div class="cover-text"><h1>Via Santo Stefano 23</h1><p>${META}</p><div class="cover-dots">${shots5.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div>
+      <button type="button" class="icon-text hero-all" data-all>${ICON.grid}Tutte le foto</button></div>`;
+    const imgs = box.querySelectorAll(".cover img"), dots = box.querySelectorAll(".cover-dots i");
+    let k = 0;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) coverTimer = setInterval(() => {
+      imgs[k].classList.remove("on"); dots[k].classList.remove("on");
+      k = (k + 1) % imgs.length; imgs[k].classList.add("on"); dots[k].classList.add("on");
+    }, 5000);
+    box.querySelector("[data-all]").addEventListener("click", () => openViewer(all, 0, "Tutte le foto"));
+  }
+
+  // Room palettes: two options, each a hero picture plus the same rooms with coloured walls.
+  // Fill hero/walls with image stems (images/<stem>.webp) when the pictures arrive.
+  const PALETTES = [
+    { name: "Palette 1", hero: null, walls: [] },
+    { name: "Palette 2", hero: null, walls: [] }
+  ];
+  let palIdx = 0;
+  const EMPTY = `<div class="pal-empty">${SVG('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>', 1.8)}</div>`;
+  function renderPalette() {
+    const chips = document.getElementById("p-chips");
+    chips.innerHTML = PALETTES.map((p, i) => `<button type="button" aria-pressed="${i === palIdx}">${p.name}</button>`).join("");
+    chips.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => { palIdx = i; renderPalette(); }));
+    const p = PALETTES[palIdx];
+    const walls = p.walls.length ? p.walls : Array.from({ length: 6 }, () => null);
+    const host = document.getElementById("palette");
+    host.innerHTML = `<div class="pal-hero">${p.hero ? `<button type="button" data-v="-1"><img src="${imgSrc(p.hero[0])}" alt="${esc(p.hero[1])}" loading="lazy" /></button>` : EMPTY}</div>
+      <div class="pal-walls">${walls.map((w, i) => `<div>${w ? `<button type="button" data-v="${i}"><img src="${imgSrc(w[0])}" alt="${esc(w[1])}" loading="lazy" /></button>` : EMPTY}</div>`).join("")}</div>`;
+    const list = [p.hero, ...p.walls].filter(Boolean);
+    host.querySelectorAll("button[data-v]").forEach((b) => b.addEventListener("click", () => openViewer(list, +b.dataset.v + 1, p.name)));
   }
 
   function renderGallery() {
@@ -1481,10 +1468,6 @@ window.CASA_DATA = {
     b.classList.toggle("is-over", over);
     b.innerHTML = `<span class="budget-num">${formatEUR(total)} <small>/ ${formatEUR(cap)}</small></span>
       <div class="meter" role="img" aria-label="${over ? "Oltre il tetto" : "Sotto il tetto"}: ${Math.round((total / cap) * 100)}%"><i style="width:${Math.min(100, (total / cap) * 100).toFixed(1)}%"></i></div>`;
-    const chip = document.getElementById("budget-chip");
-    chip.classList.toggle("is-over", over);
-    document.getElementById("chip-total").textContent = formatEUR(total);
-    chip.setAttribute("aria-label", `Totale ${formatEUR(total)} su ${formatEUR(cap)}`);
   }
   const initials = (s) => s.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   function card(it, o, i, sel) {
@@ -1519,13 +1502,12 @@ window.CASA_DATA = {
       const c = chosen(it);
       const row = document.createElement("section");
       row.className = "item-row";
-      row.innerHTML = `<h3>${esc(short)}<small>${esc(it.options[c].price)}</small></h3><div class="cards">${it.options.map((o, i) => card(it, o, i, i === c)).join("")}
+      row.innerHTML = `<h3>${esc(short)}</h3><div class="cards">${it.options.map((o, i) => card(it, o, i, i === c)).join("")}
         <a class="gcard" href="${gShop(q)}" target="_blank" rel="noopener noreferrer">${ICON.search}Altri su Google</a></div>`;
       row.querySelectorAll(".pick").forEach((btn) => btn.addEventListener("click", () => {
         const i = +btn.closest(".pcard").dataset.i;
         choices[it.id] = i; saveChoices();
         row.querySelectorAll(".pcard").forEach((p, j) => { p.classList.toggle("sel", i === j); p.querySelector(".pick").setAttribute("aria-pressed", i === j); });
-        row.querySelector("h3 small").textContent = it.options[i].price;
         paintBudget();
       }));
       row.querySelectorAll(".pimg img").forEach((im) => im.addEventListener("error", () => { im.hidden = true; im.nextElementSibling.hidden = false; }));
@@ -1583,24 +1565,22 @@ window.CASA_DATA = {
     if (t === "acquisti") { if (sub && byKey(sub)) state.sRoom = sub; renderShop(); }
     state.tab = t;
     window.scrollTo(0, 0);
+    paintHeader();
   }
 
-  function heroPicker() {
-    if (!window.CASA_PREVIEW) return;
-    const bar = document.createElement("div");
-    bar.className = "hero-pick";
-    const paint = () => {
-      bar.innerHTML = `<span>Testata</span>${[1, 2, 3].map((n) => `<button type="button" aria-pressed="${state.hero === n}">${["Mosaico", "Carosello", "Copertina"][n - 1]}</button>`).join("")}`;
-      bar.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => { window.setHero(i + 1); }));
-    };
-    window.setHero = (n) => { state.hero = n; renderHero(); paint(); location.hash = "galleria"; window.scrollTo(0, 0); };
-    paint();
-    document.body.appendChild(bar);
-    window.addEventListener("hashchange", () => { bar.hidden = !(location.hash === "" || location.hash === "#galleria"); });
+  // Menu over the cover photo; it floats once the page scrolls (and on the other pages).
+  const header = document.querySelector(".app-header");
+  function paintHeader() {
+    const cover = document.querySelector(".cover");
+    const onPhoto = state.tab === "galleria" && cover && window.scrollY < cover.offsetHeight - 90;
+    header.classList.toggle("on-photo", !!onPhoto);
+    header.classList.toggle("float", !onPhoto);
   }
+  window.addEventListener("scroll", paintHeader, { passive: true });
+  window.addEventListener("resize", paintHeader);
 
   function initApp() {
-    [renderHero, renderGallery, renderPlans, renderMore, paintBudget, heroPicker].forEach((fn) => { try { fn(); } catch (err) { console.error("Init error in", fn.name, err); } });
+    [renderHero, renderGallery, renderPalette, renderPlans, renderMore, paintBudget].forEach((fn) => { try { fn(); } catch (err) { console.error("Init error in", fn.name, err); } });
     window.addEventListener("hashchange", route);
     route();
   }
