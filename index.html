@@ -410,7 +410,7 @@ details.more[open] summary::after { content: "−"; }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; overflow: visible; }
   .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .pal { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-  .pal-walls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .pal-walls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .pal-walls .ph { aspect-ratio: 4 / 5; }
   .sheet { left: 50%; right: auto; bottom: auto; top: 50%; width: 560px; border-radius: 22px; transform: translate(-50%, -46%); opacity: 0; transition: opacity .2s, transform .2s; padding: 18px 20px 20px; }
   .sheet.open { transform: translate(-50%, -50%); opacity: 1; }
@@ -1336,8 +1336,8 @@ window.CASA_DATA = {
 
   // Room palettes: a moodboard per option, then the same rooms with the walls in that palette.
   // Add a room by putting images/palette/<room>-p1.webp / -p2.webp and a line below.
-  const PAL_ROOMS = [["salone", "Salone"], ["camera", "Camera"], ["corridoio", "Corridoio"], ["bagno", "Bagno"]];
-  const PAL_FILES = { 1: ["salone", "camera", "corridoio", "bagno"], 2: ["camera", "corridoio", "bagno"] };
+  const PAL_ROOMS = [["salone", "Salone"], ["living", "Living"], ["camera", "Camera"], ["studio", "Studio"], ["corridoio", "Corridoio"], ["bagno", "Bagno"]];
+  const PAL_FILES = { 1: ["salone", "living", "camera", "studio", "corridoio", "bagno"], 2: ["salone", "living", "camera", "studio", "corridoio", "bagno"] };
   const PALETTES = [1, 2].map((n) => ({
     name: "Palette " + n,
     hero: ["palette/palette" + n, n === 1 ? "Slaked Lime Mid, Rolling Fog, Setting Plaster, Slaked Lime" : "Dimity, Cromarty, French Grey Pale, Pointing"],
