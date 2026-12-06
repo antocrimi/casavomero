@@ -569,7 +569,7 @@ window.CASA_DATA = {
   meta: {
     title: "Via Santo Stefano 23",
     location: "Vomero, Napoli • 4° piano con ascensore",
-    area: "111,63 m² netti",
+    area: "120 m²",
     view: "Vista Capri & Golfo",
     servicesTotal: 1180,
     budgetCap: null
@@ -1617,7 +1617,7 @@ window.CASA_DATA = {
   const galleryEmpty = () => ROOMS.flatMap((r) => todayOf(r, "a").map(([s, c]) => ({ s, c, room: r.key === "camera" || r.key === "living" ? "Camera o Living" : r.name, key: r.key, tag: "oggi" })))
     .filter((x, i, arr) => arr.findIndex((y) => y.s === x.s) === i);
   const HERO_SHOTS = [["r4a-01", "Salone"], ["r1-01", "Camera"], ["r2-01", "Living"], ["r4b-01", "Salone"], ["r3-01", "Studio"], ["r5-02", "Cucina"], ["r6-01", "Bagno"], ["bo-02", "Bagno 2"], ["r8-01", "Corridoio"]];
-  const META = "Vomero, Napoli · 4° piano · 111 m² · vista Capri";
+  const META = "Vomero, Napoli · 4° piano · 120 m² · vista Capri";
   let coverTimer = 0;
   function renderHero() {
     const box = document.getElementById("hero");

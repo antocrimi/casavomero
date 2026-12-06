@@ -2,7 +2,7 @@ window.CASA_DATA = {
   "meta": {
     "title": "Casa Vomero — Via Santo Stefano 23",
     "location": "Vomero, Napoli • 4° piano con ascensore",
-    "area": "111,6 m² netti",
+    "area": "120 m²",
     "view": "Vista Capri & Golfo",
     "budgetCap": 10000,
     "goodsTotal": 8441,
