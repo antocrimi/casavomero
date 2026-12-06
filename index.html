@@ -348,6 +348,7 @@ main { padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
 .plan-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .plan-box { position: relative; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: #fff; }
 .plan-box img { width: 100%; height: auto; }
+.plan-side { display: none; }
 .plan-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .plan-hit { fill: rgba(180, 83, 60, 0); stroke: transparent; stroke-width: 6; cursor: pointer; transition: fill .15s; outline: none; }
 .plan-hit:focus-visible, .plan-hit.on { fill: rgba(180, 83, 60, 0.16); stroke: var(--accent); }
@@ -427,7 +428,11 @@ details.more[open] summary::after { content: "−"; }
   .cover .hero-all { display: inline-flex; right: 48px; bottom: 48px; top: auto; }
   .chips { margin: 0 0 16px; padding: 2px 0; flex-wrap: wrap; }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; overflow: visible; }
-  .plans { max-width: 760px; }
+  .plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: start; }
+  .plan-side { display: block; position: sticky; top: 96px; }
+  .plan-side h3 { font-size: 22px; margin: 0 0 12px; }
+  .plan-side h3 span { color: var(--muted); font-size: 15px; font-weight: 500; margin-left: 8px; }
+  .plan-side .car-track > button { aspect-ratio: 4 / 5; }
   .pal { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
   .pal-walls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .pal-walls .ph { aspect-ratio: 4 / 5; }
@@ -581,7 +586,7 @@ window.CASA_DATA = {
     { id: "salone-pranzo-01", roomId: "salone-pranzo", group: "salone", roomLabel: "Salone Pranzo", title: "Zona pranzo", caption: "Tavolo da sei e lampadario opalino.", file: "images/r4a-01.webp", heroSlot: 0, stem: "r4a-01" },
     { id: "salone-pranzo-02", roomId: "salone-pranzo", group: "salone", roomLabel: "Salone Pranzo", title: "Pranzo e balcone", caption: "Tavolo davanti alla portafinestra.", file: "images/r4a-03.webp", stem: "r4a-03" },
     { id: "cucina-01", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Tavolo compatto", caption: "Due sedie con braccioli, luce calda.", file: "images/r5-02.webp", heroSlot: 3, stem: "r5-02" },
-    { id: "cucina-02", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Colonna e frigorifero", caption: "Dispensa antracite, carrello e frigo.", file: "images/r5-03.webp", stem: "r5-03" },
+    { id: "cucina-02", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Carrello e frigorifero", caption: "Carrello di servizio e frigo.", file: "images/r5-03.webp", stem: "r5-03" },
     { id: "corridoio-01", roomId: "ingresso", group: "ingresso", roomLabel: "Corridoio", title: "Consolle sottile", caption: "Profonda 28 cm, passaggio comodo.", file: "images/r8-01.webp", stem: "r8-01" },
     { id: "bagno-01", roomId: "bagno-principale", group: "bagno-principale", roomLabel: "Bagno Principale", title: "Mobile sospeso", caption: "Lavabo integrato, finitura noce.", file: "images/r6-01.webp", stem: "r6-01" },
     { id: "bagno-02", roomId: "bagno-principale", group: "bagno-principale", roomLabel: "Bagno Principale", title: "Finestra e dettagli", caption: "Piastrelle originali e scaldasalviette.", file: "images/r6-02.webp", stem: "r6-02" },
@@ -634,8 +639,7 @@ window.CASA_DATA = {
           name: "Applique da parete",
           spec: "Ottone e vetro, IP44, luce calda 2700K",
           options: [
-            { store: "Leroy Merlin", label: "Applique Dipsy ottone, paralume trasparente IP44 (Ø 10,8 × 20 cm)", price: "€22,99", url: "https://www.leroymerlin.it/prodotti/applique-dipsy-glamour-ottone-paralume-trasparente-ip44-e14-inspire-92472003.html" },
-            { store: "Leroy Merlin", label: "Applique Tonda bianco IP44 (Ø 18,5 cm)", price: "€6,99", url: "https://www.leroymerlin.it/prodotti/applique-tonda-bianco-ip44-e27-36325730.html" }
+            { store: "Leroy Merlin", label: "Applique Dipsy ottone, paralume trasparente IP44 (Ø 10,8 × 20 cm)", price: "€22,99", url: "https://www.leroymerlin.it/prodotti/applique-dipsy-glamour-ottone-paralume-trasparente-ip44-e14-inspire-92472003.html" }
           ]
         }
       ]
@@ -693,8 +697,6 @@ window.CASA_DATA = {
           priceRange: "€379 – €399",
           matchNote: "Confermata — poltrona lounge compatta",
           options: [
-            { store: "Westwing", label: "Poltrona lounge in bouclé bianco latte / legno scuro Mikkel", price: "€379", url: "https://www.westwing.it/poltroncina-in-boucle-mikkel-158924.html" },
-            { store: "Maisons du Monde", label: "Poltrona tessuto grigio chiaro e legno scuro Nebi", price: "€399", url: "https://www.maisonsdumonde.com/IT/it/p/poltrona-a-tre-gambe-in-tessuto-grigio-chiaro-tramato-e-legno-massello-di-faggio-scuro-nebi-253770.htm" }
           ]
         },
         {
@@ -726,8 +728,7 @@ window.CASA_DATA = {
           matchNote: "Confermata — vetro opalino diffuso",
           options: [
             { store: "At Ease", label: "Lampada a sospensione in vetro Art Déco Hanna (Ø 30 cm)", price: "€108", url: "https://www.ateasehomelife.com/it/products/hanna-art-deco-glass-pendant-light?variant=48519554466113" },
-            { store: "IKEA", label: "MUDDERVERK sospensione ottone / vetro bianco opalino (Ø 29 cm)", price: "€45", url: "https://www.ikea.com/it/it/p/mudderverk-lampada-a-sospensione-ottone-bianco-opalino-vetro-10549409/" },
-            { store: "Westwing", label: "Lampada a sospensione cluster in vetro opale Candela", price: "€179", url: "https://www.westwing.it/opal-glass-cluster-pendant-lamp-candela-en-24wes95127.html" }
+            { store: "IKEA", label: "MUDDERVERK sospensione ottone / vetro bianco opalino (Ø 29 cm)", price: "€45", url: "https://www.ikea.com/it/it/p/mudderverk-lampada-a-sospensione-ottone-bianco-opalino-vetro-10549409/" }
           ]
         },
         {
@@ -735,8 +736,7 @@ window.CASA_DATA = {
           name: "Tende",
           spec: "145×300 cm per finestra, lino velato o semioscurante",
           options: [
-            { store: "IKEA", label: "DYTÅG tenda lino bianco, 2 teli (145×300 cm)", price: "€89,95", url: "https://www.ikea.com/it/it/p/dytag-tenda-2-teli-bianco-con-nastro-arricciatende-20466719/" },
-            { store: "IKEA", label: "MAJGULL tenda semioscurante beige, 2 teli (145×300 cm)", price: "€69,95", url: "https://www.ikea.com/it/it/p/majgull-tenda-semioscurante-2-teli-beige-giallo-con-nastro-arricciatende-70586026/" }
+            { store: "IKEA", label: "DYTÅG tenda lino bianco, 2 teli (145×300 cm)", price: "€89,95", url: "https://www.ikea.com/it/it/p/dytag-tenda-2-teli-bianco-con-nastro-arricciatende-20466719/" }
           ]
         }
       ]
@@ -759,8 +759,7 @@ window.CASA_DATA = {
           priceRange: "€197,50 – €1.007",
           matchNote: "Confermata — nuova madia in noce",
           options: [
-            { store: "IKEA", label: "BESTÅ credenza con cassetti, Lappviken effetto noce / gambe Stubbarp (180×42×74 cm)", price: "€197,50", url: "https://www.ikea.com/it/it/p/besta-mobili-con-cassetti-marrone-nero-lappviken-stubbarp-effetto-noce-s49612211/" },
-            { store: "Westwing", label: "Credenza Wisp quercia scura, frontale imbottito taupe (180×45×75 cm)", price: "€939", url: "https://www.westwing.it/fsc-wisp-sideboard-180x45x75cm-brown-en-25wes25432.html" }
+            { store: "IKEA", label: "BESTÅ credenza con cassetti, Lappviken effetto noce / gambe Stubbarp (180×42×74 cm)", price: "€197,50", url: "https://www.ikea.com/it/it/p/besta-mobili-con-cassetti-marrone-nero-lappviken-stubbarp-effetto-noce-s49612211/" }
           ]
         },
         {
@@ -770,7 +769,6 @@ window.CASA_DATA = {
           priceRange: "€377,99 – €1.349",
           matchNote: "Confermata — finitura noce caldo",
           options: [
-            { store: "Maisons du Monde", label: "Tavolo ovale allungabile Lisa finitura noce, 6–8 posti (160–210×90 cm)", price: "€377,99", url: "https://www.maisonsdumonde.com/IT/it/p/tavolo-da-pranzo-ovale-allungabile-da-6-a-8-posti-noce-lisa-M23100258.htm" },
             { store: "Kave Home", label: "Tavolo allungabile Narevi finitura noce (130–190×80 cm)", price: "€699", url: "https://kavehome.com/it/it/p/tavolo-allungabile-narevi-in-impiallacciatura-di-rovere-con-finitura-noce-130-190-x-80-cm" },
             { store: "Kave Home", label: "Tavolo allungabile Elan in noce (200×100 cm)", price: "€1.349", url: "https://kavehome.com/it/it/p/tavolo-allungabile-elan-impiallacciatura-e-legno-massiccio-in-noce-200260x100cm" }
           ]
@@ -784,7 +782,7 @@ window.CASA_DATA = {
           options: [
             { store: "Westwing", label: "Sedia imbottita con braccioli Felicia beige chiaro, metallo marrone scuro (€169 cad. × 6)", price: "€1.014", url: "https://www.westwing.it/felicia-with-armrests-ote-top-120-ral-8025-metal-color-en-25wes39901.html" },
             { store: "Westwing", label: "Sedia con braccioli in bouclé Celia (€199 cad. × 6)", price: "€1.194", url: "https://www.westwing.it/poltrona-con-braccioli-celia-di-design-moderno-118381.html" },
-            { store: "Westwing", label: "Sedia con braccioli bouclé Nik verde salvia, quercia (€219 cad. × 6)", price: "€1.314", url: "https://www.westwing.it/sedia-con-braccioli-con-rivestimento-boucle-nik-164180.html" },
+            { store: "Westwing", label: "Sedia imbottita con braccioli Nik bianco latte, rovere scuro (€219 cad. × 6)", price: "€1.314", url: "https://www.westwing.it/sedia-con-braccioli-con-imbottitura-nik-164176.html" },
             { store: "Westwing", label: "Sedia imbottita con braccioli Sissi bianco crema, quercia chiara (€299 cad. × 6)", price: "€1.794", url: "https://www.westwing.it/sedia-con-braccioli-con-imbottitura-sissi-142842.html" }
           ]
         },
@@ -797,9 +795,7 @@ window.CASA_DATA = {
           options: [
             { store: "lampade.it", label: "Lampada a sospensione Lindby Isamer opalino/ottone (130 cm)", price: "€168,90", url: "https://www.lampade.it/p/lampada-a-sospensione-lindby-isamer-opalino-ottone-lunghezza-130-cm-10058017.html" },
             { store: "Beliani", label: "Lampada a sospensione 7 luci Karla metallo oro (109×122 cm)", price: "prezzo sul sito", url: "https://www.beliani.it/lampada-a-sospensione-a-7-luci-metallo-oro-karla.html" },
-            { store: "Westwing", label: "Lampada a sospensione cluster in vetro opale Candela", price: "€179", url: "https://www.westwing.it/opal-glass-cluster-pendant-lamp-candela-en-24wes95127.html" },
-            { store: "Westwing", label: "Lampada a sospensione grande con sfere in vetro opale Grover", price: "€249", url: "https://www.westwing.it/lampada-a-sospensione-con-sfere-di-vetro-grover-113349.html" },
-            { store: "Westwing", label: "Lampadario grande a sfere di vetro Carey (Ø 61 cm)", price: "€489", url: "https://www.westwing.it/en/large-glass-ball-pendant-lamp-carey-en-23wes35189.html" }
+            { store: "Westwing", label: "Lampada a sospensione cluster in vetro opale Candela", price: "€179", url: "https://www.westwing.it/opal-glass-cluster-pendant-lamp-candela-en-24wes95127.html" }
           ]
         }
       ]
@@ -812,25 +808,14 @@ window.CASA_DATA = {
       dims: "Impianti fissi bloccati • Parete 1,98 m libera",
       exposure: "Est-Nord-Est • Luce Mattutina",
       sunNote: "Parete da 1,98 m con porta scorrevole interna libera sul binario per non ostacolare l'apertura.",
-      description: "Colonna dispensa antracite opaco accanto al frigorifero e 2 sedie con braccioli per il tavolo compatto (consigliati feltrini scorrevoli sul pavimento).",
+      description: "2 sedie con braccioli per il tavolo compatto (consigliati feltrini scorrevoli sul pavimento).",
       alreadyOwned: ["Frigorifero (F), forno (O), piano cottura, lavello e basi/pensili esistenti"],
       items: [
-        {
-          id: "cucina-colonna",
-          name: "Colonna dispensa antracite opaco",
-          spec: "Accanto al frigorifero • lasciare libero lo scorrimento della porta",
-          priceRange: "€379",
-          matchNote: "Confermata — METOD / UPPLÖV antracite opaco",
-          options: [
-            { store: "IKEA", label: "METOD mobile alto con cestelli dispensa UPPLÖV antracite opaco", price: "€379", url: "https://www.ikea.com/it/it/p/metod-mobile-alto-con-cestelli-dispensa-nero-grigio-upploev-antracite-opaco-s39588235/" }
-          ]
-        },
         {
           id: "cucina-tavolo",
           name: "Tavolo compatto",
           spec: "Allungabile 80/120 × 70 cm, per 2 persone",
           options: [
-            { store: "IKEA", label: "TONSTAD tavolo allungabile impiallacciatura di rovere (80/120×70 cm)", price: "€209", url: "https://www.ikea.com/it/it/p/tonstad-tavolo-allungabile-impiallacciatura-di-rovere-10562504/" }
           ]
         },
         {
@@ -841,9 +826,7 @@ window.CASA_DATA = {
           matchNote: "Confermata — 2 sedie con braccioli",
           options: [
             { store: "Westwing", label: "Sedia imbottita con braccioli Nik bianco latte, rovere scuro (€219 cad. × 2)", price: "€438", url: "https://www.westwing.it/sedia-con-braccioli-con-imbottitura-nik-164176.html" },
-            { store: "Westwing", label: "Sedia imbottita con braccioli Gali bianco latte, legno scuro (€299 cad. × 2)", price: "€598", url: "https://www.westwing.it/poltrona-con-braccioli-con-seduta-imbottita-gali-156718.html" },
-            { store: "Westwing", label: "Sedia con braccioli in bouclé Celia (€199 cad. × 2)", price: "€398", url: "https://www.westwing.it/poltrona-con-braccioli-celia-di-design-moderno-118381.html" },
-            { store: "Westwing", label: "Sedia imbottita con braccioli Sissi bianco crema, quercia chiara (€299 cad. × 2)", price: "€598", url: "https://www.westwing.it/sedia-con-braccioli-con-imbottitura-sissi-142842.html" }
+            { store: "Westwing", label: "Sedia imbottita con braccioli Gali bianco latte, legno scuro (€299 cad. × 2)", price: "€598", url: "https://www.westwing.it/poltrona-con-braccioli-con-seduta-imbottita-gali-156718.html" }
           ]
         },
         {
@@ -894,8 +877,6 @@ window.CASA_DATA = {
           name: "Specchio",
           spec: "Forma organica, cornice noce, ~45–60 cm di larghezza",
           options: [
-            { store: "Westwing", label: "Specchio organico Irina marrone (45×65 cm)", price: "€149", url: "https://www.westwing.it/irina-mirror-brown-l65-x-w45-cm-en-25wes31896.html" },
-            { store: "Westwing", label: "Specchio organico Irina marrone (60×86 cm)", price: "€199", url: "https://www.westwing.it/irina-mirror-brown-l86-x-w60-cm-en-25wes91512.html" }
           ]
         },
         {
@@ -903,8 +884,7 @@ window.CASA_DATA = {
           name: "Applique bagno",
           spec: "IP44 sopra lo specchio, luce calda",
           options: [
-            { store: "Leroy Merlin", label: "Applique Dipsy ottone, paralume trasparente IP44 (Ø 10,8 × 20 cm)", price: "€22,99", url: "https://www.leroymerlin.it/prodotti/applique-dipsy-glamour-ottone-paralume-trasparente-ip44-e14-inspire-92472003.html" },
-            { store: "Leroy Merlin", label: "Applique Tonda bianco IP44 (Ø 18,5 cm)", price: "€6,99", url: "https://www.leroymerlin.it/prodotti/applique-tonda-bianco-ip44-e27-36325730.html" }
+            { store: "Leroy Merlin", label: "Applique Dipsy ottone, paralume trasparente IP44 (Ø 10,8 × 20 cm)", price: "€22,99", url: "https://www.leroymerlin.it/prodotti/applique-dipsy-glamour-ottone-paralume-trasparente-ip44-e14-inspire-92472003.html" }
           ]
         }
       ]
@@ -955,7 +935,6 @@ window.CASA_DATA = {
           name: "2 lampade comodino",
           spec: "Vetro opale, luce diffusa 2700K",
           options: [
-            { store: "IKEA", label: "SIMRISHAMN lampada da tavolo cromato/vetro opalino, 42 cm (€39,95 cad. × 2)", price: "€79,90", url: "https://www.ikea.com/it/it/p/simrishamn-lampada-da-tavolo-cromato-bianco-opalino-vetro-00437676/" }
           ]
         },
         {
@@ -983,8 +962,7 @@ window.CASA_DATA = {
           priceRange: "€169 – €179",
           matchNote: "Confermata — vetro opalino a luce calda",
           options: [
-            { store: "Westwing", label: "Lampada a sospensione in vetro opale Atlanta", price: "€169", url: "https://www.westwing.it/lampada-da-soffitto-in-vetro-opale-atlanta-143444.html" },
-            { store: "Westwing", label: "Lampada a sospensione cluster in vetro opale Candela", price: "€179", url: "https://www.westwing.it/opal-glass-cluster-pendant-lamp-candela-en-24wes95127.html" }
+            { store: "Westwing", label: "Lampada a sospensione in vetro opale Atlanta", price: "€169", url: "https://www.westwing.it/lampada-da-soffitto-in-vetro-opale-atlanta-143444.html" }
           ]
         }
       ]
@@ -1021,9 +999,7 @@ window.CASA_DATA = {
           priceRange: "€379 – €399",
           matchNote: "Confermata — poltrona lounge",
           options: [
-            { store: "Westwing", label: "Poltrona Theo ciniglia verde salvia, gambe in frassino (86×80×80 cm)", price: "€669", url: "https://www.westwing.it/armchair-theo-2-en-24wes44299.html" },
-            { store: "Westwing", label: "Poltrona lounge in bouclé bianco latte / legno scuro Mikkel", price: "€379", url: "https://www.westwing.it/poltroncina-in-boucle-mikkel-158924.html" },
-            { store: "Maisons du Monde", label: "Poltrona tessuto grigio chiaro e legno scuro Nebi", price: "€399", url: "https://www.maisonsdumonde.com/IT/it/p/poltrona-a-tre-gambe-in-tessuto-grigio-chiaro-tramato-e-legno-massello-di-faggio-scuro-nebi-253770.htm" }
+            { store: "Westwing", label: "Poltrona Theo ciniglia verde salvia, gambe in frassino (86×80×80 cm)", price: "€669", url: "https://www.westwing.it/armchair-theo-2-en-24wes44299.html" }
           ]
         },
         {
@@ -1031,8 +1007,7 @@ window.CASA_DATA = {
           name: "Pouf",
           spec: "Ø ~40–60 cm, verde salvia",
           options: [
-            { store: "Westwing", label: "Pouf in bouclé Alto verde scuro (Ø 42 × 47 cm)", price: "€109", url: "https://www.westwing.it/sgabello-boucle-alto-134454.html?simple=DEQ21WES22157-169462" },
-            { store: "Westwing", label: "Pouf annodato Twist jersey terracotta (54×51×45 cm)", price: "€169", url: "https://www.westwing.it/pouf-a-nodo-rosso-rugginne-twist-146990.html?simple=DEQ22WES18321-187193" }
+            { store: "Westwing", label: "Pouf in bouclé Alto verde scuro (Ø 42 × 47 cm)", price: "€109", url: "https://www.westwing.it/sgabello-boucle-alto-134454.html?simple=DEQ21WES22157-169462" }
           ]
         },
         {
@@ -1051,7 +1026,6 @@ window.CASA_DATA = {
           priceRange: "€169 – €249",
           matchNote: "Confermata — vetro opalino a luce calda",
           options: [
-            { store: "Westwing", label: "Lampada a sospensione in vetro opale Atlanta", price: "€169", url: "https://www.westwing.it/lampada-da-soffitto-in-vetro-opale-atlanta-143444.html" },
             { store: "Westwing", label: "Lampada a sospensione grande con sfere in vetro opale Grover", price: "€249", url: "https://www.westwing.it/lampada-a-sospensione-con-sfere-di-vetro-grover-113349.html" }
           ]
         }
@@ -1086,8 +1060,7 @@ window.CASA_DATA = {
           priceRange: "€479 – €1.019",
           matchNote: "Confermata — finitura noce",
           options: [
-            { store: "Westwing", label: "Scrivania in legno Renee marrone (110×60×77 cm)", price: "€389", url: "https://www.westwing.it/scrivania-in-legno-marrone-renee-163372.html" },
-            { store: "Westwing", label: "Scrivania in noce dalla forma organica Feve, Ferm Living (117×60×73 cm)", price: "€1.099", url: "https://www.westwing.it/scrivania-in-legno-di-noce-dalla-forma-organica-feve-165652.html" }
+            { store: "Westwing", label: "Scrivania in legno Renee marrone (110×60×77 cm)", price: "€389", url: "https://www.westwing.it/scrivania-in-legno-marrone-renee-163372.html" }
           ]
         },
         {
@@ -1096,8 +1069,7 @@ window.CASA_DATA = {
           spec: "Girevole, regolabile in altezza",
           priceRange: "€129",
           options: [
-            { store: "Westwing", label: "Sedia da scrivania Winslow similpelle nocciola, regolabile (45×58×93–103 cm)", price: "€129", url: "https://www.westwing.it/sedia-da-ufficio-girevole-in-similpelle-winslow-109632.html" },
-            { store: "IKEA", label: "LÅNGFJÄLL sedia con braccioli Gunnared beige/nero", price: "€199", url: "https://www.ikea.com/it/it/p/langfjaell-sedia-per-riunioni-con-braccioli-gunnared-beige-nero-s29178069/" }
+            { store: "Westwing", label: "Sedia da scrivania Winslow similpelle nocciola, regolabile (45×58×93–103 cm)", price: "€129", url: "https://www.westwing.it/sedia-da-ufficio-girevole-in-similpelle-winslow-109632.html" }
           ]
         },
         {
@@ -1105,8 +1077,7 @@ window.CASA_DATA = {
           name: "Lampada da scrivania",
           spec: "Orientabile, luce calda",
           options: [
-            { store: "IKEA", label: "FORSÅ lampada da lavoro nero", price: "€19,95", url: "https://www.ikea.com/it/it/p/forsa-lampada-da-lavoro-nero-00146776/" },
-            { store: "IKEA", label: "SIMRISHAMN lampada da tavolo cromato/vetro opalino, 42 cm", price: "€39,95", url: "https://www.ikea.com/it/it/p/simrishamn-lampada-da-tavolo-cromato-bianco-opalino-vetro-00437676/" }
+            { store: "IKEA", label: "FORSÅ lampada da lavoro nero", price: "€19,95", url: "https://www.ikea.com/it/it/p/forsa-lampada-da-lavoro-nero-00146776/" }
           ]
         },
         {
@@ -1384,7 +1355,7 @@ window.CASA_DATA = {
       renders: { a: shots(["r4a-01", "r4a-03", "r4b-01"], ["Pranzo e lounge", "Tavolo davanti al balcone", "Divano nella nicchia"]) },
       today: today("salone", ["Portafinestra sul balcone", "Portafinestra", "Portafinestra di sera", "Pranzo verso il lounge", "Zona lounge", "Alcova e finestra interna", "Parete della nicchia", "Nicchia e portafinestra"]) },
     { key: "cucina", name: "Cucina", area: "11,2 m²", list: ["cucina"], poly: { a: "cucina", b: "cucina" }, shop: "r5-02",
-      renders: { a: shots(["r5-02", "r5-03"], ["Tavolo e sedie con braccioli", "Dispensa, carrello e frigo"]) },
+      renders: { a: shots(["r5-02", "r5-03"], ["Tavolo e sedie con braccioli", "Carrello e frigo"]) },
       today: today("cucina", ["Vista frontale", "Basi, pensili e forno", "Forno e finestrella", "Cucina e finestra", "Finestra e forno", "Finestra e frigorifero", "Parete del frigorifero", "Frigorifero"]) },
     { key: "bagno", name: "Bagno", area: "7,2 m²", list: ["bagno-principale"], poly: { a: "bagno", b: "bagno" }, shop: "r6-01",
       renders: { a: shots(["r6-01", "r6-02"], ["Mobile sospeso in noce", "Finestra e scaldasalviette"]) },
@@ -1413,12 +1384,12 @@ window.CASA_DATA = {
     "ing-panca": ["Panca", "panca ingresso legno 120 cm"],
     "ing-applique": ["Applique", "applique ottone vetro opale IP44"],
     "salone-tende": ["Tende", "tende lino bianco 145x300"],
-    "cucina-tavolo": ["Tavolo", "tavolo allungabile piccolo rovere 80x70"],
+    "cucina-tavolo": ["Tavolo", "tavolo cucina piano marmo bianco gambe legno noce 110x70"],
     "bp-rubinetto": ["Miscelatore", "miscelatore lavabo ottone oro spazzolato"],
-    "bp-specchio": ["Specchio", "specchio organico cornice legno noce"],
+    "bp-specchio": ["Specchio", "specchio bagno rettangolare angoli arrotondati cornice legno noce"],
     "bp-applique": ["Applique", "applique bagno IP44 ottone"],
     "cam-como": ["Comò", "cassettiera noce 160 cm"],
-    "cam-lampade": ["2 lampade", "lampada comodino vetro opale"],
+    "cam-lampade": ["2 lampade", "lampada comodino base ceramica bianca paralume lino"],
     "cam-specchio": ["Specchio", "specchio organico da parete noce"],
     "cam-tende": ["Tende", "tende semioscuranti beige 145x300"],
     "tv-pouf": ["Pouf", "pouf bouclé verde salvia"],
@@ -1427,7 +1398,7 @@ window.CASA_DATA = {
     "ing-consolle": ["Consolle", "consolle noce profondità 28 cm 120 cm"],
     "bo-colonna-lavatrice": ["Colonna lavatrice", "mobile colonna lavatrice asciugatrice rovere 70x65x190 cm"],
     "bo-colonna-laterale": ["Colonna stretta", "colonna bagno rovere 30 cm altezza 180 cm"],
-    "lounge-poltrona": ["Poltrona", "poltrona lounge bouclé bianca legno scuro"],
+    "lounge-poltrona": ["Poltrona", "poltrona pelle cognac struttura legno noce mid century"],
     "lounge-pouf": ["Pouf", "pouf annodato terracotta"],
     "lounge-tavolino": ["Tavolino", "tavolino basso ovale noce"],
     "lounge-sospensione": ["Lampada lounge", "lampada sospensione vetro opalino ottone"],
@@ -1435,7 +1406,6 @@ window.CASA_DATA = {
     "pranzo-tavolo": ["Tavolo", "tavolo pranzo allungabile noce 6 posti"],
     "pranzo-sedie": ["6 sedie", "sedia imbottita con braccioli beige"],
     "pranzo-lampadario": ["Lampadario", "lampadario sfere vetro opale ottone"],
-    "cucina-colonna": ["Dispensa", "colonna dispensa cucina antracite opaco 60 cm"],
     "cucina-sedie": ["2 sedie", "sedia imbottita con braccioli bianco legno scuro"],
     "cucina-carrello": ["Carrello", "carrello di servizio legno cucina"],
     "bp-mobile": ["Mobile lavabo", "mobile bagno sospeso 80 cm noce 2 cassetti con lavabo"],
@@ -1456,7 +1426,7 @@ window.CASA_DATA = {
     "ing-applique": "Applique ottone e vetro, IP44, luce 2700K",
     "bo-colonna-lavatrice": "Colonna lavatrice + asciugatrice, ~70 × 65 × 190 cm",
     "bo-colonna-laterale": "Colonna stretta in rovere, 30 × 35 × 180 cm",
-    "lounge-poltrona": "Poltrona lounge, ~70 × 80 cm",
+    "lounge-poltrona": "Poltrona in pelle cognac con struttura in noce, ~70 × 80 cm",
     "lounge-pouf": "Pouf, Ø ~50 cm",
     "lounge-tavolino": "Tavolino basso in noce, ~100–180 × 55–60 cm",
     "lounge-sospensione": "Sospensione in vetro opale, Ø 30–40 cm, 2700K",
@@ -1465,18 +1435,17 @@ window.CASA_DATA = {
     "pranzo-tavolo": "Tavolo da pranzo in noce, 160–180 × 90 cm, 6 posti",
     "pranzo-sedie": "Sedia con braccioli imbottita, seduta ~50 cm, × 6",
     "pranzo-lampadario": "Lampadario a sfere opale, Ø 60–80 cm, 2700K",
-    "cucina-colonna": "Colonna dispensa antracite, 60 × 60 × 220 cm",
-    "cucina-tavolo": "Tavolo compatto allungabile, 80/120 × 70 cm",
+    "cucina-tavolo": "Tavolo con piano chiaro effetto pietra e gambe in noce, ~110 × 70 cm",
     "cucina-sedie": "Sedia con braccioli, seduta ~48 cm, × 2",
     "cucina-carrello": "Carrello di servizio, ~50–100 × 30–50 cm",
     "bp-mobile": "Mobile sospeso in noce con lavabo, 80 × 45 cm",
     "bp-rubinetto": "Miscelatore monocomando, oro spazzolato",
-    "bp-specchio": "Specchio organico, ~45–60 × 65–86 cm",
+    "bp-specchio": "Specchio rettangolare ad angoli arrotondati, cornice in noce, ~50 × 70 cm",
     "bp-applique": "Applique IP44 sopra lo specchio",
     "cam-guardaroba": "Armadio ante scorrevoli rovere, 150 × 66 × 236 cm",
     "cam-comodini": "Comodino in noce con cassetto, ~54 × 38 cm, × 2",
     "cam-como": "Comò o mobile TV in noce, 150–180 cm",
-    "cam-lampade": "Lampada da comodino in vetro opale, × 2",
+    "cam-lampade": "Lampada da comodino, base in ceramica chiara e paralume in tessuto, × 2",
     "cam-specchio": "Specchio organico, ~60 × 86 cm",
     "cam-tende": "Tende semioscuranti, 145 × 300 cm",
     "cam-lampada": "Sospensione in vetro opale, Ø 30–40 cm, 2700K",
@@ -1502,7 +1471,6 @@ window.CASA_DATA = {
     "besta-mobili-con-cassetti": IK + "besta-mobili-con-cassetti-marrone-nero-lappviken-stubbarp-marrone-effetto-noce__1603553_pe1044246_s5.jpg?f=s",
     "termin-aper-hakebo": IK + "ekholma-divano-angolare-4-posti-termin-aper-hakebo-beige__1577909_pe1033655_s5.jpg?f=s",
     "termin-aper-kilanda": IK + "ekholma-divano-angolare-4-posti-termin-aper-kilanda-beige-chiaro__1577907_pe1033653_s5.jpg?f=s",
-    "metod-mobile-alto": IK + "metod-mobile-alto-con-cestelli-dispensa-nero-grigio-upploev-antracite-opaco__1410515_pe972639_s5.jpg?f=s",
     "mudderverk": IK + "mudderverk-lampada-a-sospensione-ottone-bianco-opalino-vetro__1353360_pe952221_s5.jpg?f=s",
     "double-face-effetto-rovere-s19608828": IK + "pax-mehamn-guardaroba-con-ante-scorrevoli-bianco-alluminio-double-face-effetto-rovere__1497499_pe1006011_s5.jpg?f=s",
     "effetto-noce-blu-s19608550": IK + "pax-mehamn-guardaroba-con-ante-scorrevoli-effetto-rovere-con-mordente-bianco-alluminio-effetto-noce-blu__1486695_pe1002521_s5.jpg?f=s",
@@ -1681,6 +1649,7 @@ window.CASA_DATA = {
     { v: "a", name: "Progetto A", src: "images/floorplan-design-a.webp", dl: "images/download/pianta-progetto-a.jpg" },
     { v: "b", name: "Progetto B", src: "images/floorplan-design-b.webp", dl: "images/download/pianta-progetto-b.jpg" }
   ];
+  const DESK = window.matchMedia("(min-width: 900px)");
   function renderPlans() {
     const chips = document.getElementById("pl-chips");
     chips.innerHTML = PLANS.map((p) => `<button type="button" data-v="${p.v}" aria-pressed="${p.v === state.plan}">${p.name}</button>`).join("");
@@ -1715,8 +1684,17 @@ window.CASA_DATA = {
         svg.appendChild(g);
       });
       host.appendChild(card);
+      const side = document.createElement("aside");
+      side.className = "plan-side";
+      host.appendChild(side);
+      if (DESK.matches) {
+        const r = byKey(state.planRoom) || byKey("salone");
+        const hit = svg.querySelectorAll(".plan-hit")[ROOMS.indexOf(r)];
+        openRoom(r, p, hit);
+      }
     });
   }
+  DESK.addEventListener("change", () => { closeRoom(); renderPlans(); });
 
   const sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
   let lastHit = null;
@@ -1726,16 +1704,16 @@ window.CASA_DATA = {
     const empty = p.v === "0", v = empty ? "a" : p.v;
     const list = empty ? todayOf(r, v) : rendersOf(r, v);
     const title = empty && (r.key === "camera" || r.key === "living") ? (r.poly.a === "r1" ? "Stanza 1" : "Stanza 2") : r.name;
+    const side = document.querySelector(".plan-side");
+    if (side && DESK.matches) {
+      state.planRoom = r.key;
+      side.innerHTML = `<h3>${title}<span>${areaOf(r, v)}</span></h3>`;
+      side.appendChild(carousel(list, title, { caption: true }));
+      return;
+    }
     sheet.innerHTML = `<div class="sheet-grab" aria-hidden="true"></div><div class="sheet-head"><h3>${title}<span>${areaOf(r, v)} · ${p.name}</span></h3>
       <button type="button" class="icon-btn" data-close aria-label="Chiudi">${ICON.close}</button></div>`;
     sheet.appendChild(carousel(list, title, { caption: true }));
-    if (itemsOfRoom(r).length) {
-      const a = document.createElement("a");
-      a.className = "btn-primary"; a.href = "#acquisti-" + r.key;
-      a.innerHTML = `${ICON.bag}Acquisti · ${formatEUR(roomSum(r))}`;
-      a.querySelector("svg").style.cssText = "width:20px;height:20px";
-      sheet.appendChild(a);
-    }
     sheet.querySelector("[data-close]").addEventListener("click", closeRoom);
     sheet.hidden = false; scrim.hidden = false;
     requestAnimationFrame(() => { sheet.classList.add("open"); scrim.classList.add("open"); });
