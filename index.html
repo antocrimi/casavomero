@@ -358,35 +358,23 @@ main { padding-top: 76px; }
 .sheet .btn-primary { width: 100%; min-height: 52px; font-size: 16px; }
 
 /* ---------- Acquisti ---------- */
-.budget { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--border); }
-.budget-num { font-size: 17px; font-weight: 700; white-space: nowrap; }
-.budget-num small { font-size: 15px; font-weight: 500; color: var(--muted); }
-.meter { flex: 1; height: 10px; background: var(--surface); border-radius: 999px; overflow: hidden; min-width: 60px; }
-.meter i { display: block; height: 100%; background: var(--sage-ink); border-radius: 999px; transition: width .3s, background .3s; }
-.budget.is-over .meter i { background: #c0392b; }
-.budget.is-over .budget-num { color: #c0392b; }
 .shop-hero { margin-bottom: 18px; }
 .item-row { margin: 0 0 22px; }
 .item-row h3 { font-size: 18px; margin: 0 0 10px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.cards { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 4px; }
+.cards { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 4px; scroll-padding-inline: 16px; }
 .cards::-webkit-scrollbar { display: none; }
-.pcard { position: relative; flex: 0 0 168px; min-width: 0; border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; background: #fff; scroll-snap-align: start; display: flex; flex-direction: column; }
-.pcard.sel { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
+.pcard { position: relative; flex: 0 0 128px; min-width: 0; border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; background: #fff; scroll-snap-align: start; display: flex; flex-direction: column; }
 .pcard a { text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1; }
 .pimg { aspect-ratio: 1; background: #f3f3f3; display: grid; place-items: center; overflow: hidden; }
 .pimg img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .pimg .ph { font-size: 15px; font-weight: 700; color: #9a8f86; text-align: center; padding: 12px; }
-.pbody { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 3px; }
-.ptitle { color: #1a0dab; font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
-.pprice { font-size: 16px; font-weight: 700; }
-.pstore { font-size: 13px; color: #4d5156; display: flex; align-items: center; gap: 6px; }
+.pbody { padding: 8px 9px 10px; display: flex; flex-direction: column; gap: 3px; }
+.ptitle { color: #1a0dab; font-size: 13px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+.pprice { font-size: 15px; font-weight: 700; }
+.pstore { font-size: 12px; color: #4d5156; display: flex; align-items: center; gap: 6px; }
 .pstore i { width: 18px; height: 18px; border-radius: 50%; background: var(--surface-warm); color: var(--accent); font-style: normal; font-size: 10px; font-weight: 800; display: grid; place-items: center; }
-.pick { position: absolute; top: 8px; left: 8px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.95); box-shadow: 0 1px 5px rgba(0,0,0,.2); display: grid; place-items: center; cursor: pointer; }
-.pick::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #b5b5b5; }
-.pcard.sel .pick { background: var(--accent); }
-.pcard.sel .pick::after { border: 0; width: 14px; height: 8px; border-radius: 0; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: translateY(-2px) rotate(-45deg); }
-.gcard { flex: 0 0 132px; border: 1px dashed var(--border-strong); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 600; text-align: center; padding: 14px; scroll-snap-align: start; }
-.gcard svg { width: 30px; height: 30px; }
+.gcard { flex: 0 0 104px; border: 1px dashed var(--border-strong); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 600; text-align: center; padding: 10px; scroll-snap-align: start; }
+.gcard svg { width: 26px; height: 26px; }
 details.more { border-top: 1px solid var(--border); margin-top: 10px; }
 details.more summary { list-style: none; cursor: pointer; padding: 16px 0; font-size: 17px; font-weight: 700; display: flex; justify-content: space-between; }
 details.more summary::-webkit-details-marker { display: none; }
@@ -429,11 +417,11 @@ details.more[open] summary::after { content: "−"; }
   .sheet-grab { display: none; }
   .shop-hero .car-track > button { aspect-ratio: auto; height: min(50vh, 460px); }
   .cards { margin: 0; padding: 2px 0 4px; flex-wrap: wrap; overflow: visible; }
-  .pcard { flex-basis: 196px; }
-  .budget { max-width: 640px; }
+  .pcard { flex-basis: 156px; }
+  .gcard { flex-basis: 120px; }
 }
-@media (prefers-reduced-motion: reduce) { .sheet, .scrim, .meter i, .cover img { transition: none; animation: none; } }
-@media print { .app-header, .pick, .gcard { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .scrim, .cover img { transition: none; animation: none; } }
+@media print { .app-header, .gcard { display: none !important; } }
   </style>
 </head>
 <body>
@@ -512,7 +500,6 @@ details.more[open] summary::after { content: "−"; }
         <div id="shop"></div>
         <details class="more" id="extras"></details>
         <details class="more" id="delivery"></details>
-        <div class="budget" id="budget"></div>
       </section>
     </main>
   </div>
@@ -1282,19 +1269,13 @@ window.CASA_DATA = {
   };
   const photoOf = (url) => { const k = Object.keys(PIMG).find((k) => url.includes(k)); return k ? PIMG[k] : ""; };
 
-  // ---- scelte e budget ----
+  // ---- prezzi (prezzo base per la scheda stanza) ----
   function parsePrices(str) { return (String(str).match(/\d{1,3}(?:\.\d{3})*(?:,\d+)?/g) || []).map((t) => parseFloat(t.replace(/\./g, "").replace(",", "."))); }
   const priceOf = (o) => { const n = parsePrices(o.price); return n.length ? Math.min(...n) : 0; };
   function baseIndex(item) { let best = 0, val = Infinity; item.options.forEach((o, i) => { const p = priceOf(o); if (p && p < val) { val = p; best = i; } }); return best; }
   const DATA_ROOMS = Object.fromEntries(DATA.rooms.map((r) => [r.id, r]));
-  const CHOICE_KEY = "casa_vomero_scelte_v1";
-  let choices = {};
-  try { choices = JSON.parse(localStorage.getItem(CHOICE_KEY) || "{}") || {}; } catch (_) { choices = {}; }
-  const saveChoices = () => { try { localStorage.setItem(CHOICE_KEY, JSON.stringify(choices)); } catch (_) {} };
-  const chosen = (item) => { const c = choices[item.id]; return Number.isInteger(c) && item.options[c] ? c : baseIndex(item); };
   const itemsOfRoom = (r) => r.list.flatMap((id) => (DATA_ROOMS[id] ? DATA_ROOMS[id].items : []));
-  const roomSum = (r) => itemsOfRoom(r).reduce((s, it) => s + priceOf(it.options[chosen(it)]), 0);
-  const goodsSum = () => ROOMS.reduce((s, r) => s + roomSum(r), 0);
+  const roomSum = (r) => itemsOfRoom(r).reduce((s, it) => s + priceOf(it.options[baseIndex(it)]), 0);
 
   const state = { tab: null, gFilter: "all", sRoom: "salone" };
 
@@ -1466,19 +1447,10 @@ window.CASA_DATA = {
   sheet.addEventListener("touchend", (e) => { if (sy !== null && e.changedTouches[0].clientY - sy > 80) closeRoom(); sy = null; }, { passive: true });
 
   // ---- ACQUISTI ----
-  function paintBudget() {
-    const goods = goodsSum(), services = DATA.meta.servicesTotal || 0, cap = DATA.meta.budgetCap || 10000;
-    const total = goods + services, over = total > cap;
-    const b = document.getElementById("budget");
-    b.classList.toggle("is-over", over);
-    b.innerHTML = `<span class="budget-num">${formatEUR(total)} <small>/ ${formatEUR(cap)}</small></span>
-      <div class="meter" role="img" aria-label="${over ? "Oltre il tetto" : "Sotto il tetto"}: ${Math.round((total / cap) * 100)}%"><i style="width:${Math.min(100, (total / cap) * 100).toFixed(1)}%"></i></div>`;
-  }
   const initials = (s) => s.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-  function card(it, o, i, sel) {
+  function card(o) {
     const src = photoOf(o.url);
-    return `<article class="pcard${sel ? " sel" : ""}" data-i="${i}">
-      <button type="button" class="pick" aria-pressed="${sel}" aria-label="Scegli ${esc(o.label)}"></button>
+    return `<article class="pcard">
       <a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">
         <div class="pimg">${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" />` : ""}<span class="ph"${src ? " hidden" : ""}>${esc(o.store)}</span></div>
         <div class="pbody"><span class="ptitle">${esc(o.label)}</span><span class="pprice">${esc(o.price)}</span><span class="pstore"><i>${initials(o.store)}</i>${esc(o.store)}</span></div>
@@ -1504,28 +1476,24 @@ window.CASA_DATA = {
     if (owned.length) host.insertAdjacentHTML("beforeend", `<p class="owned">Già in casa: ${owned.map(esc).join(" · ")}</p>`);
     itemsOfRoom(r).forEach((it) => {
       const [short, q] = ITEM[it.id] || [it.name, it.name];
-      const c = chosen(it);
-      const row = document.createElement("section");
-      row.className = "item-row";
-      row.innerHTML = `<h3>${esc(short)}</h3><div class="cards">${it.options.map((o, i) => card(it, o, i, i === c)).join("")}
-        <a class="gcard" href="${gShop(q)}" target="_blank" rel="noopener noreferrer">${ICON.search}Altri su Google</a></div>`;
-      row.querySelectorAll(".pick").forEach((btn) => btn.addEventListener("click", () => {
-        const i = +btn.closest(".pcard").dataset.i;
-        choices[it.id] = i; saveChoices();
-        row.querySelectorAll(".pcard").forEach((p, j) => { p.classList.toggle("sel", i === j); p.querySelector(".pick").setAttribute("aria-pressed", i === j); });
-        paintBudget();
-      }));
-      row.querySelectorAll(".pimg img").forEach((im) => im.addEventListener("error", () => { im.hidden = true; im.nextElementSibling.hidden = false; }));
-      host.appendChild(row);
+      host.appendChild(itemRow(short, q, it.options));
     });
-    paintBudget();
+  }
+  function itemRow(title, q, options) {
+    const row = document.createElement("section");
+    row.className = "item-row";
+    row.innerHTML = `<h3>${esc(title)}</h3><div class="cards">${options.map(card).join("")}
+      <a class="gcard" href="${gShop(q)}" target="_blank" rel="noopener noreferrer">${ICON.search}Altri su Google</a></div>`;
+    row.querySelectorAll(".pimg img").forEach((im) => im.addEventListener("error", () => { im.hidden = true; im.nextElementSibling.hidden = false; }));
+    return row;
   }
   function renderMore() {
     const ex = document.getElementById("extras");
-    ex.innerHTML = `<summary>Tappeti e quadri</summary><div class="cards" style="margin-bottom:16px">${(DATA.optionalExtras || []).flatMap((it) => it.options.map((o) => card(it, o, 0, false).replace(/<button[^>]*class="pick"[^>]*><\/button>/, ""))).join("")}</div>`;
-    ex.querySelectorAll(".pimg img").forEach((im) => im.addEventListener("error", () => { im.hidden = true; im.nextElementSibling.hidden = false; }));
+    ex.innerHTML = `<summary>Tappeti e quadri</summary>`;
+    const EXTRA = { "opt-tappeto-170": ["Tappeto 170×240", "tappeto lana tessitura piatta 170x240"], "opt-tappeto-240": ["Tappeto 240×350", "tappeto lana tessitura piatta 240x350"], "opt-decor-quadro": ["Quadro", "quadro decorativo lino"] };
+    (DATA.optionalExtras || []).forEach((it) => { const [t, q] = EXTRA[it.id] || [it.name, it.name]; ex.appendChild(itemRow(t, q, it.options)); });
     const dl = document.getElementById("delivery");
-    dl.innerHTML = `<summary>Consegna e montaggio · ${formatEUR(DATA.meta.servicesTotal || 0)}</summary><div style="padding-bottom:16px">${(DATA.deliveryGuide || []).map((g) =>
+    dl.innerHTML = `<summary>Consegna e montaggio</summary><div style="padding-bottom:16px">${(DATA.deliveryGuide || []).map((g) =>
       `<p style="margin:0 0 10px"><a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--accent);text-decoration:none">${esc(g.vendor)} ↗</a><br><span style="color:var(--muted);font-size:15px">${esc(g.summary)}</span></p>`).join("")}</div>`;
   }
 
@@ -1585,7 +1553,7 @@ window.CASA_DATA = {
   window.addEventListener("resize", paintHeader);
 
   function initApp() {
-    [renderHero, renderGallery, renderPalette, renderPlans, renderMore, paintBudget].forEach((fn) => { try { fn(); } catch (err) { console.error("Init error in", fn.name, err); } });
+    [renderHero, renderGallery, renderPalette, renderPlans, renderMore].forEach((fn) => { try { fn(); } catch (err) { console.error("Init error in", fn.name, err); } });
     window.addEventListener("hashchange", route);
     route();
   }
