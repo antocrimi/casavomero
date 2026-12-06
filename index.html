@@ -1002,7 +1002,7 @@ button, input { font-family: inherit; }
       <div class="auth-badge">Accesso Riservato</div>
       <h1 id="auth-title" class="auth-title"><svg class="auth-logo" width="24" height="32" viewBox="7 4 18 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" fill="#b4533c" d="M7 28V13A9 9 0 0 1 25 13V28ZM12 28V13A4 4 0 0 1 20 13V28Z"/></svg><span id="auth-title-text">Nonni Club</span></h1>
 
-      <form id="auth-form" class="auth-form" autocomplete="on">
+      <form id="auth-form" class="auth-form" method="post" action="#" autocomplete="on" onsubmit="return false">
         <label for="auth-password" class="auth-label">Password di famiglia</label>
         <div class="auth-input-wrap">
           <input
@@ -1024,7 +1024,7 @@ button, input { font-family: inherit; }
 
         <p id="auth-error" class="auth-error" role="alert" hidden>Password non corretta. Riprova.</p>
 
-        <button type="submit" class="btn-primary auth-submit">Entra nel progetto</button>
+        <button type="submit" id="auth-submit" class="btn-primary auth-submit" disabled>Caricamento…</button>
       </form>
     </div>
   </div>
@@ -1229,7 +1229,11 @@ button, input { font-family: inherit; }
     </div>
   </div>
 
-  <script src="js/config.js"></script>
+  <script>
+    // Never leave a password in the address bar (an old native form submit put it there).
+    if (/[?&]password=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
+  </script>
+  <script src="js/config.js?v=9c75cf06"></script>
   <script>
 window.CASA_DATA = {
   meta: {
@@ -1851,7 +1855,7 @@ window.CASA_DATA = {
     }
   }
 
-  document.getElementById("auth-title-text").textContent = CFG.lockTitle;
+  if (CFG && CFG.lockTitle) document.getElementById("auth-title-text").textContent = CFG.lockTitle;
 
   togglePwdBtn.addEventListener("click", () => {
     const showing = pwdInput.type === "text";
@@ -1862,6 +1866,11 @@ window.CASA_DATA = {
   authForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     authError.hidden = true;
+    if (!CFG || !CFG.passwordHash) {
+      authError.textContent = "Pagina non caricata del tutto. Ricarica e riprova.";
+      authError.hidden = false;
+      return;
+    }
     const candidate = pwdInput.value.trim();
     const digest = await hashPassword(candidate);
     if (digest === CFG.passwordHash) {
@@ -1876,10 +1885,15 @@ window.CASA_DATA = {
       }
       unlockApp();
     } else {
+      authError.textContent = "Password non corretta. Riprova.";
       authError.hidden = false;
       pwdInput.select();
     }
   });
+
+  const authSubmit = document.getElementById("auth-submit");
+  authSubmit.disabled = false;
+  authSubmit.textContent = "Entra nel progetto";
 
   let activeGalleryGroup = "ALL";
   let lbList = [];
