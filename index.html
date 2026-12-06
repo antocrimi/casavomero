@@ -906,13 +906,12 @@ window.CASA_DATA = {
       items: [
         {
           id: "cam-guardaroba",
-          name: "Nuovo guardaroba ad ante scorrevoli effetto rovere (destra della porta)",
+          name: "Armadio ad ante scorrevoli in noce",
           spec: "Ante scorrevoli obbligatorie • preserva ≥87 cm di passaggio verso il letto",
           priceRange: "€505 – €575",
           matchNote: "Confermata — nuovo guardaroba scorrevole a destra della porta",
           options: [
-            { store: "IKEA", label: "PAX / MEHAMN guardaroba ante scorrevoli rovere / mordente bianco (150×43×201 cm)", price: "€505", url: "https://www.ikea.com/it/it/p/pax-mehamn-guardaroba-con-ante-scorrevoli-bianco-alluminio-double-face-effetto-rovere-s19608828/" },
-            { store: "IKEA", label: "PAX / MEHAMN guardaroba ante scorrevoli rovere / noce (150×66×236 cm)", price: "€575", url: "https://www.ikea.com/it/it/p/pax-mehamn-guardaroba-con-ante-scorrevoli-effetto-rovere-con-mordente-bianco-alluminio-effetto-noce-blu-s19608550/" }
+            { store: "Westwing", label: "Armadio ad ante scorrevoli Simone effetto noce / nero (200×62×200 cm)", price: "€2.349", url: "https://www.westwing.it/armadio-componibile-ad-ante-scorrevoli-simone-larg-200-cm-diverse-varianti-167789.html?simple=DEQ24WES42073-216764" }
           ]
         },
         {
@@ -967,6 +966,8 @@ window.CASA_DATA = {
           priceRange: "€169 – €179",
           matchNote: "Confermata — vetro opalino a luce calda",
           options: [
+            { store: "Lampade.it", label: "Lindby Marike sospensione globo vetro opalino bianco (Ø 35 cm)", price: "€79,90", url: "https://www.lampade.it/p/lampada-a-sospensione-lindby-marike-o-35-cm-bianco-vetro-globo-e27-9621454.html" },
+            { store: "Lampade.it", label: "Lindby Sonika sospensione vetro opalino ovale, nichel (Ø 40 cm)", price: "€89,90", url: "https://www.lampade.it/p/lampada-a-sospensione-lindby-sonika-o-40-cm-color-nichel-vetro-e27-9626458.html" },
             { store: "Westwing", label: "Lampada a sospensione in vetro opale Atlanta", price: "€169", url: "https://www.westwing.it/lampada-da-soffitto-in-vetro-opale-atlanta-143444.html" }
           ]
         }
@@ -1031,6 +1032,9 @@ window.CASA_DATA = {
           priceRange: "€169 – €249",
           matchNote: "Confermata — vetro opalino a luce calda",
           options: [
+            { store: "Lampade.it", label: "Lindby Jurian sospensione a 3 sfere vetro opalino, nichel (Ø 32 cm)", price: "€109,90", url: "https://www.lampade.it/p/lindby-lampada-a-sospensione-jurian-o-32-cm-a-3-luci-nichel-opal-vetro-9627831.html" },
+            { store: "Lampade.it", label: "Lindby Marike sospensione globo vetro opalino bianco (Ø 35 cm)", price: "€79,90", url: "https://www.lampade.it/p/lampada-a-sospensione-lindby-marike-o-35-cm-bianco-vetro-globo-e27-9621454.html" },
+            { store: "Lampade.it", label: "Lindby Sonika sospensione vetro opalino ovale, nichel (Ø 40 cm)", price: "€89,90", url: "https://www.lampade.it/p/lampada-a-sospensione-lindby-sonika-o-40-cm-color-nichel-vetro-e27-9626458.html" },
             { store: "Westwing", label: "Lampada a sospensione grande con sfere in vetro opale Grover", price: "€249", url: "https://www.westwing.it/lampada-a-sospensione-con-sfere-di-vetro-grover-113349.html" }
           ]
         },
@@ -1091,6 +1095,14 @@ window.CASA_DATA = {
           spec: "Orientabile, luce calda",
           options: [
             { store: "IKEA", label: "FORSÅ lampada da lavoro nero", price: "€19,95", url: "https://www.ikea.com/it/it/p/forsa-lampada-da-lavoro-nero-00146776/" }
+          ]
+        },
+        {
+          id: "stu-sospensione",
+          name: "Sospensione a globo in vetro opale",
+          options: [
+            { store: "Lampade.it", label: "Lindby Marike sospensione globo vetro opalino bianco (Ø 35 cm)", price: "€79,90", url: "https://www.lampade.it/p/lampada-a-sospensione-lindby-marike-o-35-cm-bianco-vetro-globo-e27-9621454.html" },
+            { store: "Lampade.it", label: "Lindby Sonika sospensione vetro opalino ovale, nichel (Ø 40 cm)", price: "€89,90", url: "https://www.lampade.it/p/lampada-a-sospensione-lindby-sonika-o-40-cm-color-nichel-vetro-e27-9626458.html" }
           ]
         },
         {
@@ -1399,7 +1411,7 @@ window.CASA_DATA = {
     { key: "bagno2", name: "Bagno 2", area: "4,2 m²", list: ["bagno-ospiti"], poly: { a: "ospiti", b: "ospiti" }, shop: "bo-02",
       renders: { a: shots(["bo-02", "bo-03", "bo-01"], ["Colonna lavatrice e asciugatrice", "Vano a giorno", "Lavabo e specchio: ci sono già"]) },
       today: today("bagno-ospiti", ["Lavabo, WC e doccia", "Doccia e finestra", "Doccia angolare", "Spazio lavatrice"]) },
-    { key: "camera", name: "Camera", area: { a: "16,0 m²", b: "16,1 m²" }, list: ["camera"], poly: { a: "r1", b: "r2" }, shop: "r1-01",
+    { key: "camera", name: "Camera", area: { a: "16,0 m²", b: "16,1 m²" }, list: ["camera"], poly: { a: "r1", b: "r2" }, shop: "r2-b01", shopPlan: "b",
       renders: { a: shots(["r1-01", "r1-02"], ["Letto blu e vista mare", "Armadio scorrevole"]), b: shots(["r2-b01", "r2-b02"], ["Letto e doppia finestra", "Armadio in noce"]) },
       today: { a: T1, b: T2 } },
     { key: "living", name: "Living", area: { a: "16,1 m²", b: "16,0 m²" }, list: ["sala-tv"], poly: { a: "r2", b: "r1" }, shop: "r2-01",
@@ -1431,6 +1443,7 @@ window.CASA_DATA = {
     "tv-pouf": ["Pouf", "pouf bouclé verde salvia"],
     "tv-mobile": ["Mobile TV", "mobile tv noce 180 cm"],
     "stu-lampada": ["Lampada", "lampada da scrivania orientabile"],
+    "stu-sospensione": ["Lampadario", "lampada sospensione globo vetro opalino"],
     "ing-consolle": ["Consolle", "consolle noce profondità 28 cm 120 cm"],
     "bo-colonna-lavatrice": ["Colonna lavatrice", "mobile colonna lavatrice asciugatrice rovere 70x65x190 cm"],
     "bo-colonna-laterale": ["Colonna stretta", "colonna bagno rovere 30 cm altezza 180 cm"],
@@ -1445,7 +1458,7 @@ window.CASA_DATA = {
     "cucina-sedie": ["2 sedie", "sedia imbottita con braccioli bianco legno scuro"],
     "cucina-carrello": ["Carrello", "carrello di servizio legno cucina"],
     "bp-mobile": ["Mobile lavabo", "mobile bagno sospeso 80 cm noce 2 cassetti con lavabo"],
-    "cam-guardaroba": ["Armadio", "armadio ante scorrevoli effetto rovere 150 cm"],
+    "cam-guardaroba": ["Armadio", "armadio ante scorrevoli noce 200 cm"],
     "cam-comodini": ["2 comodini", "comodino noce con cassetto"],
     "cam-lampada": ["Lampada", "lampada sospensione vetro opalino globo"],
     "tv-divano": ["Divano", "divano angolare beige sfoderabile 4 posti"],
@@ -1482,7 +1495,7 @@ window.CASA_DATA = {
     "bp-rubinetto": "Miscelatore monocomando, oro spazzolato",
     "bp-specchio": "Specchio rettangolare ad angoli arrotondati, cornice in noce, ~50 × 70 cm",
     "bp-applique": "Applique IP44 sopra lo specchio",
-    "cam-guardaroba": "Armadio ante scorrevoli rovere, 150 × 66 × 236 cm",
+    "cam-guardaroba": "Armadio ad ante scorrevoli in noce, 200 × 62 × 200 cm",
     "cam-comodini": "Comodino in noce con cassetto, ~54 × 38 cm, × 2",
     "cam-como": "Comò o mobile TV in noce, 150–180 cm",
     "cam-lampade": "Lampada da comodino, base in ceramica chiara e paralume in tessuto, × 2",
@@ -1498,6 +1511,7 @@ window.CASA_DATA = {
     "stu-scrivania": "Scrivania in noce, 145 × 70 cm",
     "stu-sedia": "Sedia da scrivania girevole, regolabile",
     "stu-lampada": "Lampada da scrivania orientabile",
+    "stu-sospensione": "Sospensione a globo in vetro opale, Ø 30–40 cm",
     "stu-divanoletto": "Divano letto, ≤ 204–224 cm",
     "tv-tavolino": "Tavolino rotondo in legno scuro, Ø 70–80 cm",
     "stu-poltrona": "Poltroncina in tessuto chiaro, braccioli in legno, ~65 × 75 cm",
@@ -1512,6 +1526,10 @@ window.CASA_DATA = {
   // Product photos, as published by each shop (La Redoute not collected: its site asks for a human check).
   const IK = "https://www.ikea.com/it/it/images/products/", SH = "https://cdn.shopify.com/s/files/1/0613/3107/9307/files/";
   const PIMG = {
+    "simone-larg-200": SH + "DEQ24WES42073-216764_693771b619c362ff4f5fb6316c546be7_dtl_1.jpg?v=1728468178",
+    "marike-o-35": "https://lw-cdn.com/images/E0BC1EF787D0/k_d0f408e3acf14cdb7b20d4771dc0319f;w_535;h_535;q_90/9621454.jpg",
+    "sonika-o-40": "https://lw-cdn.com/images/DC0B403E2573/k_744378a16d53567ce5f2a49d21493017;w_535;h_535;q_90/9626458.jpg",
+    "jurian-o-32-cm-a-3-luci": "https://lw-cdn.com/images/D1E3CD992F09/k_6694566755e239ab0a69da26bcd1aed7;w_535;h_535;q_90/9627831.jpg",
     "indy-234659": "https://medias.maisonsdumonde.com/image/upload/ar_1:1,c_fill,f_auto,q_auto,w_425/v1/img/poltrona-in-pelle-marrone-e-legno-di-mango-1000-8-16-234659_3.jpg",
     "2839-tavolo-royal": "https://cdn.sklum.com/it/3064909-large_default/tavolo-royal.jpg",
     "milo-inspire": "https://media.adeo.com/mkp/aef4fd66820258c2775de1598320146e/media.jpg",
@@ -1803,7 +1821,7 @@ window.CASA_DATA = {
     const r = byKey(state.sRoom) || ROOMS[1];
     const host = document.getElementById("shop");
     host.innerHTML = "";
-    const list = rendersOf(r, "a");
+    const list = rendersOf(r, r.shopPlan || "a");
     const first = list.findIndex(([s]) => s === r.shop);
     const ordered = first > 0 ? [list[first], ...list.filter((_, i) => i !== first)] : list;
     const hero = carousel(ordered, r.name);
