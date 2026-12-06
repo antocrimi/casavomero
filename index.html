@@ -542,7 +542,7 @@ window.CASA_DATA = {
     { id: "salone-pranzo-01", roomId: "salone-pranzo", group: "salone", roomLabel: "Salone Pranzo", title: "Zona pranzo", caption: "Tavolo da sei e lampadario opalino.", file: "images/r4a-01.webp", heroSlot: 0, stem: "r4a-01" },
     { id: "salone-pranzo-02", roomId: "salone-pranzo", group: "salone", roomLabel: "Salone Pranzo", title: "Pranzo e balcone", caption: "Tavolo davanti alla portafinestra.", file: "images/r4a-02.webp", stem: "r4a-02" },
     { id: "cucina-01", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Tavolo compatto", caption: "Due sedie con braccioli, luce calda.", file: "images/r5-02.webp", heroSlot: 3, stem: "r5-02" },
-    { id: "cucina-02", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Colonna e frigorifero", caption: "Dispensa antracite accanto al frigo.", file: "images/r5-01.webp", stem: "r5-01" },
+    { id: "cucina-02", roomId: "cucina", group: "cucina", roomLabel: "Cucina", title: "Colonna e frigorifero", caption: "Dispensa antracite, carrello e frigo.", file: "images/r5-03.webp", stem: "r5-03" },
     { id: "corridoio-01", roomId: "ingresso", group: "ingresso", roomLabel: "Corridoio", title: "Consolle sottile", caption: "Profonda 28 cm, passaggio comodo.", file: "images/r8-01.webp", stem: "r8-01" },
     { id: "bagno-01", roomId: "bagno-principale", group: "bagno-principale", roomLabel: "Bagno Principale", title: "Mobile sospeso", caption: "Lavabo integrato, finitura noce.", file: "images/r6-01.webp", stem: "r6-01" },
     { id: "bagno-02", roomId: "bagno-principale", group: "bagno-principale", roomLabel: "Bagno Principale", title: "Finestra e dettagli", caption: "Piastrelle originali e scaldasalviette.", file: "images/r6-02.webp", stem: "r6-02" },
@@ -576,6 +576,8 @@ window.CASA_DATA = {
           priceRange: "€320 – €472",
           matchNote: "Confermata — profondità 28 cm e finitura noce",
           options: [
+            { store: "Westwing", label: "Consolle Jackson effetto marmo bianco, quercia marrone (100×29×76 cm)", price: "€309", url: "https://www.westwing.it/console-table-jackson-with-marble-effect-top-en-25wes10311.html?simple=DEQ25WES10311-010075" },
+            { store: "Westwing", label: "Consolle in vetro Anouk marrone trasparente (120×40×75 cm)", price: "€479", url: "https://www.westwing.it/consolle-in-vetro-anouk-158288.html" },
             { store: "La Redoute", label: "Consolle parete noce massello Iloss (120×28×80 cm)", price: "€472", url: "https://www.laredoute.it/ppdp/prod-350279914.aspx" },
             { store: "La Redoute", label: "Consolle in noce 2 cassetti Oreko", price: "€320", url: "https://www.laredoute.it/ppdp/prod-350254437.aspx" }
           ]
@@ -637,6 +639,15 @@ window.CASA_DATA = {
           options: [
             { store: "Westwing", label: "Poltrona lounge in bouclé bianco latte / legno scuro Mikkel", price: "€379", url: "https://www.westwing.it/poltroncina-in-boucle-mikkel-158924.html" },
             { store: "Maisons du Monde", label: "Poltrona tessuto grigio chiaro e legno scuro Nebi", price: "€399", url: "https://www.maisonsdumonde.com/IT/it/p/poltrona-a-tre-gambe-in-tessuto-grigio-chiaro-tramato-e-legno-massello-di-faggio-scuro-nebi-253770.htm" }
+          ]
+        },
+        {
+          id: "lounge-pouf",
+          name: "Pouf annodato",
+          spec: "Accento colore terracotta vicino alla poltrona",
+          priceRange: "€169",
+          options: [
+            { store: "Westwing", label: "Pouf annodato Twist jersey terracotta (54×51×45 cm)", price: "€169", url: "https://www.westwing.it/pouf-a-nodo-rosso-rugginne-twist-146990.html?simple=DEQ22WES18321-187193" }
           ]
         },
         {
@@ -705,6 +716,7 @@ window.CASA_DATA = {
           priceRange: "€1.194 – €1.674 (6 pz.)",
           matchNote: "Confermata — 6 sedie con braccioli in bouclé",
           options: [
+            { store: "Westwing", label: "Sedia imbottita con braccioli Felicia beige chiaro, metallo marrone scuro (€169 cad. × 6)", price: "€1.014", url: "https://www.westwing.it/felicia-with-armrests-ote-top-120-ral-8025-metal-color-en-25wes39901.html" },
             { store: "Westwing", label: "Sedia con braccioli in bouclé Celia (€199 cad. × 6)", price: "€1.194", url: "https://www.westwing.it/poltrona-con-braccioli-celia-di-design-moderno-118381.html" },
             { store: "Westwing", label: "Sedia in legno con rivestimento in bouclé Maia (€239 cad. × 6)", price: "€1.434", url: "https://www.westwing.it/sedie-braccioli/~boucl%C3%A9/" },
             { store: "Westwing", label: "Sedia con braccioli in bouclé Mairo (€279 cad. × 6)", price: "€1.674", url: "https://www.westwing.it/sedie-braccioli/~boucl%C3%A9/" }
@@ -751,8 +763,20 @@ window.CASA_DATA = {
           priceRange: "€398 – €478 (2 pz.)",
           matchNote: "Confermata — 2 sedie con braccioli",
           options: [
+            { store: "Westwing", label: "Sedia imbottita con braccioli Nik bianco latte, rovere scuro (€219 cad. × 2)", price: "€438", url: "https://www.westwing.it/sedia-con-braccioli-con-imbottitura-nik-164176.html" },
+            { store: "Westwing", label: "Sedia imbottita con braccioli Gali bianco latte, legno scuro (€299 cad. × 2)", price: "€598", url: "https://www.westwing.it/poltrona-con-braccioli-con-seduta-imbottita-gali-156718.html" },
             { store: "Westwing", label: "Sedia con braccioli in bouclé Celia (€199 cad. × 2)", price: "€398", url: "https://www.westwing.it/poltrona-con-braccioli-celia-di-design-moderno-118381.html" },
             { store: "Westwing", label: "Sedia in legno con rivestimento in bouclé Maia (€239 cad. × 2)", price: "€478", url: "https://www.westwing.it/sedie-braccioli/~boucl%C3%A9/" }
+          ]
+        },
+        {
+          id: "cucina-carrello",
+          name: "Carrello di servizio",
+          spec: "Appoggio mobile tra cucina e tavolo",
+          priceRange: "€25 – €399",
+          options: [
+            { store: "Westwing", label: "Carrello in legno Libby quercia scura (100×52×75 cm)", price: "€399", url: "https://www.westwing.it/wooden-serving-trolley-libby-in-brown-en-25wes64305.html?simple=DEQ25WES64305-222517" },
+            { store: "IKEA", label: "NISSAFORS carrello nero (50,5×30×83 cm)", price: "€25", url: "https://www.ikea.com/it/it/p/nissafors-carrello-nero-20399777/" }
           ]
         }
       ]
@@ -858,6 +882,7 @@ window.CASA_DATA = {
           priceRange: "€379 – €399",
           matchNote: "Confermata — poltrona lounge",
           options: [
+            { store: "Westwing", label: "Poltrona Theo ciniglia verde salvia, gambe in frassino (86×80×80 cm)", price: "€669", url: "https://www.westwing.it/armchair-theo-2-en-24wes44299.html" },
             { store: "Westwing", label: "Poltrona lounge in bouclé bianco latte / legno scuro Mikkel", price: "€379", url: "https://www.westwing.it/poltroncina-in-boucle-mikkel-158924.html" },
             { store: "Maisons du Monde", label: "Poltrona tessuto grigio chiaro e legno scuro Nebi", price: "€399", url: "https://www.maisonsdumonde.com/IT/it/p/poltrona-a-tre-gambe-in-tessuto-grigio-chiaro-tramato-e-legno-massello-di-faggio-scuro-nebi-253770.htm" }
           ]
@@ -905,6 +930,15 @@ window.CASA_DATA = {
           options: [
             { store: "La Redoute", label: "Scrivania impiallacciata in noce ante in vetro rigato Dello (145×70×75 cm)", price: "€479", url: "https://www.laredoute.it/ppdp/prod-351469352.aspx" },
             { store: "La Redoute", label: "Scrivania in noce impiallacciata gambe nichel Jackson (145×71×77 cm)", price: "€1.019", url: "https://www.laredoute.it/ppdp/prod-350311228.aspx" }
+          ]
+        },
+        {
+          id: "stu-sedia",
+          name: "Sedia da scrivania",
+          spec: "Girevole, regolabile in altezza",
+          priceRange: "€129",
+          options: [
+            { store: "Westwing", label: "Sedia da scrivania Winslow similpelle nocciola, regolabile (45×58×93–103 cm)", price: "€129", url: "https://www.westwing.it/sedia-da-ufficio-girevole-in-similpelle-winslow-109632.html" }
           ]
         },
         {
@@ -1182,7 +1216,7 @@ window.CASA_DATA = {
       renders: { a: shots(["r4a-01", "r4a-02", "r4b-01"], ["Pranzo e lounge", "Tavolo davanti al balcone", "Divano nella nicchia"]) },
       today: today("salone", ["Portafinestra sul balcone", "Portafinestra", "Portafinestra di sera", "Pranzo verso il lounge", "Zona lounge", "Alcova e finestra interna", "Parete della nicchia", "Nicchia e portafinestra"]) },
     { key: "cucina", name: "Cucina", area: "11,2 m²", list: ["cucina"], poly: { a: "cucina", b: "cucina" }, shop: "r5-02",
-      renders: { a: shots(["r5-02", "r5-01"], ["Tavolo e sedie con braccioli", "Dispensa accanto al frigo"]) },
+      renders: { a: shots(["r5-02", "r5-03"], ["Tavolo e sedie con braccioli", "Dispensa, carrello e frigo"]) },
       today: today("cucina", ["Vista frontale", "Basi, pensili e forno", "Forno e finestrella", "Cucina e finestra", "Finestra e forno", "Finestra e frigorifero", "Parete del frigorifero", "Frigorifero"]) },
     { key: "bagno", name: "Bagno", area: "7,2 m²", list: ["bagno-principale"], poly: { a: "bagno", b: "bagno" }, shop: "r6-01",
       renders: { a: shots(["r6-01", "r6-02"], ["Mobile sospeso in noce", "Finestra e scaldasalviette"]) },
@@ -1212,23 +1246,26 @@ window.CASA_DATA = {
     "bo-colonna-lavatrice": ["Colonna lavatrice", "mobile colonna lavatrice asciugatrice rovere 70x65x190 cm"],
     "bo-colonna-laterale": ["Colonna stretta", "colonna bagno rovere 30 cm altezza 180 cm"],
     "lounge-poltrona": ["Poltrona", "poltrona lounge bouclé bianca legno scuro"],
+    "lounge-pouf": ["Pouf", "pouf annodato terracotta"],
     "lounge-tavolino": ["Tavolino", "tavolino basso ovale noce"],
     "lounge-sospensione": ["Lampada lounge", "lampada sospensione vetro opalino ottone"],
     "pranzo-madia": ["Madia", "madia bassa noce 180 cm"],
     "pranzo-tavolo": ["Tavolo", "tavolo pranzo allungabile noce 6 posti"],
-    "pranzo-sedie": ["6 sedie", "sedia con braccioli bouclé legno"],
+    "pranzo-sedie": ["6 sedie", "sedia imbottita con braccioli beige"],
     "pranzo-lampadario": ["Lampadario", "lampadario sfere vetro opale ottone"],
     "cucina-colonna": ["Dispensa", "colonna dispensa cucina antracite opaco 60 cm"],
-    "cucina-sedie": ["2 sedie", "sedia con braccioli bouclé legno"],
+    "cucina-sedie": ["2 sedie", "sedia imbottita con braccioli bianco legno scuro"],
+    "cucina-carrello": ["Carrello", "carrello di servizio legno cucina"],
     "bp-mobile": ["Mobile lavabo", "mobile bagno sospeso 80 cm noce 2 cassetti con lavabo"],
     "cam-guardaroba": ["Armadio", "armadio ante scorrevoli effetto rovere 150 cm"],
     "cam-comodini": ["2 comodini", "comodino noce con cassetto"],
     "cam-lampada": ["Lampada", "lampada sospensione vetro opalino globo"],
     "tv-divano": ["Divano", "divano angolare beige sfoderabile 4 posti"],
-    "tv-poltrona": ["Poltrona", "poltrona lounge bouclé bianca legno scuro"],
+    "tv-poltrona": ["Poltrona", "poltrona ciniglia verde salvia legno"],
     "tv-lampada": ["Lampada", "lampada sospensione vetro opalino globo"],
     "stu-scaffale": ["Libreria", "libreria rovere 120x40x188 cm"],
     "stu-scrivania": ["Scrivania", "scrivania noce 145 cm"],
+    "stu-sedia": ["Sedia scrivania", "sedia scrivania girevole similpelle cognac"],
     "stu-divanoletto": ["Divano letto", "divano letto beige apertura italiana 3 posti"]
   };
   const gShop = (q) => "https://www.google.com/search?tbm=shop&hl=it&gl=it&q=" + encodeURIComponent(q);
@@ -1249,6 +1286,16 @@ window.CASA_DATA = {
     "bianco-marrone-azzurro": IK + "stockholm-2025-tappeto-tessitura-piatta-bianco-marrone-azzurro-tessuto-a-mano__1290820_pe934750_s5.jpg?f=s",
     "verde-bianco-nero": IK + "stockholm-2025-tappeto-tessitura-piatta-verde-bianco-nero-tessuto-a-mano__1290824_pe934752_s5.jpg?f=s",
     "a-righe-nero-bianco": IK + "stockholm-tappeto-tessitura-piatta-fatto-a-mano-a-righe-nero-bianco-sporco__56123_pe161531_s5.jpg?f=s",
+    "felicia-with-armrests": SH + "DEQ25WES39901-530705_4bfef7218d026a77bb36e2616e70f32f_dtl_1.jpg?width=400",
+    "nik-164176": SH + "DEQ24WES17744-211976_1d6551aa036ba9f20854639bcd21fa65_dtl_1.jpg?width=400",
+    "gali-156718": SH + "DEQ23WES18745-201212_b28273dc5f516af7286d37e9546e7982_dtl_1.jpg?width=400",
+    "winslow-109632": SH + "DEQ19ACT54014-137521_6cebf8101b21e79d82612b15fc607c2a_dtl_1.jpg?width=400",
+    "armchair-theo-2": SH + "DEQ24WES44299-221886_b4216b106cbb08479f38ce14a293ac58_dtl_1.jpg?width=400",
+    "twist-146990": SH + "DEQ22WES18321-187193_c5d3daef87bce2583069e763de1b5a89_dtl_1.jpg?width=400",
+    "serving-trolley-libby": SH + "DEQ25WES64305-222517_e4734c250ee1fda1d48971f48583ab82_dtl_1.jpg?width=400",
+    "console-table-jackson": SH + "DEQ25WES10311-010075_07852eeec6285e94869cba18a93fa1f9_dtl_1.jpg?width=400",
+    "anouk-158288": SH + "DEQ23WES86243-203422_2707a84eefaf69bcc95dae97938ebaa3_dtl_1.jpg?width=400",
+    "nissafors-carrello-nero": IK + "nissafors-carrello-nero__0672522_pe716744_s5.jpg?f=s",
     "grover-113349": SH + "DEQ19WES45254-142177_ac929ce8136a09a756146a8ef7b1309e_dtl_1.jpg?width=400",
     "atlanta-143444": SH + "DEQ22WES82945-181448_34d9b1575167009f0a6889eb843ddb73_dtl_1.jpg?width=400",
     "candela-en-24wes95127": SH + "DEQ24WES95127-218021_54fb3f429b8ee141095b96f0b635d64d_dtl_1.jpg?width=400",
