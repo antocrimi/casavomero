@@ -2,14 +2,13 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="googlebot" content="noindex, nofollow" />
   <title>Nonni Club — Via Santo Stefano 23</title>
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <meta name="theme-color" content="#ffffff" />
   <meta name="description" content="Il progetto di arredo della nuova casa in Via Santo Stefano 23 al Vomero: planimetria, stanze, arredi e budget." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nonni Club" />
@@ -241,11 +240,11 @@ button, input { font-family: inherit; }
 body { font-size: 17px; }
 .app-header { position: fixed; top: 0; left: 0; right: 0; z-index: 40; pointer-events: none; }
 .app-header-in {
-  pointer-events: auto; max-width: 1400px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 10px; min-height: 60px;
+  pointer-events: auto; max-width: 1400px; margin: 0 auto; padding: calc(10px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) 10px calc(16px + env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 10px; min-height: 60px;
   transition: background .25s, box-shadow .25s, margin .25s, border-radius .25s, max-width .25s;
 }
 .app-header.float .app-header-in {
-  margin: 8px auto 0; max-width: min(1400px, calc(100% - 16px)); min-height: 56px; padding: 6px 8px 6px 14px;
+  margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0; max-width: min(1400px, calc(100% - 16px)); min-height: 56px; padding: 6px 8px 6px 14px;
   background: rgba(255, 255, 255, 0.9); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px);
   border-radius: 18px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
 }
@@ -261,7 +260,8 @@ body { font-size: 17px; }
 .app-header.on-photo .brand svg path { fill: #fff; }
 .app-header.on-photo .nav a svg { filter: drop-shadow(0 1px 6px rgba(0,0,0,.35)); }
 .app-header.on-photo .nav a[aria-current="page"] { background: rgba(255,255,255,.2); color: #fff; }
-main { padding-top: 76px; }
+main { padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
+.app-header.float::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: env(safe-area-inset-top, 0px); background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 
 .page { max-width: 1400px; margin: 0 auto; padding: 0 16px 80px; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 14px; }
@@ -286,7 +286,7 @@ main { padding-top: 76px; }
 .car-count { position: absolute; right: 12px; top: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
 .car-cap { position: absolute; left: 12px; bottom: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: 14px; font-weight: 600; padding: 5px 11px; border-radius: 999px; pointer-events: none; }
 /* ---------- Hero 3 · Copertina ---------- */
-.cover { position: relative; margin: -76px -16px 0; height: min(83svh, 160vw); min-height: 450px; max-height: 1000px; overflow: hidden; background: #222; color: #fff; }
+.cover { position: relative; margin: calc(-76px - env(safe-area-inset-top, 0px)) -16px 0; height: calc(min(83svh, 160vw) + env(safe-area-inset-top, 0px)); min-height: 450px; max-height: 1000px; overflow: hidden; background: #222; color: #fff; }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
 .cover img.on { opacity: 1; animation: kb 9s ease-out both; }
 @keyframes kb { from { transform: scale(1.07); } to { transform: scale(1); } }
@@ -404,7 +404,7 @@ details.more[open] summary::after { content: "−"; }
   .page-head h1, .page-head h2 { font-size: 32px; }
   .hero-title h1 { font-size: 34px; }
   .carousel .car-track > button { aspect-ratio: 16 / 8; }
-  .cover { margin: -76px -28px 0; height: min(89vh, 880px); }
+  .cover { margin: calc(-76px - env(safe-area-inset-top, 0px)) -28px 0; height: min(89vh, 880px); }
   .cover-text { left: 48px; bottom: 48px; }
   .cover .hero-all { display: inline-flex; right: 48px; bottom: 48px; top: auto; }
   .chips { margin: 0 0 16px; padding: 2px 0; flex-wrap: wrap; }
