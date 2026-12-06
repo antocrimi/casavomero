@@ -266,7 +266,7 @@ main { padding-top: 76px; }
 .page { max-width: 1400px; margin: 0 auto; padding: 0 16px 80px; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 14px; }
 .page-head h1, .page-head h2 { font-size: 26px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
-.icon-text { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.icon-text { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: var(--surface); color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .icon-text svg { width: 20px; height: 20px; flex-shrink: 0; }
 .icon-text.round { width: 44px; padding: 0; justify-content: center; }
 
@@ -286,7 +286,7 @@ main { padding-top: 76px; }
 .car-count { position: absolute; right: 12px; top: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
 .car-cap { position: absolute; left: 12px; bottom: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: 14px; font-weight: 600; padding: 5px 11px; border-radius: 999px; pointer-events: none; }
 /* ---------- Hero 3 · Copertina ---------- */
-.cover { position: relative; margin: -76px -16px 0; height: min(66svh, 128vw); min-height: 420px; max-height: 1000px; overflow: hidden; background: #222; color: #fff; }
+.cover { position: relative; margin: -76px -16px 0; height: min(83svh, 160vw); min-height: 450px; max-height: 1000px; overflow: hidden; background: #222; color: #fff; }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
 .cover img.on { opacity: 1; animation: kb 9s ease-out both; }
 @keyframes kb { from { transform: scale(1.07); } to { transform: scale(1); } }
@@ -404,12 +404,12 @@ details.more[open] summary::after { content: "−"; }
   .page-head h1, .page-head h2 { font-size: 32px; }
   .hero-title h1 { font-size: 34px; }
   .carousel .car-track > button { aspect-ratio: 16 / 8; }
-  .cover { margin: -76px -28px 0; height: min(78vh, 760px); }
+  .cover { margin: -76px -28px 0; height: min(89vh, 880px); }
   .cover-text { left: 48px; bottom: 48px; }
   .cover .hero-all { display: inline-flex; right: 48px; bottom: 48px; top: auto; }
   .chips { margin: 0 0 16px; padding: 2px 0; flex-wrap: wrap; }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; overflow: visible; }
-  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .plans { max-width: 760px; }
   .pal { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
   .pal-walls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .pal-walls .ph { aspect-ratio: 4 / 5; }
@@ -471,7 +471,6 @@ details.more[open] summary::after { content: "−"; }
         <a class="brand" href="#galleria" aria-label="Nonni Club"><svg viewBox="7 4 18 24" aria-hidden="true"><path fill-rule="evenodd" fill="#b4533c" d="M7 28V13A9 9 0 0 1 25 13V28ZM12 28V13A4 4 0 0 1 20 13V28Z"/></svg><span>Nonni Club</span></a>
         <nav class="nav" aria-label="Sezioni">
           <a href="#galleria" data-tab="galleria" aria-label="Galleria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>Galleria</span></a>
-          <a href="#planimetria" data-tab="planimetria" aria-label="Planimetria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h7v9M14 3v8h7"/></svg><span>Planimetria</span></a>
           <a href="#acquisti" data-tab="acquisti" aria-label="Acquisti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Acquisti</span></a>
         </nav>
       </div>
@@ -486,13 +485,11 @@ details.more[open] summary::after { content: "−"; }
         </div>
         <div class="chips" id="g-chips" role="group" aria-label="Filtra per stanza"></div>
         <div class="grid" id="g-grid"></div>
-        <div class="page-head"><h2>Palette</h2></div>
+        <div class="page-head"><h2>Palette</h2><a class="icon-text" id="dl-pal" href="images/download/nonni-club-palette.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica tutte</a></div>
         <div class="chips" id="p-chips" role="group" aria-label="Scegli la palette"></div>
         <div id="palette"></div>
-      </section>
-
-      <section class="page" data-panel="planimetria" aria-label="Planimetria" hidden>
-        <div class="page-head"><h1>Planimetria</h1></div>
+        <div class="page-head" id="planimetrie"><h2>Planimetrie</h2><a class="icon-text" id="dl-plans" href="images/download/nonni-club-planimetrie.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica tutte</a></div>
+        <div class="chips" id="pl-chips" role="group" aria-label="Scegli la pianta"></div>
         <div class="plans" id="plans"></div>
       </section>
 
@@ -578,9 +575,7 @@ window.CASA_DATA = {
           matchNote: "Confermata — profondità 28 cm e finitura noce",
           options: [
             { store: "Westwing", label: "Consolle Jackson effetto marmo bianco, quercia marrone (100×29×76 cm)", price: "€309", url: "https://www.westwing.it/console-table-jackson-with-marble-effect-top-en-25wes10311.html?simple=DEQ25WES10311-010075" },
-            { store: "Westwing", label: "Consolle in vetro Anouk marrone trasparente (120×40×75 cm)", price: "€479", url: "https://www.westwing.it/consolle-in-vetro-anouk-158288.html" },
-            { store: "La Redoute", label: "Consolle parete noce massello Iloss (120×28×80 cm)", price: "€472", url: "https://www.laredoute.it/ppdp/prod-350279914.aspx" },
-            { store: "La Redoute", label: "Consolle in noce 2 cassetti Oreko", price: "€320", url: "https://www.laredoute.it/ppdp/prod-350254437.aspx" }
+            { store: "Westwing", label: "Consolle in vetro Anouk marrone trasparente (120×40×75 cm)", price: "€479", url: "https://www.westwing.it/consolle-in-vetro-anouk-158288.html" }
           ]
         },
         {
@@ -689,6 +684,7 @@ window.CASA_DATA = {
           priceRange: "€45 – €179",
           matchNote: "Confermata — vetro opalino diffuso",
           options: [
+            { store: "At Ease", label: "Lampada a sospensione in vetro Art Déco Hanna (Ø 30 cm)", price: "€108", url: "https://www.ateasehomelife.com/it/products/hanna-art-deco-glass-pendant-light?variant=48519554466113" },
             { store: "IKEA", label: "MUDDERVERK sospensione ottone / vetro bianco opalino (Ø 29 cm)", price: "€45", url: "https://www.ikea.com/it/it/p/mudderverk-lampada-a-sospensione-ottone-bianco-opalino-vetro-10549409/" },
             { store: "Westwing", label: "Lampada a sospensione cluster in vetro opale Candela", price: "€179", url: "https://www.westwing.it/opal-glass-cluster-pendant-lamp-candela-en-24wes95127.html" }
           ]
@@ -722,9 +718,8 @@ window.CASA_DATA = {
           priceRange: "€197,50 – €1.007",
           matchNote: "Confermata — nuova madia in noce",
           options: [
-            { store: "La Redoute", label: "Credenza 4 ante impiallacciata in noce Pontez (200×45×74,6 cm)", price: "€699", url: "https://www.laredoute.it/ppdp/prod-350345304.aspx" },
-            { store: "La Redoute", label: "Mobile credenza impiallacciato noce Larsen (180×44×79 cm)", price: "€1.007", url: "https://www.laredoute.it/ppdp/prod-350233621.aspx" },
-            { store: "IKEA", label: "BESTÅ credenza con cassetti, Lappviken effetto noce / gambe Stubbarp (180×42×74 cm)", price: "€197,50", url: "https://www.ikea.com/it/it/p/besta-mobili-con-cassetti-marrone-nero-lappviken-stubbarp-effetto-noce-s49612211/" }
+            { store: "IKEA", label: "BESTÅ credenza con cassetti, Lappviken effetto noce / gambe Stubbarp (180×42×74 cm)", price: "€197,50", url: "https://www.ikea.com/it/it/p/besta-mobili-con-cassetti-marrone-nero-lappviken-stubbarp-effetto-noce-s49612211/" },
+            { store: "Westwing", label: "Credenza Wisp quercia scura, frontale imbottito taupe (180×45×75 cm)", price: "€939", url: "https://www.westwing.it/fsc-wisp-sideboard-180x45x75cm-brown-en-25wes25432.html" }
           ]
         },
         {
@@ -748,8 +743,8 @@ window.CASA_DATA = {
           options: [
             { store: "Westwing", label: "Sedia imbottita con braccioli Felicia beige chiaro, metallo marrone scuro (€169 cad. × 6)", price: "€1.014", url: "https://www.westwing.it/felicia-with-armrests-ote-top-120-ral-8025-metal-color-en-25wes39901.html" },
             { store: "Westwing", label: "Sedia con braccioli in bouclé Celia (€199 cad. × 6)", price: "€1.194", url: "https://www.westwing.it/poltrona-con-braccioli-celia-di-design-moderno-118381.html" },
-            { store: "Westwing", label: "Sedia in legno con rivestimento in bouclé Maia (€239 cad. × 6)", price: "€1.434", url: "https://www.westwing.it/sedie-braccioli/~boucl%C3%A9/" },
-            { store: "Westwing", label: "Sedia con braccioli in bouclé Mairo (€279 cad. × 6)", price: "€1.674", url: "https://www.westwing.it/sedie-braccioli/~boucl%C3%A9/" }
+            { store: "Westwing", label: "Sedia con braccioli bouclé Nik verde salvia, quercia (€219 cad. × 6)", price: "€1.314", url: "https://www.westwing.it/sedia-con-braccioli-con-rivestimento-boucle-nik-164180.html" },
+            { store: "Westwing", label: "Sedia imbottita con braccioli Sissi bianco crema, quercia chiara (€299 cad. × 6)", price: "€1.794", url: "https://www.westwing.it/sedia-con-braccioli-con-imbottitura-sissi-142842.html" }
           ]
         },
         {
@@ -759,6 +754,8 @@ window.CASA_DATA = {
           priceRange: "€179 – €249",
           matchNote: "Confermata — sfere in vetro opalino",
           options: [
+            { store: "lampade.it", label: "Lampada a sospensione Lindby Isamer opalino/ottone (130 cm)", price: "€168,90", url: "https://www.lampade.it/p/lampada-a-sospensione-lindby-isamer-opalino-ottone-lunghezza-130-cm-10058017.html" },
+            { store: "Beliani", label: "Lampada a sospensione 7 luci Karla metallo oro (109×122 cm)", price: "prezzo sul sito", url: "https://www.beliani.it/lampada-a-sospensione-a-7-luci-metallo-oro-karla.html" },
             { store: "Westwing", label: "Lampada a sospensione cluster in vetro opale Candela", price: "€179", url: "https://www.westwing.it/opal-glass-cluster-pendant-lamp-candela-en-24wes95127.html" },
             { store: "Westwing", label: "Lampada a sospensione grande con sfere in vetro opale Grover", price: "€249", url: "https://www.westwing.it/lampada-a-sospensione-con-sfere-di-vetro-grover-113349.html" },
             { store: "Westwing", label: "Lampadario grande a sfere di vetro Carey (Ø 61 cm)", price: "€489", url: "https://www.westwing.it/en/large-glass-ball-pendant-lamp-carey-en-23wes35189.html" }
@@ -805,7 +802,7 @@ window.CASA_DATA = {
             { store: "Westwing", label: "Sedia imbottita con braccioli Nik bianco latte, rovere scuro (€219 cad. × 2)", price: "€438", url: "https://www.westwing.it/sedia-con-braccioli-con-imbottitura-nik-164176.html" },
             { store: "Westwing", label: "Sedia imbottita con braccioli Gali bianco latte, legno scuro (€299 cad. × 2)", price: "€598", url: "https://www.westwing.it/poltrona-con-braccioli-con-seduta-imbottita-gali-156718.html" },
             { store: "Westwing", label: "Sedia con braccioli in bouclé Celia (€199 cad. × 2)", price: "€398", url: "https://www.westwing.it/poltrona-con-braccioli-celia-di-design-moderno-118381.html" },
-            { store: "Westwing", label: "Sedia in legno con rivestimento in bouclé Maia (€239 cad. × 2)", price: "€478", url: "https://www.westwing.it/sedie-braccioli/~boucl%C3%A9/" }
+            { store: "Westwing", label: "Sedia imbottita con braccioli Sissi bianco crema, quercia chiara (€299 cad. × 2)", price: "€598", url: "https://www.westwing.it/sedia-con-braccioli-con-imbottitura-sissi-142842.html" }
           ]
         },
         {
@@ -839,7 +836,6 @@ window.CASA_DATA = {
           matchNote: "Confermata — larghezza ~80 cm",
           options: [
             { store: "Deghi", label: "Mobile bagno sospeso 80 cm 2 cassetti noce maya maniglia oro e lavabo Pulia", price: "€346", url: "https://www.deghi.it/mobile-bagno-sospeso-80-cm-2-cassetti-noce-maya-con-maniglia-oro-e-lavabo-pulia" },
-            { store: "IKEA", label: "Linea ÄNGSJÖN mobili per lavabo bagno (80–82 cm, rovere / rovere marrone)", price: "€339 – €405", url: "https://www.ikea.com/it/it/cat/mobili-per-lavabo-da-bagno-20720/" },
             { store: "Leroy Merlin", label: "Mobile bagno BEQUIA noce 80 cm, 2 cassetti, lavabo in porcellana", price: "€331", url: "https://www.leroymerlin.it/prodotti/mobile-da-bagno-bequia-noce-80cm-2-cassetti-lavabo-1-vasca-porcellana-91639984.html" }
           ]
         },
@@ -1049,8 +1045,8 @@ window.CASA_DATA = {
           priceRange: "€479 – €1.019",
           matchNote: "Confermata — finitura noce",
           options: [
-            { store: "La Redoute", label: "Scrivania impiallacciata in noce ante in vetro rigato Dello (145×70×75 cm)", price: "€479", url: "https://www.laredoute.it/ppdp/prod-351469352.aspx" },
-            { store: "La Redoute", label: "Scrivania in noce impiallacciata gambe nichel Jackson (145×71×77 cm)", price: "€1.019", url: "https://www.laredoute.it/ppdp/prod-350311228.aspx" }
+            { store: "Westwing", label: "Scrivania in legno Renee marrone (110×60×77 cm)", price: "€389", url: "https://www.westwing.it/scrivania-in-legno-marrone-renee-163372.html" },
+            { store: "Westwing", label: "Scrivania in noce dalla forma organica Feve, Ferm Living (117×60×73 cm)", price: "€1.099", url: "https://www.westwing.it/scrivania-in-legno-di-noce-dalla-forma-organica-feve-165652.html" }
           ]
         },
         {
@@ -1496,6 +1492,14 @@ window.CASA_DATA = {
     "billy-oxberg-libreria-con-ante-effetto-rovere": IK + "billy-oxberg-libreria-con-ante-effetto-rovere__1178872_pe895757_s5.jpg?f=s",
     "langfjaell": IK + "langfjaell-sedia-per-riunioni-con-braccioli-gunnared-beige-nero__0725422_pe734854_s5.jpg?f=s",
     "forsa-lampada-da-lavoro-nero": IK + "forsa-lampada-da-lavoro-nero__0609293_pe684430_s5.jpg?f=s",
+    "lindby-isamer": "https://lw-cdn.com/images/3789E5849E44/k_33082145798eff6c41340477d9da3c8f;w_535;h_535;q_90/10058017.jpg",
+    "metallo-oro-karla": "https://pictureserver.net/pic_storage/pic/55/24/undef_src_sa_picid_987799_x_376_type_whitesh_image.webp?ver=10",
+    "hanna-art-deco": "https://www.ateasehomelife.com/cdn/shop/files/Hanna_Art_Deco_Glass_Pendant_Light_6.webp?v=1781693266&width=400",
+    "fsc-wisp-sideboard": SH + "DEQ25WES25432-238510_be152a48a3c49e8f09d8dc2d2cc16b75_dtl_1.jpg?width=400",
+    "renee-163372": SH + "DEQ24WES02207-211027_29b7b009ff40c5840d5c6abe4bee6d62_dtl_1.jpg?width=400",
+    "feve-165652": SH + "DEQ24FER09183-214091_4b641b8f45cb90a7276f30b17e6a074c_dtl_1.jpg?width=400",
+    "rivestimento-boucle-nik-164180": SH + "DEQ24WES60227-211980_270fcf89867d30c85b0fdb8b2fa3c0f5_dtl_1.jpg?width=400",
+    "sissi-142842": SH + "DEQ22WES39674-180607_f304db6dcbb48b691b58826079dd36f6_dtl_1.jpg?width=400",
     "felicia-with-armrests": SH + "DEQ25WES39901-530705_4bfef7218d026a77bb36e2616e70f32f_dtl_1.jpg?width=400",
     "nik-164176": SH + "DEQ24WES17744-211976_1d6551aa036ba9f20854639bcd21fa65_dtl_1.jpg?width=400",
     "gali-156718": SH + "DEQ23WES18745-201212_b28273dc5f516af7286d37e9546e7982_dtl_1.jpg?width=400",
@@ -1534,7 +1538,7 @@ window.CASA_DATA = {
   const itemsOfRoom = (r) => r.list.flatMap((id) => (DATA_ROOMS[id] ? DATA_ROOMS[id].items : []));
   const roomSum = (r) => itemsOfRoom(r).reduce((s, it) => s + priceOf(it.options[baseIndex(it)]), 0);
 
-  const state = { tab: null, gFilter: "all", sRoom: "salone" };
+  const state = { tab: null, gFilter: "all", sRoom: "salone", plan: "a" };
 
   // ---- carosello (stessa navigazione ovunque) ----
   function carousel(list, title, opts = {}) {
@@ -1637,13 +1641,15 @@ window.CASA_DATA = {
     { v: "b", name: "Progetto B", src: "images/floorplan-design-b.webp", dl: "images/download/pianta-progetto-b.jpg" }
   ];
   function renderPlans() {
+    const chips = document.getElementById("pl-chips");
+    chips.innerHTML = PLANS.map((p) => `<button type="button" data-v="${p.v}" aria-pressed="${p.v === state.plan}">${p.name}</button>`).join("");
+    chips.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.plan = b.dataset.v; renderPlans(); }));
     const host = document.getElementById("plans");
     host.innerHTML = "";
-    PLANS.forEach((p) => {
+    PLANS.filter((p) => p.v === state.plan).forEach((p) => {
       const card = document.createElement("article");
       card.className = "plan-card";
-      card.innerHTML = `<div class="plan-head"><h2>${p.name}</h2><a class="icon-text round" href="${p.dl}" download aria-label="Scarica la pianta ${p.name}">${ICON.dl}</a></div>
-        <div class="plan-box"><img src="${p.src}" alt="Pianta ${p.name}" width="1600" height="1886" loading="lazy" /><svg class="plan-svg" viewBox="0 0 1600 1886"></svg></div>`;
+      card.innerHTML = `<div class="plan-box"><img src="${p.src}" alt="Pianta ${p.name}" width="1600" height="1886" loading="lazy" /><svg class="plan-svg" viewBox="0 0 1600 1886"></svg></div>`;
       const svg = card.querySelector(".plan-svg");
       const v = p.v === "0" ? "a" : p.v;
       const tags = TAG[p.v === "0" ? "0" : "f"];
@@ -1784,17 +1790,18 @@ window.CASA_DATA = {
     else if (e.key === "Escape" && !sheet.hidden) closeRoom();
   });
 
-  // ---- pagine (#galleria, #planimetria, #acquisti-cucina) ----
+  // ---- pagine (#galleria, #planimetria = sezione in Galleria, #acquisti-cucina) ----
   function route() {
     const [tab, sub] = (location.hash.replace("#", "") || "galleria").split("-");
-    const t = ["galleria", "planimetria", "acquisti"].includes(tab) ? tab : "galleria";
+    const t = tab === "acquisti" ? "acquisti" : "galleria";
     if (!viewer.hidden) closeViewer();
     if (!sheet.hidden) { sheet.classList.remove("open"); scrim.classList.remove("open"); sheet.hidden = true; scrim.hidden = true; }
     document.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== t; });
     document.querySelectorAll("[data-tab]").forEach((a) => { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (t === "acquisti") { if (sub && byKey(sub)) state.sRoom = sub; renderShop(); }
     state.tab = t;
-    window.scrollTo(0, 0);
+    const plansHead = document.getElementById("planimetrie");
+    if (tab === "planimetria" && plansHead) window.scrollTo(0, plansHead.getBoundingClientRect().top + window.scrollY - 90); else window.scrollTo(0, 0);
     paintHeader();
   }
 
