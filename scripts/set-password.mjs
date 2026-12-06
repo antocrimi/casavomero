@@ -28,7 +28,13 @@ content = content.replace(/passwordHash:\s*"[^"]*"/, `passwordHash: "${hash}"`);
 content = content.replace(/Password iniziale di test:[^\n]*/, "Password personalizzata aggiornata tramite scripts/set-password.mjs.");
 
 fs.writeFileSync(configPath, content, "utf8");
+
+// Cache-bust config.js in index.html so browsers pick up the new hash at once.
+const indexPath = path.resolve(__dirname, "../index.html");
+let html = fs.readFileSync(indexPath, "utf8");
+html = html.replace(/js\/config\.js(\?v=[0-9a-f]*)?"/, `js/config.js?v=${hash.slice(0, 8)}"`);
+fs.writeFileSync(indexPath, html, "utf8");
 console.log("Password aggiornata con successo in js/config.js!");
 console.log("  Salt:", salt);
 console.log("  SHA-256:", hash);
-console.log("\nProssimo passo: git add js/config.js && git commit -m 'Update family password' && git push");
+console.log("\nProssimo passo: git add js/config.js index.html && git commit -m 'Update family password' && git push");
