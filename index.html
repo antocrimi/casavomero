@@ -360,6 +360,7 @@ main { padding-top: 76px; }
 /* ---------- Acquisti ---------- */
 .shop-hero { margin-bottom: 18px; }
 .item-row { margin: 0 0 22px; }
+.item-sub { margin: -6px 0 10px; font-size: 14px; color: var(--muted); }
 .item-row h3 { font-size: 18px; margin: 0 0 10px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
 .cards { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 4px; scroll-padding-inline: 16px; }
 .cards::-webkit-scrollbar { display: none; }
@@ -533,7 +534,7 @@ window.CASA_DATA = {
     area: "111,63 m² netti",
     view: "Vista Capri & Golfo",
     servicesTotal: 1180,
-    budgetCap: 10000
+    budgetCap: null
   },
   gallery: [
     { id: "ingresso-01", roomId: "ingresso", group: "ingresso", roomLabel: "Ingresso", title: "Panca e finestra interna", caption: "Luce dal salone fino all'ingresso.", file: "images/r9-01.webp", stem: "r9-01" },
@@ -580,6 +581,25 @@ window.CASA_DATA = {
             { store: "Westwing", label: "Consolle in vetro Anouk marrone trasparente (120×40×75 cm)", price: "€479", url: "https://www.westwing.it/consolle-in-vetro-anouk-158288.html" },
             { store: "La Redoute", label: "Consolle parete noce massello Iloss (120×28×80 cm)", price: "€472", url: "https://www.laredoute.it/ppdp/prod-350279914.aspx" },
             { store: "La Redoute", label: "Consolle in noce 2 cassetti Oreko", price: "€320", url: "https://www.laredoute.it/ppdp/prod-350254437.aspx" }
+          ]
+        },
+        {
+          id: "ing-panca",
+          name: "Panca sotto la finestra",
+          spec: "110–142 cm, sotto la finestra da 2,64 m",
+          options: [
+            { store: "IKEA", label: "SKOGSTA panca con contenitore acacia/nero (120×46×45 cm)", price: "€139", url: "https://www.ikea.com/it/it/p/skogsta-panca-con-contenitore-acacia-nero-10593807/" },
+            { store: "IKEA", label: "STOCKHOLM 2025 scaffale/panca impiallacciatura di rovere (180×41×44 cm)", price: "€299", url: "https://www.ikea.com/it/it/p/stockholm-2025-scaffale-panca-impiallacciatura-di-rovere-90586515/" },
+            { store: "IKEA", label: "STOCKHOLM 2025 panca con cuscino (189×66 cm)", price: "€449", url: "https://www.ikea.com/it/it/p/stockholm-2025-panca-con-cuscino-s09563953/" }
+          ]
+        },
+        {
+          id: "ing-applique",
+          name: "Applique da parete",
+          spec: "Ottone e vetro, IP44, luce calda 2700K",
+          options: [
+            { store: "Leroy Merlin", label: "Applique Dipsy ottone, paralume trasparente IP44 (Ø 10,8 × 20 cm)", price: "€22,99", url: "https://www.leroymerlin.it/prodotti/applique-dipsy-glamour-ottone-paralume-trasparente-ip44-e14-inspire-92472003.html" },
+            { store: "Leroy Merlin", label: "Applique Tonda bianco IP44 (Ø 18,5 cm)", price: "€6,99", url: "https://www.leroymerlin.it/prodotti/applique-tonda-bianco-ip44-e27-36325730.html" }
           ]
         }
       ]
@@ -647,7 +667,8 @@ window.CASA_DATA = {
           spec: "Accento colore terracotta vicino alla poltrona",
           priceRange: "€169",
           options: [
-            { store: "Westwing", label: "Pouf annodato Twist jersey terracotta (54×51×45 cm)", price: "€169", url: "https://www.westwing.it/pouf-a-nodo-rosso-rugginne-twist-146990.html?simple=DEQ22WES18321-187193" }
+            { store: "Westwing", label: "Pouf annodato Twist jersey terracotta (54×51×45 cm)", price: "€169", url: "https://www.westwing.it/pouf-a-nodo-rosso-rugginne-twist-146990.html?simple=DEQ22WES18321-187193" },
+            { store: "Westwing", label: "Pouf in bouclé Alto verde scuro (Ø 42 × 47 cm)", price: "€109", url: "https://www.westwing.it/sgabello-boucle-alto-134454.html?simple=DEQ21WES22157-169462" }
           ]
         },
         {
@@ -670,6 +691,15 @@ window.CASA_DATA = {
           options: [
             { store: "IKEA", label: "MUDDERVERK sospensione ottone / vetro bianco opalino (Ø 29 cm)", price: "€45", url: "https://www.ikea.com/it/it/p/mudderverk-lampada-a-sospensione-ottone-bianco-opalino-vetro-10549409/" },
             { store: "Westwing", label: "Lampada a sospensione cluster in vetro opale Candela", price: "€179", url: "https://www.westwing.it/opal-glass-cluster-pendant-lamp-candela-en-24wes95127.html" }
+          ]
+        },
+        {
+          id: "salone-tende",
+          name: "Tende",
+          spec: "145×300 cm per finestra, lino velato o semioscurante",
+          options: [
+            { store: "IKEA", label: "DYTÅG tenda lino bianco, 2 teli (145×300 cm)", price: "€89,95", url: "https://www.ikea.com/it/it/p/dytag-tenda-2-teli-bianco-con-nastro-arricciatende-20466719/" },
+            { store: "IKEA", label: "MAJGULL tenda semioscurante beige, 2 teli (145×300 cm)", price: "€69,95", url: "https://www.ikea.com/it/it/p/majgull-tenda-semioscurante-2-teli-beige-giallo-con-nastro-arricciatende-70586026/" }
           ]
         }
       ]
@@ -730,7 +760,8 @@ window.CASA_DATA = {
           matchNote: "Confermata — sfere in vetro opalino",
           options: [
             { store: "Westwing", label: "Lampada a sospensione cluster in vetro opale Candela", price: "€179", url: "https://www.westwing.it/opal-glass-cluster-pendant-lamp-candela-en-24wes95127.html" },
-            { store: "Westwing", label: "Lampada a sospensione grande con sfere in vetro opale Grover", price: "€249", url: "https://www.westwing.it/lampada-a-sospensione-con-sfere-di-vetro-grover-113349.html" }
+            { store: "Westwing", label: "Lampada a sospensione grande con sfere in vetro opale Grover", price: "€249", url: "https://www.westwing.it/lampada-a-sospensione-con-sfere-di-vetro-grover-113349.html" },
+            { store: "Westwing", label: "Lampadario grande a sfere di vetro Carey (Ø 61 cm)", price: "€489", url: "https://www.westwing.it/en/large-glass-ball-pendant-lamp-carey-en-23wes35189.html" }
           ]
         }
       ]
@@ -754,6 +785,14 @@ window.CASA_DATA = {
           matchNote: "Confermata — METOD / UPPLÖV antracite opaco",
           options: [
             { store: "IKEA", label: "METOD mobile alto con cestelli dispensa UPPLÖV antracite opaco", price: "€379", url: "https://www.ikea.com/it/it/p/metod-mobile-alto-con-cestelli-dispensa-nero-grigio-upploev-antracite-opaco-s39588235/" }
+          ]
+        },
+        {
+          id: "cucina-tavolo",
+          name: "Tavolo compatto",
+          spec: "Allungabile 80/120 × 70 cm, per 2 persone",
+          options: [
+            { store: "IKEA", label: "TONSTAD tavolo allungabile impiallacciatura di rovere (80/120×70 cm)", price: "€209", url: "https://www.ikea.com/it/it/p/tonstad-tavolo-allungabile-impiallacciatura-di-rovere-10562504/" }
           ]
         },
         {
@@ -800,7 +839,35 @@ window.CASA_DATA = {
           matchNote: "Confermata — larghezza ~80 cm",
           options: [
             { store: "Deghi", label: "Mobile bagno sospeso 80 cm 2 cassetti noce maya maniglia oro e lavabo Pulia", price: "€346", url: "https://www.deghi.it/mobile-bagno-sospeso-80-cm-2-cassetti-noce-maya-con-maniglia-oro-e-lavabo-pulia" },
-            { store: "IKEA", label: "Linea ÄNGSJÖN mobili per lavabo bagno (80–82 cm, rovere / rovere marrone)", price: "€339 – €405", url: "https://www.ikea.com/it/it/cat/mobili-per-lavabo-da-bagno-20720/" }
+            { store: "IKEA", label: "Linea ÄNGSJÖN mobili per lavabo bagno (80–82 cm, rovere / rovere marrone)", price: "€339 – €405", url: "https://www.ikea.com/it/it/cat/mobili-per-lavabo-da-bagno-20720/" },
+            { store: "Leroy Merlin", label: "Mobile bagno BEQUIA noce 80 cm, 2 cassetti, lavabo in porcellana", price: "€331", url: "https://www.leroymerlin.it/prodotti/mobile-da-bagno-bequia-noce-80cm-2-cassetti-lavabo-1-vasca-porcellana-91639984.html" }
+          ]
+        },
+        {
+          id: "bp-rubinetto",
+          name: "Miscelatore lavabo",
+          spec: "Monocomando, ottone oro spazzolato",
+          options: [
+            { store: "Deghi", label: "Miscelatore lavabo Oasis ottone oro spazzolato PVD", price: "€71", url: "https://www.deghi.it/miscelatore-lavabo-in-ottone-oro-spazzolato-oasis" },
+            { store: "Leroy Merlin", label: "Miscelatore lavabo Salto oro spazzolato", price: "€172,90", url: "https://www.leroymerlin.it/prodotti/miscelatore-lavabo-salto-oro-spazzolato-96587072.html" }
+          ]
+        },
+        {
+          id: "bp-specchio",
+          name: "Specchio",
+          spec: "Forma organica, cornice noce, ~45–60 cm di larghezza",
+          options: [
+            { store: "Westwing", label: "Specchio organico Irina marrone (45×65 cm)", price: "€149", url: "https://www.westwing.it/irina-mirror-brown-l65-x-w45-cm-en-25wes31896.html" },
+            { store: "Westwing", label: "Specchio organico Irina marrone (60×86 cm)", price: "€199", url: "https://www.westwing.it/irina-mirror-brown-l86-x-w60-cm-en-25wes91512.html" }
+          ]
+        },
+        {
+          id: "bp-applique",
+          name: "Applique bagno",
+          spec: "IP44 sopra lo specchio, luce calda",
+          options: [
+            { store: "Leroy Merlin", label: "Applique Dipsy ottone, paralume trasparente IP44 (Ø 10,8 × 20 cm)", price: "€22,99", url: "https://www.leroymerlin.it/prodotti/applique-dipsy-glamour-ottone-paralume-trasparente-ip44-e14-inspire-92472003.html" },
+            { store: "Leroy Merlin", label: "Applique Tonda bianco IP44 (Ø 18,5 cm)", price: "€6,99", url: "https://www.leroymerlin.it/prodotti/applique-tonda-bianco-ip44-e27-36325730.html" }
           ]
         }
       ]
@@ -835,6 +902,41 @@ window.CASA_DATA = {
           matchNote: "Confermata — RÅDMANSÖ noce",
           options: [
             { store: "IKEA", label: "RÅDMANSÖ comodino marrone effetto noce (54×38×58 cm, €75 cad. × 2)", price: "€150", url: "https://www.ikea.com/it/it/p/radmansoe-comodino-marrone-effetto-noce-80593597/" }
+          ]
+        },
+        {
+          id: "cam-como",
+          name: "Comò / mobile TV",
+          spec: "Noce, 150–180 cm, di fronte al letto",
+          options: [
+            { store: "IKEA", label: "RÅDMANSÖ cassettiera 6 cassetti marrone effetto noce (159×48×81 cm)", price: "€249", url: "https://www.ikea.com/it/it/p/radmansoe-cassettiera-con-6-cassetti-marrone-effetto-noce-90593605/" },
+            { store: "IKEA", label: "BESTÅ mobile TV con ante, Lappviken effetto noce (180×42×38 cm)", price: "€124", url: "https://www.ikea.com/it/it/p/besta-mobile-tv-con-ante-marrone-nero-lappviken-marrone-effetto-noce-s09612171/" }
+          ]
+        },
+        {
+          id: "cam-lampade",
+          name: "2 lampade comodino",
+          spec: "Vetro opale, luce diffusa 2700K",
+          options: [
+            { store: "IKEA", label: "SIMRISHAMN lampada da tavolo cromato/vetro opalino, 42 cm (€39,95 cad. × 2)", price: "€79,90", url: "https://www.ikea.com/it/it/p/simrishamn-lampada-da-tavolo-cromato-bianco-opalino-vetro-00437676/" }
+          ]
+        },
+        {
+          id: "cam-specchio",
+          name: "Specchio",
+          spec: "Forma organica, ~60×86 cm",
+          options: [
+            { store: "Westwing", label: "Specchio organico Irina marrone (60×86 cm)", price: "€199", url: "https://www.westwing.it/irina-mirror-brown-l86-x-w60-cm-en-25wes91512.html" },
+            { store: "Westwing", label: "Specchio organico Irina marrone (45×65 cm)", price: "€149", url: "https://www.westwing.it/irina-mirror-brown-l65-x-w45-cm-en-25wes31896.html" }
+          ]
+        },
+        {
+          id: "cam-tende",
+          name: "Tende",
+          spec: "145×300 cm, semioscuranti per dormire",
+          options: [
+            { store: "IKEA", label: "MAJGULL tenda semioscurante beige, 2 teli (145×300 cm)", price: "€69,95", url: "https://www.ikea.com/it/it/p/majgull-tenda-semioscurante-2-teli-beige-giallo-con-nastro-arricciatende-70586026/" },
+            { store: "IKEA", label: "DYTÅG tenda lino bianco, 2 teli (145×300 cm)", price: "€89,95", url: "https://www.ikea.com/it/it/p/dytag-tenda-2-teli-bianco-con-nastro-arricciatende-20466719/" }
           ]
         },
         {
@@ -888,6 +990,24 @@ window.CASA_DATA = {
           ]
         },
         {
+          id: "tv-pouf",
+          name: "Pouf",
+          spec: "Ø ~40–60 cm, verde salvia",
+          options: [
+            { store: "Westwing", label: "Pouf in bouclé Alto verde scuro (Ø 42 × 47 cm)", price: "€109", url: "https://www.westwing.it/sgabello-boucle-alto-134454.html?simple=DEQ21WES22157-169462" },
+            { store: "Westwing", label: "Pouf annodato Twist jersey terracotta (54×51×45 cm)", price: "€169", url: "https://www.westwing.it/pouf-a-nodo-rosso-rugginne-twist-146990.html?simple=DEQ22WES18321-187193" }
+          ]
+        },
+        {
+          id: "tv-mobile",
+          name: "Mobile TV",
+          spec: "Noce, ~150–180 cm",
+          options: [
+            { store: "IKEA", label: "BESTÅ mobile TV con ante, Lappviken effetto noce (180×42×38 cm)", price: "€124", url: "https://www.ikea.com/it/it/p/besta-mobile-tv-con-ante-marrone-nero-lappviken-marrone-effetto-noce-s09612171/" },
+            { store: "IKEA", label: "RÅDMANSÖ cassettiera 6 cassetti marrone effetto noce (159×48×81 cm)", price: "€249", url: "https://www.ikea.com/it/it/p/radmansoe-cassettiera-con-6-cassetti-marrone-effetto-noce-90593605/" }
+          ]
+        },
+        {
           id: "tv-lampada",
           name: "Lampada a sospensione in vetro opalino (2700K)",
           spec: "Luce calda diffusa 2700K",
@@ -918,7 +1038,8 @@ window.CASA_DATA = {
           priceRange: "€499",
           matchNote: "Confermata — impiallacciatura rovere",
           options: [
-            { store: "IKEA", label: "STOCKHOLM 2025 scaffale impiallacciatura di rovere (120×40×188 cm)", price: "€499", url: "https://www.ikea.com/it/it/p/stockholm-2025-scaffale-impiallacciatura-di-rovere-00586633/" }
+            { store: "IKEA", label: "STOCKHOLM 2025 scaffale impiallacciatura di rovere (120×40×188 cm)", price: "€499", url: "https://www.ikea.com/it/it/p/stockholm-2025-scaffale-impiallacciatura-di-rovere-00586633/" },
+            { store: "IKEA", label: "BILLY / OXBERG libreria con ante effetto rovere (80×30×202 cm)", price: "€140", url: "https://www.ikea.com/it/it/p/billy-oxberg-libreria-con-ante-effetto-rovere-s99563133/" }
           ]
         },
         {
@@ -938,7 +1059,17 @@ window.CASA_DATA = {
           spec: "Girevole, regolabile in altezza",
           priceRange: "€129",
           options: [
-            { store: "Westwing", label: "Sedia da scrivania Winslow similpelle nocciola, regolabile (45×58×93–103 cm)", price: "€129", url: "https://www.westwing.it/sedia-da-ufficio-girevole-in-similpelle-winslow-109632.html" }
+            { store: "Westwing", label: "Sedia da scrivania Winslow similpelle nocciola, regolabile (45×58×93–103 cm)", price: "€129", url: "https://www.westwing.it/sedia-da-ufficio-girevole-in-similpelle-winslow-109632.html" },
+            { store: "IKEA", label: "LÅNGFJÄLL sedia con braccioli Gunnared beige/nero", price: "€199", url: "https://www.ikea.com/it/it/p/langfjaell-sedia-per-riunioni-con-braccioli-gunnared-beige-nero-s29178069/" }
+          ]
+        },
+        {
+          id: "stu-lampada",
+          name: "Lampada da scrivania",
+          spec: "Orientabile, luce calda",
+          options: [
+            { store: "IKEA", label: "FORSÅ lampada da lavoro nero", price: "€19,95", url: "https://www.ikea.com/it/it/p/forsa-lampada-da-lavoro-nero-00146776/" },
+            { store: "IKEA", label: "SIMRISHAMN lampada da tavolo cromato/vetro opalino, 42 cm", price: "€39,95", url: "https://www.ikea.com/it/it/p/simrishamn-lampada-da-tavolo-cromato-bianco-opalino-vetro-00437676/" }
           ]
         },
         {
@@ -1242,6 +1373,20 @@ window.CASA_DATA = {
 
   // Short card titles and Google Shopping searches (type, material, colour, size).
   const ITEM = {
+    "ing-panca": ["Panca", "panca ingresso legno 120 cm"],
+    "ing-applique": ["Applique", "applique ottone vetro opale IP44"],
+    "salone-tende": ["Tende", "tende lino bianco 145x300"],
+    "cucina-tavolo": ["Tavolo", "tavolo allungabile piccolo rovere 80x70"],
+    "bp-rubinetto": ["Miscelatore", "miscelatore lavabo ottone oro spazzolato"],
+    "bp-specchio": ["Specchio", "specchio organico cornice legno noce"],
+    "bp-applique": ["Applique", "applique bagno IP44 ottone"],
+    "cam-como": ["Comò", "cassettiera noce 160 cm"],
+    "cam-lampade": ["2 lampade", "lampada comodino vetro opale"],
+    "cam-specchio": ["Specchio", "specchio organico da parete noce"],
+    "cam-tende": ["Tende", "tende semioscuranti beige 145x300"],
+    "tv-pouf": ["Pouf", "pouf bouclé verde salvia"],
+    "tv-mobile": ["Mobile TV", "mobile tv noce 180 cm"],
+    "stu-lampada": ["Lampada", "lampada da scrivania orientabile"],
     "ing-consolle": ["Consolle", "consolle noce profondità 28 cm 120 cm"],
     "bo-colonna-lavatrice": ["Colonna lavatrice", "mobile colonna lavatrice asciugatrice rovere 70x65x190 cm"],
     "bo-colonna-laterale": ["Colonna stretta", "colonna bagno rovere 30 cm altezza 180 cm"],
@@ -1268,6 +1413,50 @@ window.CASA_DATA = {
     "stu-sedia": ["Sedia scrivania", "sedia scrivania girevole similpelle cognac"],
     "stu-divanoletto": ["Divano letto", "divano letto beige apertura italiana 3 posti"]
   };
+  const SUB = {
+    "ing-consolle": "Consolle sottile in noce, 120 × 28 × 80 cm",
+    "ing-panca": "Panca sotto la finestra, 110–142 cm",
+    "ing-applique": "Applique ottone e vetro, IP44, luce 2700K",
+    "bo-colonna-lavatrice": "Colonna lavatrice + asciugatrice, ~70 × 65 × 190 cm",
+    "bo-colonna-laterale": "Colonna stretta in rovere, 30 × 35 × 180 cm",
+    "lounge-poltrona": "Poltrona lounge, ~70 × 80 cm",
+    "lounge-pouf": "Pouf, Ø ~50 cm",
+    "lounge-tavolino": "Tavolino basso in noce, ~100–180 × 55–60 cm",
+    "lounge-sospensione": "Sospensione in vetro opale, Ø 30–40 cm, 2700K",
+    "salone-tende": "Tende per finestra, 145 × 300 cm",
+    "pranzo-madia": "Madia bassa in noce, 160–200 × 45 × 75 cm",
+    "pranzo-tavolo": "Tavolo da pranzo in noce, 160–180 × 90 cm, 6 posti",
+    "pranzo-sedie": "Sedia con braccioli imbottita, seduta ~50 cm, × 6",
+    "pranzo-lampadario": "Lampadario a sfere opale, Ø 60–80 cm, 2700K",
+    "cucina-colonna": "Colonna dispensa antracite, 60 × 60 × 220 cm",
+    "cucina-tavolo": "Tavolo compatto allungabile, 80/120 × 70 cm",
+    "cucina-sedie": "Sedia con braccioli, seduta ~48 cm, × 2",
+    "cucina-carrello": "Carrello di servizio, ~50–100 × 30–50 cm",
+    "bp-mobile": "Mobile sospeso in noce con lavabo, 80 × 45 cm",
+    "bp-rubinetto": "Miscelatore monocomando, oro spazzolato",
+    "bp-specchio": "Specchio organico, ~45–60 × 65–86 cm",
+    "bp-applique": "Applique IP44 sopra lo specchio",
+    "cam-guardaroba": "Armadio ante scorrevoli rovere, 150 × 66 × 236 cm",
+    "cam-comodini": "Comodino in noce con cassetto, ~54 × 38 cm, × 2",
+    "cam-como": "Comò o mobile TV in noce, 150–180 cm",
+    "cam-lampade": "Lampada da comodino in vetro opale, × 2",
+    "cam-specchio": "Specchio organico, ~60 × 86 cm",
+    "cam-tende": "Tende semioscuranti, 145 × 300 cm",
+    "cam-lampada": "Sospensione in vetro opale, Ø 30–40 cm, 2700K",
+    "tv-divano": "Divano angolare beige, ~236 × 195 cm",
+    "tv-poltrona": "Poltrona, ~80 × 80 cm",
+    "tv-pouf": "Pouf verde salvia, Ø 40–60 cm",
+    "tv-mobile": "Mobile TV in noce, 150–180 cm",
+    "tv-lampada": "Sospensione in vetro opale, Ø 30–60 cm, 2700K",
+    "stu-scaffale": "Libreria in rovere, 80–120 × 40 × 190–200 cm, fissata a parete",
+    "stu-scrivania": "Scrivania in noce, 145 × 70 cm",
+    "stu-sedia": "Sedia da scrivania girevole, regolabile",
+    "stu-lampada": "Lampada da scrivania orientabile",
+    "stu-divanoletto": "Divano letto, ≤ 204–224 cm",
+    "opt-tappeto-170": "Tappeto in lana, 170 × 240 cm",
+    "opt-tappeto-240": "Tappeto in lana, 240 × 350 cm",
+    "opt-decor-quadro": "Quadro decorativo in lino"
+  };
   const gShop = (q) => "https://www.google.com/search?tbm=shop&hl=it&gl=it&q=" + encodeURIComponent(q);
 
   // Product photos, as published by each shop (La Redoute not collected: its site asks for a human check).
@@ -1286,6 +1475,27 @@ window.CASA_DATA = {
     "bianco-marrone-azzurro": IK + "stockholm-2025-tappeto-tessitura-piatta-bianco-marrone-azzurro-tessuto-a-mano__1290820_pe934750_s5.jpg?f=s",
     "verde-bianco-nero": IK + "stockholm-2025-tappeto-tessitura-piatta-verde-bianco-nero-tessuto-a-mano__1290824_pe934752_s5.jpg?f=s",
     "a-righe-nero-bianco": IK + "stockholm-tappeto-tessitura-piatta-fatto-a-mano-a-righe-nero-bianco-sporco__56123_pe161531_s5.jpg?f=s",
+    "skogsta-panca-con-contenitore": IK + "skogsta-panca-con-contenitore-acacia-nero__1542797_pe1018528_s5.jpg?f=s",
+    "stockholm-2025-scaffale-panca": IK + "stockholm-2025-scaffale-panca-impiallacciatura-di-rovere__1397705_pe967726_s5.jpg?f=s",
+    "stockholm-2025-panca-con-cuscino": IK + "stockholm-2025-panca-con-cuscino__1362844_pe955339_s5.jpg?f=s",
+    "dipsy-glamour": "https://media.adeo.com/media/4527915/media.jpg",
+    "applique-tonda-bianco": "https://media.adeo.com/media/2763191/media.png",
+    "dytag-tenda": IK + "dytag-tenda-2-teli-bianco-con-nastro-arricciatende__0803894_pe769366_s5.jpg?f=s",
+    "majgull-tenda": IK + "majgull-tenda-semioscurante-2-teli-beige-giallo-con-nastro-arricciatende__1279712_pe931490_s5.jpg?f=s",
+    "pendant-lamp-carey": SH + "DEQ23WES35189-193207_b40affdf31a1697f154a50cd1810cd9a_dtl_1.jpg?width=400",
+    "tonstad-tavolo-allungabile": IK + "tonstad-tavolo-allungabile-impiallacciatura-di-rovere__1467535_pe995758_s5.jpg?f=s",
+    "bequia": "https://media.adeo.com/mkp/9187155b2beaf7fce3c95d1819ac6a75/media.jpg",
+    "oro-spazzolato-oasis": "https://assets.deghi.it/_p/aft/webp/900/157088/miscelatore-lavabo-in-ottone-oro-spazzolato-oasis-1.webp",
+    "salto-oro": "https://media.adeo.com/mkp/a215ac1f506118a45e45843b9d51ca63/media.jpg",
+    "irina-mirror-brown-l65": SH + "DEQ25WES31896-476585_5342b9d833fbafcb15a8f7af788154eb_dtl_1.jpg?width=400",
+    "irina-mirror-brown-l86": SH + "DEQ25WES91512-115075_78743037e41d1b47b3b9355ce5283503_dtl_1.jpg?width=400",
+    "radmansoe-cassettiera": IK + "radmansoe-cassettiera-con-6-cassetti-marrone-effetto-noce__1590230_pe1038869_s5.jpg?f=s",
+    "besta-mobile-tv-con-ante": IK + "besta-mobile-tv-con-ante-marrone-nero-lappviken-marrone-effetto-noce__1449600_pe989962_s5.jpg?f=s",
+    "simrishamn-lampada-da-tavolo": IK + "simrishamn-lampada-da-tavolo-cromato-bianco-opalino-vetro__0789483_pe763998_s5.jpg?f=s",
+    "sgabello-boucle-alto": SH + "DEQ21WES22157-169462_2be5c152f414d7c059cbdfa0095eed09_dtl_1.jpg?width=400",
+    "billy-oxberg-libreria-con-ante-effetto-rovere": IK + "billy-oxberg-libreria-con-ante-effetto-rovere__1178872_pe895757_s5.jpg?f=s",
+    "langfjaell": IK + "langfjaell-sedia-per-riunioni-con-braccioli-gunnared-beige-nero__0725422_pe734854_s5.jpg?f=s",
+    "forsa-lampada-da-lavoro-nero": IK + "forsa-lampada-da-lavoro-nero__0609293_pe684430_s5.jpg?f=s",
     "felicia-with-armrests": SH + "DEQ25WES39901-530705_4bfef7218d026a77bb36e2616e70f32f_dtl_1.jpg?width=400",
     "nik-164176": SH + "DEQ24WES17744-211976_1d6551aa036ba9f20854639bcd21fa65_dtl_1.jpg?width=400",
     "gali-156718": SH + "DEQ23WES18745-201212_b28273dc5f516af7286d37e9546e7982_dtl_1.jpg?width=400",
@@ -1314,7 +1524,7 @@ window.CASA_DATA = {
     "faggio-scuro-nebi-253770": "https://medias.maisonsdumonde.com/images/ar_1:1,c_fill,f_auto,q_auto,w_425/v1/img/253770/poltrona-a-tre-gambe-in-tessuto-grigio-chiaro-tramato-e-legno-massello-di-faggio-scuro.jpg",
     "noce-maya-con-maniglia-oro": "https://assets.deghi.it/_p/aft/webp/900/237072/mobile-bagno-sospeso-80-cm-2-cassetti-noce-maya-con-maniglia-oro-e-lavabo-pulia-1.webp"
   };
-  const photoOf = (url) => { const k = Object.keys(PIMG).find((k) => url.includes(k)); return k ? PIMG[k] : ""; };
+  const photoOf = (url) => { const k = Object.keys(PIMG).filter((k) => url.includes(k)).sort((a, b) => b.length - a.length)[0]; return k ? PIMG[k] : ""; };
 
   // ---- prezzi (prezzo base per la scheda stanza) ----
   function parsePrices(str) { return (String(str).match(/\d{1,3}(?:\.\d{3})*(?:,\d+)?/g) || []).map((t) => parseFloat(t.replace(/\./g, "").replace(",", "."))); }
@@ -1523,13 +1733,13 @@ window.CASA_DATA = {
     if (owned.length) host.insertAdjacentHTML("beforeend", `<p class="owned">Già in casa: ${owned.map(esc).join(" · ")}</p>`);
     itemsOfRoom(r).forEach((it) => {
       const [short, q] = ITEM[it.id] || [it.name, it.name];
-      host.appendChild(itemRow(short, q, it.options));
+      host.appendChild(itemRow(short, q, it.options, SUB[it.id]));
     });
   }
-  function itemRow(title, q, options) {
+  function itemRow(title, q, options, sub) {
     const row = document.createElement("section");
     row.className = "item-row";
-    row.innerHTML = `<h3>${esc(title)}</h3><div class="cards">${options.map(card).join("")}
+    row.innerHTML = `<h3>${esc(title)}</h3>${sub ? `<p class="item-sub">${esc(sub)}</p>` : ""}<div class="cards">${options.map(card).join("")}
       <a class="gcard" href="${gShop(q)}" target="_blank" rel="noopener noreferrer">${ICON.search}Altri su Google</a></div>`;
     row.querySelectorAll(".pimg img").forEach((im) => im.addEventListener("error", () => { im.hidden = true; im.nextElementSibling.hidden = false; }));
     return row;
@@ -1538,7 +1748,7 @@ window.CASA_DATA = {
     const ex = document.getElementById("extras");
     ex.innerHTML = `<summary>Tappeti e quadri</summary>`;
     const EXTRA = { "opt-tappeto-170": ["Tappeto 170×240", "tappeto lana tessitura piatta 170x240"], "opt-tappeto-240": ["Tappeto 240×350", "tappeto lana tessitura piatta 240x350"], "opt-decor-quadro": ["Quadro", "quadro decorativo lino"] };
-    (DATA.optionalExtras || []).forEach((it) => { const [t, q] = EXTRA[it.id] || [it.name, it.name]; ex.appendChild(itemRow(t, q, it.options)); });
+    (DATA.optionalExtras || []).forEach((it) => { const [t, q] = EXTRA[it.id] || [it.name, it.name]; ex.appendChild(itemRow(t, q, it.options, SUB[it.id])); });
     const dl = document.getElementById("delivery");
     dl.innerHTML = `<summary>Consegna e montaggio</summary><div style="padding-bottom:16px">${(DATA.deliveryGuide || []).map((g) =>
       `<p style="margin:0 0 10px"><a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--accent);text-decoration:none">${esc(g.vendor)} ↗</a><br><span style="color:var(--muted);font-size:15px">${esc(g.summary)}</span></p>`).join("")}</div>`;
