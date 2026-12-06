@@ -71,95 +71,151 @@ button, input { font-family: inherit; }
 }
 
 .auth-gate {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background:
-    radial-gradient(circle at 18% 20%, #f7efe8 0%, transparent 45%),
-    radial-gradient(circle at 82% 80%, #eef3f0 0%, transparent 45%),
-    #faf9f7;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #fff;
+  background: #2b2a2c;
+  color-scheme: dark;
+  overflow: hidden;
 }
+.auth-bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #8c7c72; }
+.auth-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 60% 50%;
+  transform-origin: 60% 40%;
+  animation: auth-drift 40s ease-in-out infinite alternate;
+}
+.auth-shade {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(12, 16, 20, 0.78) 0%, rgba(12, 16, 20, 0.5) 32%, rgba(12, 16, 20, 0.12) 58%, rgba(12, 16, 20, 0) 72%),
+    linear-gradient(to bottom, rgba(12, 16, 20, 0.18) 0%, rgba(12, 16, 20, 0) 18%);
+}
+@keyframes auth-drift { from { transform: scale(1.02); } to { transform: scale(1.1) translate3d(-1%, 0.5%, 0); } }
+@keyframes auth-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .auth-card {
   width: 100%;
-  max-width: 430px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 36px 32px;
-  box-shadow: var(--shadow-float);
+  max-width: 460px;
+  padding: calc(env(safe-area-inset-top, 0px) + 32px) 24px calc(env(safe-area-inset-bottom, 0px) + 28px);
+  animation: auth-rise 0.9s cubic-bezier(.2, .7, .2, 1) both 0.1s;
 }
-.auth-badge {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: #fdf2ef;
-  padding: 5px 11px;
-  border-radius: 999px;
-  margin-bottom: 14px;
+.auth-brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 19px; font-weight: 600; letter-spacing: -0.01em;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
 }
+.auth-logo { flex-shrink: 0; filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.3)); }
 .auth-title {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0 0 28px;
-  font-size: 28px;
+  margin: 10px 0 26px;
+  font-size: clamp(44px, 12.4vw, 60px);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
-.auth-logo { flex-shrink: 0; }
 .auth-form { display: flex; flex-direction: column; gap: 14px; }
-.auth-label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .auth-input-wrap { position: relative; display: flex; align-items: center; }
 .auth-input {
   width: 100%;
-  padding: 14px 76px 14px 16px;
+  padding: 16px 92px 16px 18px;
   font-size: 17px;
-  border: 1.5px solid var(--border-strong);
-  border-radius: 12px;
+  color: #fff;
+  caret-color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
+.auth-input::selection { background: rgba(255, 255, 255, 0.35); color: #fff; }
+.auth-input::placeholder { color: rgba(255, 255, 255, 0.78); }
 .auth-input:focus {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(34, 34, 34, 0.08);
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  transition: background-color 9999s ease 0s;
+  box-shadow: inset 0 0 0 100px rgba(40, 40, 44, 0.55);
 }
 .auth-toggle {
   position: absolute;
-  right: 12px;
+  right: 8px;
   background: none;
   border: none;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--muted);
+  color: #fff;
   cursor: pointer;
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
 }
-.auth-toggle:hover { background: var(--surface); color: var(--ink); }
+.auth-toggle:hover, .auth-toggle:focus-visible { background: rgba(255, 255, 255, 0.16); outline: none; }
 .auth-remember {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 14px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.9);
   cursor: pointer;
   user-select: none;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
 }
-.auth-remember input { width: 18px; height: 18px; accent-color: var(--ink); }
+.auth-remember input { width: 18px; height: 18px; margin: 0; accent-color: #fff; }
 .auth-error {
   margin: 0;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #fef2f2;
-  color: #b91c1c;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(150, 30, 30, 0.45);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 170, 160, 0.55);
+  color: #fff;
   font-size: 14px;
   font-weight: 500;
 }
-.auth-submit { width: 100%; margin-top: 4px; padding: 14px 20px; font-size: 16px; }
+.auth-gate .auth-submit {
+  width: 100%;
+  margin-top: 4px;
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #fff;
+  color: #1f1d1c;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+.auth-gate .auth-submit:hover { background: #f3eee9; }
+.auth-gate .auth-submit:focus-visible { outline: 3px solid rgba(255, 255, 255, 0.6); outline-offset: 3px; }
+.auth-gate .auth-submit:disabled { background: rgba(255, 255, 255, 0.55); color: rgba(31, 29, 28, 0.7); cursor: progress; box-shadow: none; }
+@media (min-width: 900px) {
+  .auth-shade {
+    background:
+      radial-gradient(120% 90% at 0% 100%, rgba(12, 16, 20, 0.72) 0%, rgba(12, 16, 20, 0.35) 40%, rgba(12, 16, 20, 0) 70%),
+      linear-gradient(to top, rgba(12, 16, 20, 0.45) 0%, rgba(12, 16, 20, 0) 45%);
+  }
+  .auth-card { max-width: none; padding: 64px 72px 72px; }
+  .auth-brand { font-size: 22px; gap: 12px; }
+  .auth-logo { width: 27px; height: 36px; }
+  .auth-title { font-size: clamp(64px, 6.4vw, 104px); margin: 10px 0 34px; white-space: nowrap; }
+  .auth-form { max-width: 400px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-bg img, .auth-card { animation: none; }
+}
 
 .btn-primary {
   display: inline-flex;
@@ -998,19 +1054,26 @@ button, input { font-family: inherit; }
 </head>
 <body>
   <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="auth-bg" aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="images/login/capri-portrait.jpg" />
+        <img src="images/login/capri-1600.jpg" srcset="images/login/capri-1600.jpg 1600w, images/login/capri-2400.jpg 2400w" sizes="100vw" alt="" fetchpriority="high" decoding="async" />
+      </picture>
+    </div>
+    <div class="auth-shade" aria-hidden="true"></div>
     <div class="auth-card">
-      <div class="auth-badge">Accesso Riservato</div>
-      <h1 id="auth-title" class="auth-title"><svg class="auth-logo" width="24" height="32" viewBox="7 4 18 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" fill="#b4533c" d="M7 28V13A9 9 0 0 1 25 13V28ZM12 28V13A4 4 0 0 1 20 13V28Z"/></svg><span id="auth-title-text">Nonni Club</span></h1>
+      <div class="auth-brand"><svg class="auth-logo" width="22" height="29" viewBox="7 4 18 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" fill="#ffffff" d="M7 28V13A9 9 0 0 1 25 13V28ZM12 28V13A4 4 0 0 1 20 13V28Z"/></svg><span id="auth-title-text">Nonni Club</span></div>
+      <h1 id="auth-title" class="auth-title">Benvenuti a casa</h1>
 
       <form id="auth-form" class="auth-form" method="post" action="#" autocomplete="on" onsubmit="return false">
-        <label for="auth-password" class="auth-label">Password di famiglia</label>
+        <label for="auth-password" class="sr-only">Password di famiglia</label>
         <div class="auth-input-wrap">
           <input
             id="auth-password"
             name="password"
             type="password"
             class="auth-input"
-            placeholder="Inserisci la password"
+            placeholder="Password di famiglia"
             autocomplete="current-password"
             required
           />
@@ -1019,7 +1082,7 @@ button, input { font-family: inherit; }
 
         <label class="auth-remember">
           <input type="checkbox" id="auth-remember" checked />
-          <span>Resta connesso su questo dispositivo (30 giorni)</span>
+          <span>Resta connesso per 30 giorni</span>
         </label>
 
         <p id="auth-error" class="auth-error" role="alert" hidden>Password non corretta. Riprova.</p>
