@@ -425,9 +425,11 @@ details.more[open] summary::after { content: "−"; }
   .page-head h1, .page-head h2 { font-size: 32px; }
   .hero-title h1 { font-size: 34px; }
   .carousel .car-track > button { aspect-ratio: 16 / 8; }
-  .cover { margin: calc(-76px - env(safe-area-inset-top, 0px)) -28px 0; height: min(89vh, 880px); }
+  /* Cover runs edge to edge on any screen width, not just up to the 1400px page */
+  body { overflow-x: clip; }
+  .cover { margin: calc(-76px - env(safe-area-inset-top, 0px)) calc(50% - 50vw) 0; height: min(89vh, 880px, 62vw); }
   .cover-text { left: 48px; bottom: 48px; }
-  .cover .hero-all { display: inline-flex; right: 48px; bottom: 48px; top: auto; }
+  .cover .hero-all { display: inline-flex; position: absolute; right: 48px; bottom: 48px; top: auto; }
   .chips { margin: 0 0 16px; padding: 2px 0; flex-wrap: wrap; }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; overflow: visible; }
   .plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: start; }
@@ -441,7 +443,12 @@ details.more[open] summary::after { content: "−"; }
   .sheet { left: 50%; right: auto; bottom: auto; top: 50%; width: 560px; border-radius: 22px; transform: translate(-50%, -46%); opacity: 0; transition: opacity .2s, transform .2s; padding: 18px 20px 20px; }
   .sheet.open { transform: translate(-50%, -50%); opacity: 1; }
   .sheet-grab { display: none; }
-  .shop-hero .car-track > button { aspect-ratio: auto; height: min(50vh, 460px); }
+  /* Acquisti: the room render stays in view on the left while the list scrolls on the right */
+  .shop-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+  .shop-side { position: sticky; top: 96px; }
+  .shop-hero { margin: 0; max-width: calc((100vh - 130px) * 0.75); }
+  .shop-hero .car-track > button { aspect-ratio: 3 / 4; }
+  .shop-main .item-row:first-child, .shop-main .owned:first-child { margin-top: 4px; }
   .cards { margin: 0; padding: 2px 0 4px; flex-wrap: wrap; overflow: visible; }
   .pcard { flex-basis: 156px; }
   .gcard { flex-basis: 120px; }
@@ -546,9 +553,14 @@ html.dark .pal-empty { color: #6f665e; background: repeating-linear-gradient(135
 
       <section class="page" data-panel="acquisti" aria-label="Acquisti" hidden>
         <div class="chips" id="s-chips" role="group" aria-label="Scegli la stanza" style="margin-top:14px"></div>
-        <div id="shop"></div>
-        <details class="more" id="extras"></details>
-        <details class="more" id="delivery"></details>
+        <div class="shop-layout">
+          <div class="shop-side" id="shop-side"></div>
+          <div class="shop-main">
+            <div id="shop"></div>
+            <details class="more" id="extras"></details>
+            <details class="more" id="delivery"></details>
+          </div>
+        </div>
       </section>
     </main>
   </div>
@@ -1374,6 +1386,13 @@ window.CASA_DATA = {
   const formatEUR = (n) => "€" + String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const imgSrc = (stem) => `images/${stem}.webp`;
+  const DESK = window.matchMedia("(min-width: 900px)");
+  // Sharp copies for big screens: images/hd/<stem>.webp from the original renders ([normal width, hd width]).
+  // Renders not listed have no larger original yet.
+  const HD = {"bo-01":[899,1792],"bo-02":[899,1792],"bo-03":[896,1747],"r2-b01":[899,1586],"r2-b02":[899,1702],"r3-01":[899,1792],"r3-02":[896,1678],"r4a-03":[900,1721],"r5-03":[900,1792],"palette/bagno-p1":[900,1790],"palette/bagno-p2":[900,1790],"palette/camera-p1":[900,1792],"palette/camera-p2":[900,1792],"palette/corridoio-p1":[900,1792],"palette/corridoio-p2":[900,1792],"palette/living-p1":[900,1792],"palette/living-p2":[900,1792],"palette/palette1":[1600,1920],"palette/palette2":[1600,1920],"palette/salone-p1":[900,1792],"palette/salone-p2":[900,1792],"palette/studio-p1":[900,1792],"palette/studio-p2":[900,1792]};
+  const imgBig = (stem) => (HD[stem] ? `images/hd/${stem}.webp` : imgSrc(stem));
+  // src + srcset so the browser picks the hd copy only when the image is shown large or on a sharp screen.
+  const pic = (stem, sizes) => (HD[stem] ? `src="${imgSrc(stem)}" srcset="${imgSrc(stem)} ${HD[stem][0]}w, images/hd/${stem}.webp ${HD[stem][1]}w" sizes="${sizes}"` : `src="${imgSrc(stem)}"`);
   const SVG = (d, w = 2.2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const ICON = {
     prev: SVG('<path d="M15 5l-7 7 7 7"/>', 2.4), next: SVG('<path d="M9 5l7 7-7 7"/>', 2.4),
@@ -1632,7 +1651,7 @@ window.CASA_DATA = {
     const wrap = document.createElement("div");
     wrap.className = "carousel";
     wrap.innerHTML = `<div class="car-track">${list.map(([s, c], i) =>
-      `<button type="button" data-i="${i}" aria-label="${esc(c)}"><img src="${imgSrc(s)}" alt="${esc(c)}" ${i ? 'loading="lazy"' : ""} decoding="async" /></button>`).join("")}</div>
+      `<button type="button" data-i="${i}" aria-label="${esc(c)}"><img ${pic(s, opts.sizes || "100vw")} alt="${esc(c)}" ${i ? 'loading="lazy"' : ""} decoding="async" /></button>`).join("")}</div>
       ${list.length > 1 ? `<button type="button" class="car-arrow prev" aria-label="Foto precedente">${ICON.prev}</button><button type="button" class="car-arrow next" aria-label="Foto successiva">${ICON.next}</button><span class="car-count">1 / ${list.length}</span>` : ""}
       ${opts.caption ? `<span class="car-cap">${esc(list[0][1])}</span>` : ""}`;
     const track = wrap.querySelector(".car-track");
@@ -1663,14 +1682,16 @@ window.CASA_DATA = {
   const galleryEmpty = () => ROOMS.flatMap((r) => todayOf(r, "a").map(([s, c]) => ({ s, c, room: r.key === "camera" || r.key === "living" ? "Camera o Living" : r.name, key: r.key, tag: "oggi" })))
     .filter((x, i, arr) => arr.findIndex((y) => y.s === x.s) === i);
   const HERO_SHOTS = [["r4a-01", "Salone"], ["r1-01", "Camera"], ["r2-01", "Living"], ["r4b-01", "Salone"], ["r3-01", "Studio"], ["r5-02", "Cucina"], ["r6-01", "Bagno"], ["bo-02", "Bagno 2"], ["r8-01", "Corridoio"]];
+  const HERO_DESK = [["r4a-03", "Salone"], ["r1-01", "Camera"], ["r4b-01", "Salone"], ["r3-01", "Studio"], ["r5-03", "Cucina"]];
   const META = "Vomero, Napoli · 4° piano · 120 m² · vista Capri";
   let coverTimer = 0;
   function renderHero() {
     const box = document.getElementById("hero");
     clearInterval(coverTimer);
     const all = galleryAll().map((g) => [g.s, g.room + (g.tag ? " · " + g.tag : "")]);
-    const shots5 = HERO_SHOTS.slice(0, 5);
-    box.innerHTML = `<div class="cover">${shots5.map(([s, c], i) => `<img src="${imgSrc(s)}" alt="${c}" class="${i ? "" : "on"}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} />`).join("")}
+    // Desktop shows the cover full width, so it rotates only renders with a sharp original.
+    const shots5 = (DESK.matches ? HERO_DESK : HERO_SHOTS).slice(0, 5);
+    box.innerHTML = `<div class="cover">${shots5.map(([s, c], i) => `<img src="${DESK.matches ? imgBig(s) : imgSrc(s)}" alt="${c}" class="${i ? "" : "on"}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} />`).join("")}
       <div class="cover-text"><h1>Via Santo Stefano 23</h1><p>${META}</p><div class="cover-dots">${shots5.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div>
       <button type="button" class="icon-text hero-all" data-all>${ICON.grid}Tutte le foto</button></div>`;
     const imgs = box.querySelectorAll(".cover img"), dots = box.querySelectorAll(".cover-dots i");
@@ -1700,8 +1721,8 @@ window.CASA_DATA = {
     const p = PALETTES[palIdx];
     const list = [p.hero, ...p.walls.filter((w) => w[0])];
     const host = document.getElementById("palette");
-    host.innerHTML = `<div class="pal"><div class="pal-hero"><button type="button" data-v="0"><img src="${imgSrc(p.hero[0])}" alt="${esc(p.hero[1])}" loading="lazy" /></button></div>
-      <div class="pal-walls">${p.walls.map(([s, l]) => `<figure><div class="ph">${s ? `<button type="button" data-v="${list.findIndex((x) => x[0] === s)}"><img src="${imgSrc(s)}" alt="${esc(l)}, ${p.name}" loading="lazy" /></button>` : EMPTY}</div><figcaption>${l}</figcaption></figure>`).join("")}</div></div>`;
+    host.innerHTML = `<div class="pal"><div class="pal-hero"><button type="button" data-v="0"><img ${pic(p.hero[0], "(min-width: 900px) 52vw, 100vw")} alt="${esc(p.hero[1])}" loading="lazy" /></button></div>
+      <div class="pal-walls">${p.walls.map(([s, l]) => `<figure><div class="ph">${s ? `<button type="button" data-v="${list.findIndex((x) => x[0] === s)}"><img ${pic(s, "(min-width: 900px) 15vw, 50vw")} alt="${esc(l)}, ${p.name}" loading="lazy" /></button>` : EMPTY}</div><figcaption>${l}</figcaption></figure>`).join("")}</div></div>`;
     host.querySelectorAll("button[data-v]").forEach((b) => b.addEventListener("click", () => openViewer(list, +b.dataset.v, p.name)));
   }
 
@@ -1713,7 +1734,7 @@ window.CASA_DATA = {
     const f = state.gFilter;
     const list = f === "empty" ? galleryEmpty() : galleryAll().filter((g) => f === "all" || g.key === f);
     const grid = document.getElementById("g-grid");
-    grid.innerHTML = list.map((g, i) => `<button type="button" data-i="${i}"><div class="ph"><img src="${imgSrc(g.s)}" alt="${esc(g.c)}" loading="lazy" decoding="async" /></div>
+    grid.innerHTML = list.map((g, i) => `<button type="button" data-i="${i}"><div class="ph"><img ${pic(g.s, "(min-width: 1500px) 340px, (min-width: 900px) 23vw, 82vw")} alt="${esc(g.c)}" loading="lazy" decoding="async" /></div>
       <span class="lb">${esc(g.room)}${g.tag === "Progetto B" ? "<small>B</small>" : ""}</span></button>`).join("");
     grid.scrollLeft = 0;
     const vl = list.map((g) => [g.s, g.c]);
@@ -1727,7 +1748,6 @@ window.CASA_DATA = {
     { v: "a", name: "Progetto A", src: "images/floorplan-design-a.webp", dl: "images/download/pianta-progetto-a.jpg" },
     { v: "b", name: "Progetto B", src: "images/floorplan-design-b.webp", dl: "images/download/pianta-progetto-b.jpg" }
   ];
-  const DESK = window.matchMedia("(min-width: 900px)");
   function renderPlans() {
     const chips = document.getElementById("pl-chips");
     chips.innerHTML = PLANS.map((p) => `<button type="button" data-v="${p.v}" aria-pressed="${p.v === state.plan}">${p.name}</button>`).join("");
@@ -1772,7 +1792,7 @@ window.CASA_DATA = {
       }
     });
   }
-  DESK.addEventListener("change", () => { closeRoom(); renderPlans(); });
+  DESK.addEventListener("change", () => { closeRoom(); renderPlans(); renderHero(); });
 
   const sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
   let lastHit = null;
@@ -1786,7 +1806,7 @@ window.CASA_DATA = {
     if (side && DESK.matches) {
       state.planRoom = r.key;
       side.innerHTML = `<h3>${title}<span>${areaOf(r, v)}</span></h3>`;
-      side.appendChild(carousel(list, title, { caption: true }));
+      side.appendChild(carousel(list, title, { caption: true, sizes: "min(54vw, 760px)" }));
       return;
     }
     sheet.innerHTML = `<div class="sheet-grab" aria-hidden="true"></div><div class="sheet-head"><h3>${title}<span>${areaOf(r, v)} · ${p.name}</span></h3>
@@ -1829,9 +1849,11 @@ window.CASA_DATA = {
     const list = rendersOf(r, r.shopPlan || "a");
     const first = list.findIndex(([s]) => s === r.shop);
     const ordered = first > 0 ? [list[first], ...list.filter((_, i) => i !== first)] : list;
-    const hero = carousel(ordered, r.name);
+    const hero = carousel(ordered, r.name, { sizes: "(min-width: 900px) 40vw, 100vw" });
     hero.classList.add("shop-hero");
-    host.appendChild(hero);
+    const side = document.getElementById("shop-side");
+    side.innerHTML = "";
+    side.appendChild(hero);
     const owned = r.list.flatMap((id) => (DATA_ROOMS[id] && DATA_ROOMS[id].alreadyOwned) || []);
     if (owned.length) host.insertAdjacentHTML("beforeend", `<p class="owned">Già in casa: ${owned.map(esc).join(" · ")}</p>`);
     itemsOfRoom(r).forEach((it) => {
@@ -1862,7 +1884,7 @@ window.CASA_DATA = {
   let vList = [], vI = 0, vTitle = "", vFocus = null;
   function paintViewer() {
     const [s, c] = vList[vI];
-    vImg.src = imgSrc(s); vImg.alt = c;
+    vImg.src = imgBig(s); vImg.alt = c;
     document.getElementById("viewer-title").textContent = vTitle;
     document.getElementById("viewer-count").textContent = vList.length > 1 ? `${vI + 1} / ${vList.length}` : "";
     document.getElementById("viewer-cap").textContent = c;
